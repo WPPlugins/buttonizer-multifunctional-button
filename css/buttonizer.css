@@ -83,6 +83,10 @@
     text-align: center;
 }
 
+.buttonizer-button .buttonizer_inner.exit_intent_animation a.buttonizer_head {
+  animation: buttonizer_exit_intent 1s;
+}
+
 .buttonizer-button a.buttonizer_head .text {
     top: 15px;
     right: 70px;
@@ -90,7 +94,7 @@
     visibility: hidden;
 }
 
-.buttonizer-button a.buttonizer_head.onlyone:hover .text {
+.buttonizer-button a.buttonizer_head.onlyone:hover .text, .buttonizer-button a.buttonizer_head .text.showlabel {
     opacity: 1;
     visibility: visible;
 }

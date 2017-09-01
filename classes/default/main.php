@@ -156,7 +156,7 @@ class Button
         $linkNewTab = ( isset( $this->aButtons['button_' . $bNmbr . '_url_newtab'] ) ? 'target="_blank"' : '' );
         $hideLabel = ( isset( $this->aButtons['button_' . $bNmbr . '_hide_label'] ) ? $this->aButtons['button_' . $bNmbr . '_hide_label'] : '' );
         
-        if ( $link != '#' && strpos( 'javascript:', $link ) !== false ) {
+        if ( $link != '#' && $link != '' && strpos( 'javascript:', $link ) !== false ) {
             $linkInfo = parse_url( $link );
             if ( !$buttonIsPhone && empty($linkInfo['scheme']) && substr( $link, 0, 1 ) != '/' ) {
                 $link = 'http://' . $link;
@@ -179,16 +179,28 @@ class Button
         return '0';
     }
     
+    // Exit intent
+    private function enableExitIntent()
+    {
+        return '0';
+    }
+    
+    // Exit intent
+    private function enableExitIntentText()
+    {
+        return '';
+    }
+    
     // Is the store opened right now?
     private function isOpened()
     {
         $sDayOfWeek = $this->getDay( date( 'N' ) );
         $bIsOpened = true;
         // Result
-        $bTodayClosed = ( isset( $this->aOpeningData['buttonizer_' . $sDayOfWeek . '_closed'] ) ? $this->aOpeningData['buttonizer_' . $sDayOfWeek . '_closed'] : '' );
-        // If result == 1 => Closed
+        $bTodayOpened = ( isset( $this->aOpeningData['buttonizer_' . $sDayOfWeek . '_opened'] ) ? $this->aOpeningData['buttonizer_' . $sDayOfWeek . '_opened'] : '' );
+        // If result == 1 => Opened
         
-        if ( $bTodayClosed == '1' ) {
+        if ( $bTodayOpened != '1' ) {
             $bIsOpened = false;
         } else {
             // Get the time right now
@@ -290,7 +302,7 @@ class Button
         } else {
             
             if ( $this->iAmountOfButtons > 1 || $this->iAmountOfShareButtons > 0 ) {
-                $output = '<a href="javascript:void(0)" class="buttonizer_head" id="buttonizer-sys" onclick="onButtonizerClickEvent(\'Open/Close Buttonizer button\')">' . $sIcon . '</a>' . $this->sOutput;
+                $output = '<a href="javascript:void(0)" class="buttonizer_head" onclick="onButtonizerClickEvent(\'Open/Close Buttonizer button\')">' . $sIcon . '</a>' . $this->sOutput;
             } else {
                 $output = '';
             }
@@ -301,11 +313,14 @@ class Button
         if ( isset( $this->aSettings['google_analytics'] ) && $this->aSettings['google_analytics'] != '' ) {
             $output .= '<script>(function(i,s,o,g,r,a,m){i[\'GoogleAnalyticsObject\']=r;i[r]=i[r]||function(){ (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o), m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m) })(window,document,\'script\',\'https://www.google-analytics.com/analytics.js\',\'ga\');ga(\'create\', \'' . $this->aSettings['google_analytics'] . '\', \'auto\');</script>';
         }
+        list($sShadowColorRed, $sShadowColorGreen, $sShadowColorBlue) = sscanf( $this->aSettings['button_unpushed'], '#%02x%02x%02x' );
         echo  '<div class="buttonizer-button ' . (( $showOnScroll > 0 || $showAfterTimeout > 0 ? 'hide' : '' )) . '" id="buttonizer-button"><div class="buttonizer_inner" id="buttonizer-sys">' . $output . '</div></div>
         <script type="text/javascript">
         buttonizer.init({
             scrollBarTop: ' . $showOnScroll . ',
             showAfter: ' . $showAfterTimeout . ',
+            ' . (( ButtonizerLicense()->is__premium_only() ? 'exitIntent: ' . $this->enableExitIntent() . ',' : '' )) . '
+            ' . (( ButtonizerLicense()->is__premium_only() ? 'exitIntentText: "' . $this->enableExitIntentText() . '",' : '' )) . '
         });
         </script>
         <style>.buttonizer-button { right: ' . $this->aSettings['position_right'] . '%; bottom: ' . $this->aSettings['position_bottom'] . '%; } .buttonizer-button a:hover, .buttonizer-button a:focus{ background:' . $this->aSettings['button_pushed'] . '; } .buttonizer-button a { background:' . $this->aSettings['button_unpushed'] . '; } .buttonizer-button a i { color: ' . $this->aSettings['icon_color'] . '; }</style>' ;

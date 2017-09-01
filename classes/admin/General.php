@@ -27,10 +27,12 @@ class General
     private  $aSubCatagories = array() ;
     private  $aSubPages = array() ;
     private  $aFontAwesome = array() ;
+    private  $oIconManager = array() ;
     private  $bHasProFeature = false ;
-    public function __construct( $aFontAwesome )
+    public function __construct( $aFontAwesome, $oIconManager )
     {
         $this->aFontAwesome = $aFontAwesome;
+        $this->oIconManager = $oIconManager;
         $this->loadData();
         $this->registerStylingSettings();
         $this->registerAdvancedSettings();
@@ -128,8 +130,27 @@ class General
                 </span>
             </span>
             Milliseconds: ', array( &$this, 'field_time_to_timeout' ) );
+        // Exit intent
+        $this->aSubPages['advanced'] .= $this->createFormField( '
+            <span class="info-class">
+                <i class="fa fa-info-circle"></i>
+                <span>
+                    When selected, the buttons will open with a effect when your guest/user tries to escape from your website. The user gets attracted from your buttons.
+                </span>
+            </span>
+            Exit intent', array( &$this, 'field_exit_intent' ) );
+        $this->aSubPages['advanced'] .= $this->createFormField( '
+            <span class="info-class">
+                <i class="fa fa-info-circle"></i>
+                <span>
+                    When the exit intent activates, there will be shown some text next to the head-button. You can edit that here.<br />
+                    <br />
+                    When empty, no message will be shown.
+                </span>
+            </span>
+            Exit intent text', array( &$this, 'field_exit_intent_text' ) );
         $this->aSubPages['advanced'] .= '</tbody></table>';
-        if ( !ButtonizerLicense()->is_not_paying() ) {
+        if ( !ButtonizerLicense()->is_not_paying() && !ButtonizerLicense()->is_plan( 'premium' ) ) {
             $this->aSubPages['advanced'] .= '<div class="buttonizer-pro-text"><i class="fa fa-lock"></i> You are missing the fun! When upgrading to <a href="admin.php?page=Buttonizer-pricing">Buttonizer Pro</a> you will get these features.</div>';
         }
     }
@@ -183,33 +204,12 @@ class General
     
     public function field_icon_icon()
     {
-        $fieldName = 'icon_icon';
-        $icon_image = ( isset( $this->aSavedData[$fieldName] ) ? $this->aSavedData[$fieldName] : '' );
-        $sValueImage = ( isset( $this->aSavedData['custom_icon'] ) ? $this->aSavedData['custom_icon'] : '' );
-        if ( $sValueImage != '' ) {
-            $this->bHasProFeature = true;
-        }
-        $p = '<div class="icon-or-image" data-type="' . (( $sValueImage != '' ? 'image' : 'icon' )) . '">
-		<div class="icon-placeholder" ' . (( $sValueImage != '' ? 'style="display: none;"' : '' )) . '>
-			<div class="placeholder-choose">
-				or <a href="javascript:void(0)">upload image</a>
-			</div>';
-        $p .= '<select name="buttonizer_general_settings[' . $fieldName . ']" id="' . $fieldName . '" style="font-family: \'FontAwesome\', \'Helvetica\';" class="fa-chooser">';
-        $p .= '<option value="+">+</option>';
-        foreach ( $this->aFontAwesome as $key => $row ) {
-            $p .= '<option value="' . $key . '" ' . (( $icon_image == $key ? 'selected="selected"' : '' )) . '>' . $row . ' ' . $key . '</option>';
-        }
-        $p .= '</select>';
-        $p .= '</div><div class="image-placeholder" ' . (( $sValueImage == '' ? 'style="display: none;"' : '' )) . '>';
-        $p .= '
-		<div class="placeholder-choose">
-			or <a href="javascript:void(0)">use an icon</a>
-		</div>
-
-		<div class="form-group smartcat-uploader" data-image="' . $sValueImage . '">
-		    <input type="hidden" name="buttonizer_general_settings[custom_icon]" value="' . $sValueImage . '">
-		</div>
-		</div>';
+        $p = $this->oIconManager->generator( array(
+            'icon'            => ( isset( $this->aSavedData['icon_icon'] ) ? $this->aSavedData['icon_icon'] : '' ),
+            'icon_fieldname'  => 'buttonizer_general_settings[icon_icon]',
+            'image'           => ( isset( $this->aSavedData['custom_icon'] ) ? $this->aSavedData['custom_icon'] : '' ),
+            'image_fieldname' => 'buttonizer_general_settings[custom_icon]',
+        ) );
         return $p;
     }
     
@@ -252,6 +252,17 @@ class General
     public function field_time_to_timeout()
     {
         return '<input type="text" class="buttonizer-click-to-pro" readonly value="0" /><span class="buttonizer-pro-feature">PRO</span>';
+    }
+    
+    // Exit intent
+    public function field_exit_intent()
+    {
+        return '<input type="checkbox" class="buttonizer-click-to-pro" readonly /> <span class="buttonizer-pro-feature">PRO</span>';
+    }
+    
+    public function field_exit_intent_text()
+    {
+        return '<input type="text" class="buttonizer-click-to-pro" readonly value="" /><span class="buttonizer-pro-feature">PRO</span>';
     }
     
     // Share page

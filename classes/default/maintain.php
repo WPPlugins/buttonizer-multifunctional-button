@@ -84,37 +84,37 @@ class Maintain {
                 // Monday
                 'monday_opened_from' => '10:00',
                 'monday_closing_on' => '17:00',
-                'monday_closed' => false,
+                'monday_opened' => false,
 
                 // Tuesday
                 'tuesday_opened_from' => '10:00',
                 'tuesday_closing_on' => '17:00',
-                'tuesday_closed' => false,
+                'tuesday_opened' => false,
 
                 // Wednesday
                 'wednesday_opened_from' => '10:00',
                 'wednesday_closing_on' => '17:00',
-                'wednesday_closed' => false,
+                'wednesday_opened' => false,
 
                 // Thursday
                 'thursday_opened_from' => '10:00',
                 'thursday_closing_on' => '17:00',
-                'thursday_closed' => false,
+                'thursday_opened' => false,
 
                 // Friday
                 'friday_opened_from' => '10:00',
                 'friday_closing_on' => '17:00',
-                'friday_closed' => false,
+                'friday_opened' => false,
 
                 // Saturday
                 'saturday_opened_from' => '10:00',
                 'saturday_closing_on' => '17:00',
-                'saturday_closed' => true,
+                'saturday_opened' => true,
 
                 // Sunday
                 'sunday_opened_from' => '10:00',
                 'sunday_closing_on' => '17:00',
-                'sunday_closed' => true,
+                'sunday_opened' => true,
             );
 
             // Update and save default opening settings

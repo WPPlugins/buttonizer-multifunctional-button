@@ -1,33 +1,31 @@
-function check_day_closed(day) {
-	var closedButton = document.getElementById("buttonizer_" + day + "_closed");
-
-	if(closedButton.checked == true) {
-		document.getElementById("buttonizer_" + day + "_opened_from").disabled = true;
-		document.getElementById("buttonizer_" + day + "_closing_on").disabled = true;
-	}else{
-		document.getElementById("buttonizer_" + day + "_opened_from").disabled = false;
-		document.getElementById("buttonizer_" + day + "_closing_on").disabled = false;
-	}
-}
-
-function initialize_day_closed(day) {
-	var dayButton = document.getElementById("buttonizer_"+ day +"_closed");
-
-	dayButton.onchange = function(){
-		check_day_closed(day);
-	};
-
-	check_day_closed(day);
-}
-
 function initOpeningTimes() {
-    document.addEventListener('DOMContentLoaded', function() {
-    	initialize_day_closed("monday");
-    	initialize_day_closed("tuesday");
-    	initialize_day_closed("wednesday");
-    	initialize_day_closed("thursday");
-    	initialize_day_closed("friday");
-    	initialize_day_closed("saturday");
-    	initialize_day_closed("sunday");
-    }, false);
+	jQuery(document).ready(function() {
+        jQuery(".buttonizer-slider").each(function() {
+			var day = jQuery(this).data("day");
+			var disabled = jQuery("#buttonizer_"+ day +"_opened").is(":checked");
+			var openedFrom = jQuery("#buttonizer_" + day + "_opened_from");
+			var closingOn = jQuery("#buttonizer_" + day + "_closing_on");
+			var slider = jQuery(this);
+
+			
+/* Premium Code Stripped by Freemius */
+
+
+			if(slider.hasClass("buttonizer-click-to-pro")) {
+				slider.slider({
+					range: true,
+					min: 0,
+					max: 1440,
+					disabled: true,
+					values: [ 420, 1020 ]
+				});
+
+				jQuery(".opening-" + day).html("10:00-17:00");
+			}
+        });
+	});
 }
+
+
+/* Premium Code Stripped by Freemius */
+

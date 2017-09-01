@@ -37,80 +37,34 @@ class CompanyOpened
     
     public function createTable()
     {
-        echo  '<table class="opening_hours">' ;
-        echo  '<thead><td></td><td>Monday</td><td>Tuesday</td><td>Wednesday</td><td>Thursday</td><td>Friday</td><td>Saturday</td><td>Sunday</td></thead>' ;
-        echo  '<tbody>' ;
-        // Opened
-        echo  '<tr>
-    				<td><b>Opened from ' . (( ButtonizerLicense()->is__premium_only() ? ( !ButtonizerLicense()->is_plan( 'premium' ) ? '<span class="buttonizer-pro-feature">PRO</span>' : '' ) : '<span class="buttonizer-pro-feature">PRO</span>' )) . '</b></td>
-    				<td>' . $this->fieldOpeningTimeSelector( 'monday', false ) . '</td>
-    				<td>' . $this->fieldOpeningTimeSelector( 'tuesday', false ) . '</td>
-    				<td>' . $this->fieldOpeningTimeSelector( 'wednesday', false ) . '</td>
-    				<td>' . $this->fieldOpeningTimeSelector( 'thursday', false ) . '</td>
-    				<td>' . $this->fieldOpeningTimeSelector( 'friday', false ) . '</td>
-    				<td>' . $this->fieldOpeningTimeSelector( 'saturday', false ) . '</td>
-    				<td>' . $this->fieldOpeningTimeSelector( 'sunday', false ) . '</td>
-    			</tr>' ;
-        // Opened
-        echo  '<tr>
-    				<td><b>Closing at ' . (( ButtonizerLicense()->is__premium_only() ? ( !ButtonizerLicense()->is_plan( 'premium' ) ? '<span class="buttonizer-pro-feature">PRO</span>' : '' ) : '<span class="buttonizer-pro-feature">PRO</span>' )) . '</b></td>
-    				<td>' . $this->fieldOpeningTimeSelector( 'monday', true ) . '</td>
-    				<td>' . $this->fieldOpeningTimeSelector( 'tuesday', true ) . '</td>
-    				<td>' . $this->fieldOpeningTimeSelector( 'wednesday', true ) . '</td>
-    				<td>' . $this->fieldOpeningTimeSelector( 'thursday', true ) . '</td>
-    				<td>' . $this->fieldOpeningTimeSelector( 'friday', true ) . '</td>
-    				<td>' . $this->fieldOpeningTimeSelector( 'saturday', true ) . '</td>
-    				<td>' . $this->fieldOpeningTimeSelector( 'sunday', true ) . '</td>
-    			</tr>' ;
-        // Closed today
-        echo  '<tr>
-    				<td><b>Is it closed today? ' . (( ButtonizerLicense()->is__premium_only() ? ( !ButtonizerLicense()->is_plan( 'premium' ) ? '<span class="buttonizer-pro-feature">PRO</span>' : '' ) : '<span class="buttonizer-pro-feature">PRO</span>' )) . '</b></td>
-    				<td>' . $this->fieldClosedToday( 'monday' ) . '</td>
-    				<td>' . $this->fieldClosedToday( 'tuesday' ) . '</td>
-    				<td>' . $this->fieldClosedToday( 'wednesday' ) . '</td>
-    				<td>' . $this->fieldClosedToday( 'thursday' ) . '</td>
-    				<td>' . $this->fieldClosedToday( 'friday' ) . '</td>
-    				<td>' . $this->fieldClosedToday( 'saturday' ) . '</td>
-    				<td>' . $this->fieldClosedToday( 'sunday' ) . '</td>
-    			</tr>' ;
-        echo  '</tbody>' ;
-        echo  '</table>' ;
+        echo  '<div class="time-table">' ;
+        echo  '<h4>' . $this->fieldOpenedToday( 'monday' ) . '</h4>' ;
+        echo  $this->fieldOpeningTimeSelector( 'monday', false ) ;
+        echo  '<h4>' . $this->fieldOpenedToday( 'tuesday' ) . '</h4>' ;
+        echo  $this->fieldOpeningTimeSelector( 'tuesday', false ) ;
+        echo  '<h4>' . $this->fieldOpenedToday( 'wednesday' ) . '</h4>' ;
+        echo  $this->fieldOpeningTimeSelector( 'wednesday', false ) ;
+        echo  '<h4>' . $this->fieldOpenedToday( 'thursday' ) . '</h4>' ;
+        echo  $this->fieldOpeningTimeSelector( 'thursday', false ) ;
+        echo  '<h4>' . $this->fieldOpenedToday( 'friday' ) . '</h4>' ;
+        echo  $this->fieldOpeningTimeSelector( 'friday', false ) ;
+        echo  '<h4>' . $this->fieldOpenedToday( 'saturday' ) . '</h4>' ;
+        echo  $this->fieldOpeningTimeSelector( 'saturday', false ) ;
+        echo  '<h4>' . $this->fieldOpenedToday( 'sunday' ) . '</h4>' ;
+        echo  $this->fieldOpeningTimeSelector( 'sunday', false ) ;
+        echo  '</div>' ;
+        echo  '<script>initOpeningTimes()</script>' ;
         echo  '<div class="buttonizer-pro-text"><i class="fa fa-lock"></i> You are missing the fun! When upgrading to <a href="admin.php?page=Buttonizer-pricing">Buttonizer Pro</a> you will unlock opening hours.</div>' ;
     }
     
-    public function fieldOpeningTimeManager( $value )
+    public function fieldOpeningTimeSelector( $sDay )
     {
-        $sSelectBuilder = '';
-        // Get all 24-hours from a day
-        for ( $i = 0 ;  $i < 24 ;  $i++ ) {
-            // Set a zero before the hours less than 10 hours. (00, 01, 02 ...)
-            if ( $i < 10 ) {
-                $i = '0' . $i;
-            }
-            // Get all minutes in this hour
-            for ( $j = 0 ;  $j < 60 ;  $j++ ) {
-                // Set a zero before the minutes less than 10 minutes. (00, 01, 02 ...)
-                if ( $j < 10 ) {
-                    $j = '0' . $j;
-                }
-                // Make a readable string. 00:00, 12:43, 16:16, ...
-                $sTime = $i . ':' . $j;
-                // Make a query
-                $sSelectBuilder .= '<option value=\'' . $sTime . '\'' . (( $value == $sTime ? 'selected="selected"' : '' )) . '>' . $sTime . '</option>';
-            }
-        }
-        return $sSelectBuilder;
+        return '<div class="buttonizer-slider buttonizer-click-to-pro" data-day="' . $sDay . '"></div>';
     }
     
-    public function fieldOpeningTimeSelector( $sDay, $bIsClosedSelector = false )
+    public function fieldOpenedToday( $sDay = 'monday' )
     {
-        $sName = 'buttonizer_' . $sDay . '_' . (( $bIsClosedSelector == false ? 'opened_from' : 'closing_on' ));
-        return '<select class="buttonizer-click-to-pro" readonly><option disabled selected>' . (( $bIsClosedSelector == false ? '10:00' : '17:00' )) . '</option></select>';
-    }
-    
-    public function fieldClosedToday( $sDay = 'monday' )
-    {
-        return '<input type="checkbox" class="buttonizer-click-to-pro" readonly />';
+        return '<input type="checkbox" class="buttonizer-click-to-pro" readonly /> <span class="buttonizer-click-to-pro">Opened on ' . $sDay . ' (<span class="opening-' . $sDay . '"></span>)</span>';
     }
 
 }

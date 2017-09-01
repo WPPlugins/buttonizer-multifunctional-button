@@ -550,3 +550,57 @@ h2 .button {
     vertical-align: top;
     color: #FFFFFF;
 }
+
+.time-table {
+    max-width: 700px;
+}
+
+/* jQuery slider */
+.ui-slider {
+    position: relative;
+    text-align: left;
+    height: 4px;
+    border: 1px solid rgba(46, 119, 137, 0.17);
+    background-color: #e5e5e5;
+    border-radius: 3px;
+    -webkit-border-radius: 3px;
+    -moz-border-radius: 3px;
+}
+
+.ui-slider.ui-slider-disabled {
+    opacity: 0.5;
+}
+
+.ui-slider .ui-slider-handle {
+    position: absolute;
+    z-index: 2;
+    width: 25px;
+    height: 25px;
+    cursor: default;
+    -ms-touch-action: none;
+    touch-action: none;
+
+    border-radius: 100%;
+    -webkit-border-radius: 100%;
+    -moz-border-radius: 100%;
+
+    margin-left: -8px;
+
+    border: 1px solid #c5c5c5;
+    background: #f6f6f6;
+    font-weight: normal;
+    color: #454545;
+
+    top: -12px;
+}
+
+.ui-slider .ui-slider-range {
+    position: absolute;
+    z-index: 1;
+    height: 4px;
+    top: -1px;
+    font-size: .7em;
+    display: block;
+    border: 1px solid rgba(48, 120, 138, 0.29);
+    background: #ee8216;
+}

@@ -3,7 +3,7 @@
 Plugin Name: Buttonizer - Smart Floating Action Button
 Plugin URI:  https://buttonizer.pro
 Description: The Buttonizer is a new way to give a boost to your number of interactions, actions and conversions from your website visitor by adding one or multiple Customizable Smart Floating Button in the corner of your website.
-Version:     1.0.2
+Version:     1.0.3
 Author:      Buttonizer
 Author URI:  https://buttonizer.pro
 License:     GPL2
@@ -31,7 +31,7 @@ Copyright 2017 Buttonizer
 define('BUTTONIZER_NAME', 'buttonizer');
 define('BUTTONIZER_DIR', dirname(__FILE__));
 define('BUTTONIZER_PLUGIN_DIR', __FILE__ );
-define('BUTTONIZER_VERSION','1.0.2');
+define('BUTTONIZER_VERSION','1.0.3');
 
 # No script kiddies
 defined( 'ABSPATH' ) or die('No script kiddies please!');
@@ -137,11 +137,11 @@ $oButtonizer->get()->add_action('after_uninstall', 'buttonizer_uninstall_cleanup
 // System, buttonizer is loaded
 do_action('buttonizer_loaded');
 
-if(defined("BUTTONIZER_DEFINED")) {
-    echo "<div style='clear: both;'></div><img src='". plugins_url('/assets/buttonizer.png', BUTTONIZER_PLUGIN_DIR) ."' style='height: 40px; margin-right: 10px; float: left; vertical-align: top;'> Hey, looks like you try to install me (Buttonizer), while you already have an older version (or the free version) installed and activated? Deactivate all older Buttonizer plugins before trying again.<div style='clear: both; height: 20px'></div>";
-    trigger_error("Error", E_USER_ERROR);
-    exit;
-}
+// if(defined("BUTTONIZER_DEFINED")) {
+//     echo "<div style='clear: both;'></div><img src='". plugins_url('/assets/buttonizer.png', BUTTONIZER_PLUGIN_DIR) ."' style='height: 40px; margin-right: 10px; float: left; vertical-align: top;'> Hey, looks like you try to install me (Buttonizer), while you already have an older version (or the free version) installed and activated? Deactivate all older Buttonizer plugins before trying again.<div style='clear: both; height: 20px'></div>";
+//     trigger_error("Error", E_USER_ERROR);
+//     exit;
+// }
 
 // Ok, define
 define('BUTTONIZER_DEFINED','1.0');

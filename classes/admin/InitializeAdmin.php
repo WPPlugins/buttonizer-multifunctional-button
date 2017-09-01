@@ -26,6 +26,7 @@ class InitializeAdmin {
     // Define some data
 	private $aButtonizerPageButtons;
     private $aPluginTabs = array();
+	private $oIconManager = null;
     private $aFontAwesome = null;
 
     // Construct
@@ -65,9 +66,9 @@ class InitializeAdmin {
     /* Get media */
     public function getPluginScripts() {
         wp_enqueue_media();
-        wp_enqueue_style( 'wp-color-picker' );
-        wp_enqueue_script( /*'fab-script', plugins_url( 'js/fab-script.js', __FILE__ ),*/
-            array( 'jquery','wp-color-picker' ),
+        wp_enqueue_style(array('wp-color-picker'));
+        wp_enqueue_script(
+            array( 'jquery','wp-color-picker','jquery-ui-slider'),
             false,
             true
         );
@@ -96,6 +97,10 @@ class InitializeAdmin {
      * Tabs and things
      */
     function plugin_options_page() {
+		// Add IconManager
+		require BUTTONIZER_DIR . '/classes/admin/IconManager.php';
+		$this->oIconManager = new IconManager($this->aFontAwesome);
+
 		$tab = isset($_GET['tab']) ? $_GET['tab'] : 'buttonizer_buttons';
 
 		?>
@@ -227,7 +232,7 @@ class InitializeAdmin {
      public function getPageGeneralSettings() {
          require BUTTONIZER_DIR . '/classes/admin/General.php';
 
-         new General($this->aFontAwesome);
+         new General($this->aFontAwesome, $this->oIconManager);
      }
 
      /* Buttonizer opening times */

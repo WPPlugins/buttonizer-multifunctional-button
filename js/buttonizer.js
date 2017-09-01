@@ -1,21 +1,29 @@
 var buttonizer = {
     settings: {
         buttonizerOpened: false,
+        buttonizerHasOpened: false,
         wHeight: 0,
         scrollBarTop: 0,
         showAfter: 0,
+        exitIntent: 0,
+        exitIntentText: 'Are you looking for this?',
         currentPageUrl: '',
-        currentPageTitle: ''
+        currentPageTitle: '',
+        showedExitIntent: false,
     },
     init: function(options) {
         options = jQuery.extend({
             scrollBarTop: 0,
             showAfter: 0,
+            exitIntent: 0,
+            exitIntentText: 'Are you looking for this?'
         }, options);
 
         this.settings.scrollBarTop = options.scrollBarTop;
         this.settings.showAfter = options.showAfter;
         this.settings.wHeight = Math.max(document.body.scrollHeight, document.body.offsetHeight, document.documentElement.clientHeight, document.documentElement.scrollHeight, document.documentElement.offsetHeight);
+        this.settings.exitIntent = options.exitIntent;
+        this.settings.exitIntentText = options.exitIntentText;
 
         document.addEventListener('DOMContentLoaded', this.ready);
     },
@@ -25,6 +33,10 @@ var buttonizer = {
                 if(buttonizer.settings.buttonizerOpened && !document.getElementById("buttonizer-button").contains(e.target)) {
                     document.getElementById("buttonizer-sys").className = 'buttonizer_inner';
                     buttonizer.settings.buttonizerOpened = false;
+
+                    if(document.querySelector("#buttonizer-sys .buttonizer_head .text") != null) {
+                        document.querySelector("#buttonizer-sys .buttonizer_head .text").remove();
+                    }
                 }
             }, false);
 
@@ -32,6 +44,10 @@ var buttonizer = {
                 if(buttonizer.settings.buttonizerOpened == true) {
                     document.getElementById("buttonizer-sys").className = 'buttonizer_inner';
                     buttonizer.settings.buttonizerOpened = false;
+
+                    if(document.querySelector("#buttonizer-sys .buttonizer_head .text") != null) {
+                        document.querySelector("#buttonizer-sys .buttonizer_head .text").remove();
+                    }
                 }else{
                     document.getElementById("buttonizer-sys").className = 'buttonizer_inner opened';
                     buttonizer.settings.buttonizerOpened = true;
