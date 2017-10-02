@@ -136,6 +136,20 @@ h2 .button {
     background-color: #e6e6e6;
     cursor: pointer;
     font-size: 18px;
+    position: relative;
+}
+
+.button-row .row-info .mover {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 65px;
+    cursor: move;
+}
+
+.button-row .row-info span i {
+    cursor: move;
 }
 
 .button-row .row-info i {
@@ -186,6 +200,45 @@ h2 .button {
 
 .button-row .row-info .delete-button:hover {
     text-decoration: underline;
+}
+
+.button-row .row-info .is-live-button, .button-row .row-info .must-save-button {
+    border: 1px solid #dc2323;
+    color: #dc2323;
+    border-radius: 4px;
+    -moz-border-radius: 4px;
+    -webkit-border-radius: 4px;
+    padding: 3px 15px;
+    float: right;
+    font-size: 11px;
+    text-transform: uppercase;
+    font-weight: 600;
+    text-decoration: none;
+    margin-top: -3px;
+    margin-right: 10px;
+}
+
+.button-row .row-info .is-live-button i, .button-row .row-info .must-save-button i {
+    font-size: 9px;
+    margin: -3px 5px 0 0;
+    padding: 0;
+    vertical-align: middle;
+}
+
+.button-row .row-info .is-live-button {
+    cursor: default;
+}
+
+.button-row .row-info .must-save-button {
+    color: #4575fe;
+    border-color: #4575fe;
+    padding: 6px 15px;
+    margin-top: -5px;
+    cursor: pointer;
+}
+
+.button-row .row-info .must-save-button i {
+    font-size: 14px;
 }
 
 .button-row.button-row-disabled .row-info >.delete-button {

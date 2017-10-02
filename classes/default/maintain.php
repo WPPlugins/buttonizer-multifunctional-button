@@ -133,13 +133,18 @@ class Maintain {
      * Mobile or desktop check
      */
     public function isMobile() {
-        if (strpos($_SERVER['HTTP_USER_AGENT'], 'Mobile') !== false ||
-            strpos($_SERVER['HTTP_USER_AGENT'], 'Android') !== false ||
-            strpos($_SERVER['HTTP_USER_AGENT'], 'Silk/') !== false ||
-            strpos($_SERVER['HTTP_USER_AGENT'], 'Kindle') !== false ||
-            strpos($_SERVER['HTTP_USER_AGENT'], 'BlackBerry') !== false ||
-            strpos($_SERVER['HTTP_USER_AGENT'], 'Opera Mini') !== false ||
-            strpos($_SERVER['HTTP_USER_AGENT'], 'Opera Mobi') !== false )
+        if (
+            isset($_SERVER['HTTP_USER_AGENT']) &&
+            (
+                strpos($_SERVER['HTTP_USER_AGENT'], 'Mobile') !== false ||
+                strpos($_SERVER['HTTP_USER_AGENT'], 'Android') !== false ||
+                strpos($_SERVER['HTTP_USER_AGENT'], 'Silk/') !== false ||
+                strpos($_SERVER['HTTP_USER_AGENT'], 'Kindle') !== false ||
+                strpos($_SERVER['HTTP_USER_AGENT'], 'BlackBerry') !== false ||
+                strpos($_SERVER['HTTP_USER_AGENT'], 'Opera Mini') !== false ||
+                strpos($_SERVER['HTTP_USER_AGENT'], 'Opera Mobi') !== false
+            )
+        )
         {
             // Is mobile
             return true;

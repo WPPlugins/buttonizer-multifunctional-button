@@ -1,10 +1,10 @@
 === Wordpress Smart Floating Action and Conversion Button Plugin - Buttonizer ===
-Contributors: Buttonizer
+Contributors: Buttonizer, freemius
 Buy plugin: https://buttonizer.pro
 Tags: conversion button, smart action button, call button, smart button, buttonizer, floating action button, google event tracking, material design, call to action, conversion, Social Sharing, button
 Requires at least: 4.2
 Tested up to: 4.8.1
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -108,7 +108,11 @@ And the beauty of all: All actions are hidden in one button. The moment a visito
 In fact the Buttonizer is an addiction to use. You’re website visitors will interact as never before.
 
 == Changelog ==
- 
+Added new features:
+- You can drag and drop buttons now
+- 'Live' or 'save button' added next to the button (when changed), see what's saved and what not
+- Fixed some bugs
+
 = 1.0.3 =
 Added new feature:
 - Exit intent: Buttons will expand 

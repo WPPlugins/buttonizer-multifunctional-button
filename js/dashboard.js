@@ -117,6 +117,7 @@ var buttonizer = {
         });
 
         buttonizer.loadPageCategorie();
+        buttonizer.addSortable();
     },
 
     proInfoWindow: function() {
@@ -206,6 +207,25 @@ var buttonizer = {
         });
     },
 
+    addSortable: function() {
+        var sortable = new Sortable(document.getElementById("button-rows"), {
+        	group: "button-rows",
+        	sort: true,
+        	animation: 150,
+        	scroll: true,
+        	scrollSensitivity: 30,
+        	scrollSpeed: 10,
+
+        	onSort: function (evt) {
+                jQuery("#" + evt.clone.children[0].id + " .row-info").css({
+                    opacity: .45,
+                }).delay(500).animate({
+                    opacity: 1,
+                }, 500);
+        	}
+        });
+    },
+
     saveAnimation: function() {
         jQuery(".savebutton").each(function() {
             jQuery(this).html('<i class="fa fa-cog fa-spin"></i> <span>Saving</span>');
@@ -218,6 +238,10 @@ var buttonizer = {
      * Buttons
      */
     initButtons: function() {
+        jQuery(".button-row .savebutton").each(function() {
+            jQuery(this).click(buttonizer.saveAnimation);
+        });
+
         jQuery(".button-row").each(function() {
             var rowObj = jQuery(this);
             var rowId = jQuery(this).attr("button-id")
@@ -241,7 +265,9 @@ var buttonizer = {
                     jQuery(e.target).hasClass('fa-desktop') ||
                     jQuery(e.target).hasClass('fa-mobile') ||
                     jQuery(e.target).hasClass('fa-pencil') ||
-                    jQuery(e.target).hasClass('mobiledesktop')
+                    jQuery(e.target).hasClass('mobiledesktop') ||
+                    jQuery(e.target).hasClass('is-live-button') ||
+                    jQuery(e.target).hasClass('must-save-button')
                 ) {
                     return;
                 }
@@ -300,6 +326,11 @@ var buttonizer = {
             jQuery("#button_"+ rowId +"_icon").change(function(e) {
                 console.log("test");
                 rowObj.find(".button-icon").attr('class', "fa "+ jQuery(this).val() +" button-icon");
+            });
+
+            jQuery("#btn_row_" + rowId + " input").change(function() {
+                jQuery("#btn_row_" + rowId + " .row-info .is-live-button").hide();
+                jQuery("#btn_row_" + rowId + " .row-info .must-save-button").show();
             });
 
             if(isCategory) {
@@ -384,6 +415,9 @@ var buttonizer = {
             jQuery("#btn_row_" + id + " .row-info .mobile-button").addClass("selected");
             jQuery("#button_"+ id +"_show_on_phone").click();
         }
+
+        jQuery("#btn_row_" + rowId + " .row-info .is-live-button").hide();
+        jQuery("#btn_row_" + rowId + " .row-info .must-save-button").show();
     },
 
     toggleDesktop: function(id) {
@@ -396,6 +430,9 @@ var buttonizer = {
             jQuery("#btn_row_" + id + " .row-info .desktop-button").addClass("selected");
             jQuery("#button_"+ id +"_show_on_desktop").click();
         }
+
+        jQuery("#btn_row_" + rowId + " .row-info .is-live-button").hide();
+        jQuery("#btn_row_" + rowId + " .row-info .must-save-button").show();
     },
 
     addRow: function() {
@@ -417,7 +454,7 @@ var buttonizer = {
         var newData = defaultRow.replace('/-1/g', numberOfButtons);
         newData = newData.replace('-1', numberOfButtons);
 
-        jQuery("#button-rows, #page-categories").append('<div class="button-row ' + (isCategory ? 'is_category' : '') + '" id="btn_row_'+ numberOfButtons +'" button-id="'+ numberOfButtons +'">' + newData + '</div>');
+        jQuery("#button-rows, #page-categories").append((!isCategory ? '<li>' : '') + '<div class="button-row ' + (isCategory ? 'is_category' : '') + '" id="btn_row_'+ numberOfButtons +'" button-id="'+ numberOfButtons +'">' + newData + '</div>' + (!isCategory ? '</li>' : ''));
 
         clearInterval(buttonizer.setTimouts.a);
         clearInterval(buttonizer.setTimouts.b);
@@ -455,6 +492,8 @@ var buttonizer = {
             buttonizer.faInit();
             buttonizer.loadPageCategorie();
             jQuery("#new-button").removeAttr('disabled').removeClass('disabled');
+
+            jQuery("#btn_row_"+ numberOfButtons + " .savebutton").show();
         }, 400);
     },
 
