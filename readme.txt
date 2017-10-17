@@ -1,20 +1,20 @@
-=== Wordpress Smart Floating Action and Conversion Button Plugin - Buttonizer ===
+﻿=== Wordpress Smart Floating Action and Conversion Button Plugin - Buttonizer ===
 Contributors: Buttonizer, freemius
 Buy plugin: https://buttonizer.pro
-Tags: conversion button, smart action button, call button, smart button, buttonizer, floating action button, google event tracking, material design, call to action, conversion, Social Sharing, button
+Tags: floating menu, action button, call button, floating action button, Social Sharing button
 Requires at least: 4.2
 Tested up to: 4.8.1
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Add & manage floating action buttons. From call buttons to social sharing buttons. Add page rules and decide to show your buttons on desktop, mobile or both.
+Add & manage floating action buttons. From call buttons to social sharing buttons. Add page rules and decide to show your floating menu on desktop, mobile or both.
 
 == Description ==
 
 The Buttonizer is a smart conversion-targeted button that will make your website more efficient. From making a simple call button, to a navigation button to open Facebook messenger. The Buttonizer is a new way to give a boost to your number of interactions, actions and conversions from your website visitor by adding one or multiple Customizable Smart Multifunctional Floating Button in the corner of your website.
 
-With the Buttonizer it's possible to add buttons to a select number of pages with "page rules", decide for each button if it shows on mobile and/or desktop, style your button with your own icons & colors, add social sharing buttons, Show the button on opening hours and make use of many more rules.
+With the Buttonizer it&#39;s possible to add buttons to a select number of pages with "page rules", decide for each button if it shows on mobile and/or desktop, style your button with your own icons & colors, add social sharing buttons, Show the button on opening hours and make use of many more rules.
 
 And the beauty of all: All actions are hidden in one button. The moment a visitor clicks on your Floating Action Button it will *pop* all specific buttons you've set for that page. Track each single button in Google Analytics so you can see which actions your visitors prefer.
 
@@ -23,6 +23,7 @@ Download the Buttonizer for free and make your first Smart Conversion Button in 
 = Major features in Buttonizer include: =
 
 * **Floating Action Buttons** - Make different action buttons, like a call button on your mobile website;
+* **Floating Menu** - Create a dynamic Floating Menu, style each button and choose which items are shown on mobile, desktop or both;
 * **No coding** - The plugin takes care of everything;
 * **Styling options** - Style your button by choosing your color with an easy color-picker;
 * **Positioning** - Easily choose the position of your button;
@@ -37,9 +38,13 @@ Download the Buttonizer for free and make your first Smart Conversion Button in 
 
 Download the free version or go premium and get to add an infinite number of buttons and page rules.
 
-= MAKE A FLOATING CALL BUTTON ONLY FOR MOBILE WITH BUTTONIZER =
+= CALL NOW: MAKE A FLOATING CALL BUTTON ONLY FOR MOBILE WITH BUTTONIZER =
 
 Make it a lot more easier for your mobile website visitors to call you. With the Buttonizer you can easily make a floating call button for your mobile website. In just 2 minutes you can make your own click to call button.
+
+= FLOATING MENU =
+
+Create Dynamic Floating Menus. Choose the positioning of your menu, style your buttons, choose which actions (menu items) are shown on a set of rules (pages, desktop/mobile, opening hours etc.)
 
 = STYLING OPTIONS & ICONS =
 
@@ -53,13 +58,13 @@ Decide for each button if you want to show it on your desktop, mobile or both. S
 
 Of Course you can add a button for all your pages. But it is also possible to show a floating action button on specific pages. How? By easily adding a page category to the button. In a page category you can simply include or exclude the selected pages. This way you can add a specific floating call button selected pages and every page has its own conversion purpose.
 
-= OPENING HOURS =
+= SHOW ON/AFTER OPENING HOURS =
 
-Show a floating action button only when your business is open. As an example: Add Facebook Messenger as a button and set it to show only on opening hours so your clients won't chat with your company outside opening hours.
+Show a floating action button only when your business is open or closed. As an example: Add Facebook Messenger as a button and set it to show only on opening hours so your clients won't chat with your company outside opening hours. You can then add another button that is only shown after opening hours.
 
 = AUTO EVENT TRACKING IN GOOGLE ANALYTICS =
 
-Each button gets tracked on your website as long as your Google Analytics code is installed on your website. When you don�t have it installed, or you have Google Tag Manager installed instead but still want to track your clicks on your floating action buttons? Than you can add you Google Analytics code manually in the setting tab of Buttonizer.
+Each button gets tracked on your website as long as your Google Analytics code is installed on your website. When you don&#39;t have it installed, or you have Google Tag Manager installed instead but still want to track your clicks on your floating action buttons? Than you can add you Google Analytics code manually in the setting tab of Buttonizer.
 
 The best thing of all, the name you give to your button, is also seen in your Google analytics event page so you always know which buttons outperform the other.
 
@@ -70,6 +75,9 @@ If you have a blog, share news articles, or have lucrative products that people 
 = LET YOUR BUTTONIZER SHOW ON THE BASIS OF YOUR WEB VISITORS BEHAVIOR =
 
 You can decide if you want your Buttonizer to show after a specific amount of time that your visitor is on your website or when after a percentage amount of scroll on a page. For example, the scroll depth option can come in handy when you have a blog and you want to display social sharing options after your visitor has red a good part of your article. This way you ask the attention of your readers at just the right time.
+
+It is also possible to add Exit Intent. The floating action button will show itself when a visitors tries to leave the website.
+
 
 == Installation ==
 
@@ -83,7 +91,7 @@ You can decide if you want your Buttonizer to show after a specific amount of ti
 * Click the Activate Plugin link.
 
 = For manual installation: =
-* You should have access to the server where WordPress is installed. If you don't, see your system administrator.
+* You should have access to the server where WordPress is installed. If you don&#39;t, see your system administrator.
 * Copy the plugin zip file up to your server and unzip it somewhere on the file system.
 * Copy the "Buttonizer" folder into the /wp-content/plugins directory of your WordPress installation.
 * Login to your website and go to the Plugins section of your admin panel.
@@ -101,19 +109,33 @@ The Buttonizer is a new way to give a boost to your number of interactions, acti
 
 = What's the difference between floating action buttons or other conversion buttons? =
 
-With Buttonizer you don't just add the same button to every page on your website. No, the key is that each action must be relevant. With the Buttonizer it's possible to add buttons to a select number of pages with "page rules", decide for each button if it shows on mobile and/or desktop, style your button with your own icons & colors, add social sharing buttons, Show the button on opening hours and make use of many more rules.
+With Buttonizer you don't just add the same button to every page on your website. No, the key is that each action must be relevant. With the Buttonizer it&#39;s possible to add buttons to a select number of pages with "page rules", decide for each button if it shows on mobile and/or desktop, style your button with your own icons & colors, add social sharing buttons, Show the button on opening hours and make use of many more rules.
 
-And the beauty of all: All actions are hidden in one button. The moment a visitor clicks on your Floating Action Button it will *pop* all specific buttons you�ve set for that page. Track each single button in Google Analytics so you can see which actions your visitors prefer.
+And the beauty of all: All actions are hidden in one button. The moment a visitor clicks on your Floating Action Button it will *pop* all specific buttons you&#39;ve set for that page. Track each single button in Google Analytics so you can see which actions your visitors prefer.
 
-In fact the Buttonizer is an addiction to use. You�re website visitors will interact as never before.
+In fact the Buttonizer is an addiction to use. You&#39;re website visitors will interact as never before.
 
 == Changelog ==
 
+= 1.0.6 =
+Added new feature: Change the color of each button
+From now on you can change the color of each floating action button you make. If you want to create a Floating Menu with different button colors, it is now possible!
+
+Added new feature: New animation floating menu
+We now have a new animation to open the floating menu (multiple floating action). Instead of showing the buttons on the top of each other you can the floating buttons make a 45 degrees circle.
+
+= 1.0.5 =
+Added new feature: Add own images and icons
+You can now add your own images and icons for each button instead of only the main button :).
+
+= 1.0.4 =
+Added new feature: Drag & Drop for floating menu
+- Drag & Drop. You can Drag & Drop your buttons so you can choose in which order you buttons get show when you want to show more then one button on one page. This is perfect when you want to add a Floating Menu. You can easily change the positions of your buttons.
+- We did some bugfixing
+
 = 1.0.3 =
 Added new feature:
-- Exit intent: Buttons will expand
-
-
+- Exit intent: Let you Floating Action Buttons with a clean ’pop’ when your visitor tries to leave your website. By adding exit intent you can increase the number of conversions and keep your leaving webvisitors
 
 = 1.0.2 =
 Launch of the Buttonizer Floating Action Button Plugin!

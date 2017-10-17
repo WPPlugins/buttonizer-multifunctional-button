@@ -35,20 +35,6 @@ var buttonizer = {
             buttonizer.settings.hasChanges = true;
         });
 
-        var iconImage = jQuery.wpMediaUploader({
-            target : '.smartcat-uploader', // The class wrapping the textbox
-            uploaderTitle : 'Select or upload image', // The title of the media upload popup
-            uploaderButton : 'Set image', // the text of the button in the media upload popup
-            multiple : false, // Allow the user to select multiple images
-            buttonText : '<i class="fa fa-image"></i> <span>Upload image</span>', // The text of the upload button
-            buttonClass : '.smartcat-upload', // the class of the upload button
-            previewSize : '32px', // The preview image size
-            modal : false, // is the upload button within a bootstrap modal ?
-            buttonStyle : { // style the button
-
-            },
-        });
-
         setTimeout(function() {
             // Init preview button
             jQuery('.button-preview').css({
@@ -66,6 +52,10 @@ var buttonizer = {
             });
         }, 500);
 
+        jQuery(".vertical-tabs .icon-or-image").each(function() {
+            buttonizer.iconImageHandler(jQuery(this));
+        });
+
         // Remove the spam from other plugins
         setTimeout(function() {
             var foundOurContent = false;
@@ -82,27 +72,6 @@ var buttonizer = {
             }
         }, 1000);
 
-        jQuery(".icon-or-image").each(function() {
-            var type = jQuery(this).data("type");
-            var currentContainer = jQuery(this);
-
-            jQuery(this).find(".placeholder-choose a").click(function() {
-                if(type == 'image') {
-                    type = 'icon';
-
-                    currentContainer.find(".image-placeholder").hide();
-                    currentContainer.find(".icon-placeholder").show();
-
-                    currentContainer.find("input").val("");
-                }else {
-                    type = 'image';
-
-                    currentContainer.find(".image-placeholder").show();
-                    currentContainer.find(".icon-placeholder").hide();
-                }
-            });
-        });
-
         // Hash
         if(document.location.hash != "") {
             var tabKey = document.location.hash;
@@ -117,7 +86,10 @@ var buttonizer = {
         });
 
         buttonizer.loadPageCategorie();
-        buttonizer.addSortable();
+
+        if(!jQuery(".button-row").hasClass("is_category")) {
+            buttonizer.addSortable();
+        }
     },
 
     proInfoWindow: function() {
@@ -134,8 +106,8 @@ var buttonizer = {
             '<div class="color-buttonizer-blue buttonizer-pro-checklist"><i class="fa fa-check"></i> Show on timeout</div>' +
             '<br />' +
             '<p class="color-buttonizer text-right"><b>Do you <span><i class="fa fa-heart"></i></span> these features?</b></p>',
-            closeText: 'Upgrade',
-            callback: function() {
+            confirmText: 'Upgrade',
+            onConfirm: function() {
                 document.location.href = 'admin.php?page=Buttonizer-pricing';
             }
         });
@@ -171,6 +143,144 @@ var buttonizer = {
         // jQuery("type[name=_wp_http_referer]").val();
     },
 
+    iconImageHandler: function(currentContainer) {
+        var type = currentContainer.data("type");
+
+        // Chooser
+        currentContainer.find(".placeholder-choose a").click(function() {
+            if(type == 'image') {
+                type = 'icon';
+
+                currentContainer.find(".image-placeholder").hide();
+                currentContainer.find(".icon-placeholder").show();
+
+                currentContainer.find("input").val("");
+            }else {
+                type = 'image';
+
+                currentContainer.find(".image-placeholder").show();
+                currentContainer.find(".icon-placeholder").hide();
+            }
+        });
+
+        // Insert image and icon type
+        currentContainer.find(".image-uploader-button").click(function(e) {
+            e.preventDefault();
+
+            var custom_uploader = wp.media({
+                title: 'Choose button icon',
+                multiple: false
+            })
+            .on('select', function() {
+                var attachment = custom_uploader.state().get('selection').first().toJSON();
+                currentContainer.find('.button-preview img').attr( 'src', attachment.url).show();
+                currentContainer.find(".button-preview").show();
+
+                currentContainer.find('input').val(attachment.url);
+            })
+            .open();
+        });
+    },
+
+    colorPaletHandler: function(colorPalet) {
+        var buttonId = colorPalet.attr("data-btnid");
+        var customColors = false;
+        var currentColors = {
+            default: buttonizer.rgb2hex(colorPalet.find(".color.default").css('background-color')),
+            pushed: buttonizer.rgb2hex(colorPalet.find(".color.pushed").css('background-color')),
+            icon: buttonizer.rgb2hex(colorPalet.find(".color.icon").css('background-color'))
+        };
+
+        jQuery("#btn_row_"+ buttonId +" .button-preview").css({ 'background-color': currentColors.default });
+
+        colorPalet.click(function() {
+            var randomText = (buttonizer.settings.windowNumber + 1);
+
+            buttonizer.createWindow({
+                title: 'Choose colors',
+                text:
+                    '<p>Choose the colors here of your button. You can give every button different colors.</p>' +
+                    '<table width="100%" class="color-chooser-table">' +
+                        '<tr><td width="150">' +
+                            '<b>Button color</b>' +
+                            '</td><td>' +
+                            '<input type="text" class="colorpalet-initializer" value="'+ currentColors.default +'" id="color_default_'+ randomText +'" />' +
+                        '</td></tr>' +
+
+                        '<tr><td>' +
+                            '<b>Pushed/hover color</b>' +
+                            '</td><td>' +
+                            '<input type="text" class="colorpalet-initializer" value="'+ currentColors.pushed +'" id="color_pushed_'+ randomText +'" />' +
+                        '</td></tr>' +
+
+                        '<tr><td>' +
+                            '<b>Icon color</b>' +
+                            '</td><td>' +
+                            '<input type="text" class="colorpalet-initializer" value="'+ currentColors.icon +'" id="color_icon_'+ randomText +'" />' +
+                        '</td></tr>' +
+                    '</table>',
+
+                confirmText: 'Choose',
+
+                afterInit: function() {
+                    jQuery(".colorpalet-initializer").wpColorPicker();
+                },
+
+                onConfirm: function() {
+                    currentColors.default = jQuery("#color_default_" + randomText).val();
+                    currentColors.pushed = jQuery("#color_pushed_" + randomText).val();
+                    currentColors.icon = jQuery("#color_icon_" + randomText).val();
+                    jQuery("#btn_row_"+ buttonId +" .button-preview").css({ 'background-color': currentColors.default });
+                    customColors = true;
+
+                    jQuery("#reset_colors_" + buttonId).show();
+                    updatePalet();
+                }
+            });
+        });
+
+        jQuery("#reset_colors_" + buttonId).click(function() {
+            buttonizer.createWindow({
+                title: 'Back to default colors',
+                text: '<p>The button colors will reset to the choosen default button colors (from the general settings).</p>' +
+                '<p>Are you sure you want to get the default colors for this button?</p>',
+
+                canCancel: true,
+                cancelText: 'Cancel',
+                confirmText: '<i class="fa fa-thumbs-o-up"></i>&nbsp; Yes, I am',
+
+                onConfirm: function() {
+                    customColors = false;
+                    currentColors.default = colorPalet.find(".color.default").attr("data-default");
+                    currentColors.pushed = colorPalet.find(".color.pushed").attr("data-default");
+                    currentColors.icon = colorPalet.find(".color.icon").attr("data-default");
+                    updatePalet();
+                    jQuery("#reset_colors_" + buttonId).hide();
+                    jQuery("#btn_row_"+ buttonId +" .button-preview").css({ 'background-color': currentColors.default });
+                }
+            });
+        });
+
+        function updatePalet() {
+            colorPalet.find(".color.default").css({ 'background-color': currentColors.default});
+            colorPalet.find(".color.pushed").css({ 'background-color': currentColors.pushed});
+            colorPalet.find(".color.icon").css({ 'background-color': currentColors.icon});
+
+            colorPalet.find("input.custom").val(customColors ? '1' : '0').change();
+            colorPalet.find("input.default").val(currentColors.default);
+            colorPalet.find("input.pushed").val(currentColors.pushed);
+            colorPalet.find("input.icon").val(currentColors.icon);
+        }
+    },
+
+    rgb2hex: function(rgb) {
+        rgb = rgb.match(/^rgb\((\d+),\s*(\d+),\s*(\d+)\)$/);
+        function hex(x) {
+            return ("0" + parseInt(x).toString(16)).slice(-2);
+        }
+        return "#" + hex(rgb[1]) + hex(rgb[2]) + hex(rgb[3]);
+    },
+
     loadPageCategorie: function() {
         jQuery(".page-categorie-styling").each(function() {
             var maxLoaded = 10;
@@ -180,6 +290,7 @@ var buttonizer = {
 
             table.find("tr").each(function() {
                 jQuery(this).click(function(e) {
+                    buttonizer.settings.hasChanges = true;
                     if(jQuery(e.target).attr("type") != "checkbox") {
                         jQuery(this).find("input").click();
                     }
@@ -189,7 +300,6 @@ var buttonizer = {
             jQuery(".categories-load-more[data-id="+ jQuery(this).attr("data-id") +"]").click(function() {
                 maxLoaded += 10;
                 isLoaded = 0;
-
 
                 table.find("tr").each(function() {
                     isLoaded++;
@@ -243,8 +353,12 @@ var buttonizer = {
         });
 
         jQuery(".button-row").each(function() {
+            if(jQuery(this).attr("button-id") == '-1') {
+                return;
+            }
+
             var rowObj = jQuery(this);
-            var rowId = jQuery(this).attr("button-id")
+            var rowId = jQuery(this).attr("button-id");
             var buttonTitle = rowObj.find(".row-info span .row-title");
             var buttonEdit = rowObj.find(".row-info .pencil-edit");
             var buttonTitleField = rowObj.find(".button_title");
@@ -260,7 +374,6 @@ var buttonizer = {
             buttonTitle.html(buttonTitleField.val());
 
             rowObj.find(".row-info").click(function(e) {
-
                 if(
                     jQuery(e.target).hasClass('fa-desktop') ||
                     jQuery(e.target).hasClass('fa-mobile') ||
@@ -324,7 +437,6 @@ var buttonizer = {
             });
 
             jQuery("#button_"+ rowId +"_icon").change(function(e) {
-                console.log("test");
                 rowObj.find(".button-icon").attr('class', "fa "+ jQuery(this).val() +" button-icon");
             });
 
@@ -344,6 +456,10 @@ var buttonizer = {
                         rowObj.find(".page-categorie-styling input[type=checkbox]").removeAttr("checked");
                     }
                 });
+            }else{
+                // Image icon handler
+                buttonizer.iconImageHandler(rowObj.find(".icon-or-image"));
+                buttonizer.colorPaletHandler(rowObj.find(".button-color-palet"));
             }
         });
     },
@@ -439,6 +555,8 @@ var buttonizer = {
         if(jQuery("#new-button").hasClass('disabled')) {
             return;
         }
+        buttonizer.settings.hasChanges = true;
+
         jQuery(".buttonizer-no-buttons").hide();
 
         var isCategory = jQuery(".button-row[button-id=-1]").hasClass("is_category");
@@ -504,13 +622,23 @@ var buttonizer = {
             .attr("id", "button_"+ buttonId +"_text").val("");
 
         // Iconfield
-        jQuery("#btn_row_"+ buttonId + " .button_iconfield").attr("name", buttonizer.settings.wpButtonSaveKey + "[button_"+ buttonId +"_icon]");
+        jQuery("#btn_row_"+ buttonId + " .icon-placeholder select").attr("name", buttonizer.settings.wpButtonSaveKey + "[button_"+ buttonId +"_icon]");
+
+        // Iconfield
+        jQuery("#btn_row_"+ buttonId + " .image-placeholder input").attr("name", buttonizer.settings.wpButtonSaveKey + "[button_"+ buttonId +"_image]");
 
         // Button title
         jQuery("#btn_row_"+ buttonId + " .button_title").attr("name", buttonizer.settings.wpButtonSaveKey + "[button_"+ buttonId +"_title]");
 
         // Button show on page category
         jQuery("#btn_row_"+ buttonId + " #button_category").attr("name", buttonizer.settings.wpButtonSaveKey + "[button_"+ buttonId +"_show_on_pages]");
+
+        // Color palets
+        jQuery("#btn_row_"+ buttonId + " input.custom").attr("name", buttonizer.settings.wpButtonSaveKey + "[button_"+ buttonId +"_using_custom_colors]");
+
+        jQuery("#btn_row_"+ buttonId + " input.default").attr("name", buttonizer.settings.wpButtonSaveKey + "[button_"+ buttonId +"_colors_button]");
+        jQuery("#btn_row_"+ buttonId + " input.pushed").attr("name", buttonizer.settings.wpButtonSaveKey + "[button_"+ buttonId +"_colors_pushed]");
+        jQuery("#btn_row_"+ buttonId + " input.icon").attr("name", buttonizer.settings.wpButtonSaveKey + "[button_"+ buttonId +"_colors_icon]");
 
         // Show on phone
         jQuery("#btn_row_"+ buttonId + " .button_showonphone")
@@ -587,12 +715,28 @@ var buttonizer = {
             data.text = '<p>This dialog has not text.</p><p>Weird, isn\'t it?</p>';
         }
 
-        if(!data.closeText) {
-            data.closeText = 'Close';
+        if(!data.confirmText) {
+            data.confirmText = 'Close';
         }
 
-        if(!data.callback) {
-            data.callback = function() {};
+        if(!data.canCancel) {
+            data.canCancel = false;
+        }
+
+        if(!data.cancelText) {
+            data.cancelText = 'Cancel';
+        }
+
+        if(!data.onConfirm) {
+            data.onConfirm = function() {};
+        }
+
+        if(!data.onClose) {
+            data.onClose = function() {};
+        }
+
+        if(!data.afterInit) {
+            data.afterInit = function() {};
         }
 
         var windowStyle = '<div class="fs-modal active" id="buttonizer-window-'+ currentWindow +'"><div class="fs-modal-dialog">';
@@ -603,19 +747,23 @@ var buttonizer = {
                 windowStyle += data.text;
             windowStyle += '</div></div>';
 
-    		windowStyle += '<div class="fs-modal-footer"><button class="button button-primary" tabindex="3">'+ data.closeText +'</button></div>';
+    		windowStyle += '<div class="fs-modal-footer">' + (data.canCancel ? '<button class="button cancel" tabindex="3">'+ data.cancelText +'</button> ' : '') +' <button class="button button-primary confirm" tabindex="4">'+ data.confirmText +'</button></div>';
 
         windowStyle += '</div></div>';
 
         jQuery("body").append(windowStyle);
 
+        jQuery(document).ready(data.afterInit);
+
         jQuery("#buttonizer-window-"+ currentWindow + " .fs-close, #buttonizer-window-"+ currentWindow + " button").click(function(e) {
             e.preventDefault();
             jQuery("#buttonizer-window-"+ currentWindow).fadeOut();
 
-            if(!jQuery(this).hasClass("fs-close")) {
-                data.callback();
+            if(jQuery(this).hasClass("confirm")) {
+                data.onConfirm();
             }
+
+            data.onClose();
         })
     },
 

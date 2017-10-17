@@ -49,7 +49,7 @@ class PageCategories
         }
         echo  '<div id="page-categories">' ;
         // Not removable button row
-        echo  '<div class="button-row">
+        echo  '<div class="button-row is_category">
 			<div class="row-info">
 				<span><i class="fa fa-file-text-o"></i> All pages</span>
 				<a href="javascript:void(0)" class="delete-button" style="opacity: 0.5">Delete <i class="fa fa-trash-o"></i></a>

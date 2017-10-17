@@ -26,9 +26,12 @@ class Buttons
     private  $aSavedData = array() ;
     private  $aPageCategories = array() ;
     private  $aFontAwesome = array() ;
-    public function __construct( $aFontAwesome )
+    private  $oIconManager = array() ;
+    private  $aSystemSettings = array() ;
+    public function __construct( $aFontAwesome, $oIconManager )
     {
         $this->aFontAwesome = $aFontAwesome;
+        $this->oIconManager = $oIconManager;
         $this->loadData();
         $this->loadButtons();
     }
@@ -37,6 +40,7 @@ class Buttons
     {
         $this->aSavedData = (array) get_option( 'buttonizer_buttons' );
         $this->aPageCategories = (array) get_option( 'buttonizer_page_categories' );
+        $this->aSystemSettings = (array) get_option( 'buttonizer_general_settings' );
     }
     
     private function loadButtons()
@@ -123,12 +127,11 @@ class Buttons
     			<div class="button-data">
     				<table>
     					<tr style="display: none;">
-    						<td width="20%"></td>
-    						<td width="20%"></td>
+    						<td></td>
     						<td></td>
     					</tr>
     					<tr>
-    						<td>
+    						<td width="50%">
     							<label for="button_text" class="label-top">
     								<span class="info-class"><i class="fa fa-info-circle"></i> <span>This is for internal use only.<br /><br />When using Google Analytics, this will be the title of the event when clicking this button.</span></span>
     								Button name:
@@ -141,10 +144,10 @@ _title]" value="<?php
         ?>
 " class="button_title" />
     						</td>
-    						<td class="button-pdr" colspan="2">
+    						<td class="button-pdr">
     							<label for="button_icon" class="label-top">
     								<span class="info-class"><i class="fa fa-info-circle"></i> <span>This will be the icon of the button. You can choose from the build-in Font Awesome icons.<br /><br />When you want to use your own icon or image, you can click the 'or upload an image' link to use your own icon.</span></span>
-    								Button icon:
+    								Button icon/image:
     							</label>
     							<?php 
         echo  $this->buttonGetIcon( $iButtonId ) ;
@@ -154,7 +157,6 @@ _title]" value="<?php
 
     					<tr>
     						<td>&nbsp;</td>
-    						<td></td>
     						<td></td>
     					</tr>
 
@@ -168,7 +170,7 @@ _title]" value="<?php
         echo  $this->buttonGetText( $iButtonId ) ;
         ?>
     						</td>
-    						<td colspan="2">
+    						<td>
     							<label for="button_category" class="label-top">
     								<span class="info-class"><i class="fa fa-info-circle"></i> <span>Select a page category. You can add more page rules at the 'Page categories' tab.</span></span>
     								Button page category:
@@ -182,7 +184,6 @@ _title]" value="<?php
     					<tr>
     						<td>&nbsp;</td>
     						<td></td>
-    						<td></td>
     					</tr>
 
     					<tr class="settings-row">
@@ -190,7 +191,7 @@ _title]" value="<?php
     							<i class="fa fa-globe setting-icon"></i> URL or phone-number
                                 <span class="info-class"><i class="fa fa-info-circle"></i> <span>This is the click-action of your button. You can input a full url (http://myawesomewebsite.com), a URI (/contact), an anchor-link (#anchor) or a phone number. Note that if you input a phone number that you select the option ‘Is phone number’. This will be a direct click-to-call action. Please don’t add a full url without the http:// (like: www.myawesomewebsite.com). </span></span>
     						</td>
-    						<td colspan="2"><?php 
+    						<td><?php 
         echo  $this->buttonGetUrl( $iButtonId ) ;
         ?>
 </td>
@@ -207,7 +208,6 @@ _title]" value="<?php
         echo  $iButtonId ;
         ?>
 _is_phonenumber"> Yes</label></td>
-    						<td></td>
     					</tr>
 
     					<tr class="settings-row setting-new-tab">
@@ -221,12 +221,21 @@ _is_phonenumber"> Yes</label></td>
         echo  $iButtonId ;
         ?>
 _url_newtab"> Yes</label></td>
-    						<td></td>
+    					</tr>
+
+    					<tr class="settings-row">
+    						<td>
+    							<i class="fa fa-paint-brush setting-icon"></i> Button colors
+                                <span class="info-class"><i class="fa fa-info-circle"></i> <span>... </span></span>
+    						</td>
+    						<td><?php 
+        echo  $this->buttonColors( $iButtonId ) ;
+        ?>
+</td>
     					</tr>
 
     					<tr>
     						<td>&nbsp;</td>
-    						<td></td>
     						<td></td>
     					</tr>
 
@@ -241,7 +250,6 @@ _url_newtab"> Yes</label></td>
         echo  $iButtonId ;
         ?>
 _show_on_phone"> Yes</label></td>
-    						<td></td>
     					</tr>
 
     					<tr class="settings-row">
@@ -255,7 +263,6 @@ _show_on_phone"> Yes</label></td>
         echo  $iButtonId ;
         ?>
 _show_on_desktop"> Yes</label></td>
-    						<td></td>
     					</tr>
 
     					<tr class="settings-row">
@@ -276,12 +283,10 @@ _show_on_desktop"> Yes</label></td>
         echo  $iButtonId ;
         ?>
 _hide_label"> Yes</label></td>
-    						<td></td>
     					</tr>
 
     					<tr>
     						<td>&nbsp;</td>
-    						<td></td>
     						<td></td>
     					</tr>
 
@@ -299,7 +304,6 @@ _hide_label"> Yes</label></td>
                                 <i class="fa fa-times-circle-o setting-icon"></i> Show <b>only outside</b> opening hours
                             </td>
                             <td><input type="checkbox" class="buttonizer-click-to-pro" readonly=""> <label> Yes</label> <span class="buttonizer-pro-feature">PRO</span></td>
-                            <td></td>
                         </tr>
                         <?php 
         ?>
@@ -324,13 +328,13 @@ _hide_label"> Yes</label></td>
     // Get button icon
     public function buttonGetIcon( $iButtonId = 0 )
     {
-        $fieldName = 'button_' . $iButtonId . '_icon';
-        $fab_icon_image = ( isset( $this->aSavedData[$fieldName] ) ? $this->aSavedData[$fieldName] : '' );
-        $p = '<select name="buttonizer_buttons[' . $fieldName . ']" id="' . $fieldName . '" style="font-family: \'FontAwesome\', \'Helvetica\';" class="button_iconfield fa-chooser">';
-        foreach ( $this->aFontAwesome as $key => $row ) {
-            $p .= '<option value="' . $key . '" ' . (( $fab_icon_image == $key ? 'selected="selected"' : '' )) . '>' . $row . ' ' . $key . '</option>';
-        }
-        return $p;
+        return $this->oIconManager->generator( array(
+            'icon'            => ( isset( $this->aSavedData['button_' . $iButtonId . '_icon'] ) ? $this->aSavedData['button_' . $iButtonId . '_icon'] : '' ),
+            'icon_fieldname'  => 'buttonizer_buttons[button_' . $iButtonId . '_icon]',
+            'image'           => ( isset( $this->aSavedData['button_' . $iButtonId . '_image'] ) ? $this->aSavedData['button_' . $iButtonId . '_image'] : '' ),
+            'image_fieldname' => 'buttonizer_buttons[button_' . $iButtonId . '_image]',
+            'choose_type'     => true,
+        ) );
     }
     
     // Get button icon
@@ -419,6 +423,32 @@ _hide_label"> Yes</label></td>
         $fieldName = 'button_' . $iButtonId . '_url_newtab';
         $is_selected = ( isset( $this->aSavedData[$fieldName] ) ? $this->aSavedData[$fieldName] : '' );
         return '<input type="checkbox" name="buttonizer_buttons[' . $fieldName . ']" id="' . $fieldName . '" value="1" class="button_isnewtab" ' . (( $is_selected == '1' ? 'checked="checked"' : '' )) . ' />';
+    }
+    
+    public function buttonColors( $iButtonId = 0 )
+    {
+        // Default button colors
+        $sDefaultColor1 = $this->aSystemSettings['button_unpushed'];
+        $sDefaultColor2 = $this->aSystemSettings['button_pushed'];
+        $sDefaultColor3 = $this->aSystemSettings['icon_color'];
+        // Using custom colors?
+        $bCustomColors = ( isset( $this->aSavedData['button_' . $iButtonId . '_using_custom_colors'] ) && $this->aSavedData['button_' . $iButtonId . '_using_custom_colors'] == '1' ? true : false );
+        // Get button colors
+        $sColor1 = ( $bCustomColors && isset( $this->aSavedData['button_' . $iButtonId . '_colors_button'] ) && !empty($this->aSavedData['button_' . $iButtonId . '_colors_button']) ? $this->aSavedData['button_' . $iButtonId . '_colors_button'] : $sDefaultColor1 );
+        $sColor2 = ( $bCustomColors && isset( $this->aSavedData['button_' . $iButtonId . '_colors_pushed'] ) && !empty($this->aSavedData['button_' . $iButtonId . '_colors_pushed']) ? $this->aSavedData['button_' . $iButtonId . '_colors_pushed'] : $sDefaultColor2 );
+        $sColor3 = ( $bCustomColors && isset( $this->aSavedData['button_' . $iButtonId . '_colors_icon'] ) && !empty($this->aSavedData['button_' . $iButtonId . '_colors_icon']) ? $this->aSavedData['button_' . $iButtonId . '_colors_icon'] : $sDefaultColor3 );
+        $sColorPalet = '<div class="button-color-palet" data-btnid="' . $iButtonId . '">';
+        $sColorPalet .= '<div class="color default" style="background-color: ' . $sColor1 . ';" data-default="' . $sDefaultColor1 . '"></div>';
+        $sColorPalet .= '<div class="color pushed" style="background-color: ' . $sColor2 . ';" data-default="' . $sDefaultColor2 . '"></div>';
+        $sColorPalet .= '<div class="color icon" style="background-color: ' . $sColor3 . ';" data-default="' . $sDefaultColor3 . '"></div>';
+        $sColorPalet .= '<div class="text">' . (( $sColor1 != $sDefaultColor1 || $sColor2 != $sDefaultColor2 || $sColor3 != $sDefaultColor3 ? 'Custom colors' : 'Default colors' )) . '</div>';
+        $sColorPalet .= '<input type="hidden" name="buttonizer_buttons[button_' . $iButtonId . '_using_custom_colors]" class="custom" value="' . (( $bCustomColors ? '1' : '0' )) . '" />';
+        $sColorPalet .= '<input type="hidden" name="buttonizer_buttons[button_' . $iButtonId . '_colors_button]" class="default" value="' . $sColor1 . '" />';
+        $sColorPalet .= '<input type="hidden" name="buttonizer_buttons[button_' . $iButtonId . '_colors_pushed]" class="pushed" value="' . $sColor2 . '" />';
+        $sColorPalet .= '<input type="hidden" name="buttonizer_buttons[button_' . $iButtonId . '_colors_icon]" class="icon" value="' . $sColor3 . '" />';
+        $sColorPalet .= '</div>';
+        $sColorPalet .= '<a href="javascript:void(0)" id="reset_colors_' . $iButtonId . '" style="' . (( !$bCustomColors ? 'display: none' : '' )) . '" class="button color_default_btn">Back to default</a>';
+        return $sColorPalet;
     }
 
 }

@@ -154,49 +154,6 @@
     opacity: 0;
 }
 
-.buttonizer-button .buttonizer_inner.opened .bt_0 {
-    opacity: 1;
-    top: -110px;
-}
-
-.buttonizer-button .buttonizer_inner.opened .bt_1 {
-    opacity: 1;
-    top: -160px;
-}
-
-.buttonizer-button .buttonizer_inner.opened .bt_2 {
-    opacity: 1;
-    top: -210px;
-}
-
-.buttonizer-button .buttonizer_inner.opened .bt_3 {
-    opacity: 1;
-    top: -260px;
-}
-
-.buttonizer-button .buttonizer_inner.opened .bt_4 {
-    opacity: 1;
-    top: -310px;
-}
-
-.buttonizer-button .buttonizer_inner.opened .share_1 {
-    opacity: 1;
-    left: -105px;
-    top: -53px;
-}
-
-.buttonizer-button .buttonizer_inner.opened .share_2 {
-    opacity: 1;
-    left: -154px;
-    top: -53px;
-}
-
-.buttonizer-button .buttonizer_inner.opened .share_3 {
-    opacity: 1;
-    left: -202px;
-    top: -53px;
-}
-
 .buttonizer-button .buttonizer_inner.opened .share_1 .text,
 .buttonizer-button .buttonizer_inner.opened .share_2 .text,
 .buttonizer-button .buttonizer_inner.opened .share_3 .text {
@@ -240,4 +197,173 @@
   font-size:24px;
   width:24px;
   height:24px;
+}
+
+/* Default animation */
+.buttonizer-button[button-animation="default"] .buttonizer_inner.opened .bt_0 {
+    opacity: 1;
+    top: -110px;
+}
+
+.buttonizer-button[button-animation="default"] .buttonizer_inner.opened .bt_1 {
+    opacity: 1;
+    top: -160px;
+}
+
+.buttonizer-button[button-animation="default"] .buttonizer_inner.opened .bt_2 {
+    opacity: 1;
+    top: -210px;
+}
+
+.buttonizer-button[button-animation="default"] .buttonizer_inner.opened .bt_3 {
+    opacity: 1;
+    top: -260px;
+}
+
+.buttonizer-button[button-animation="default"] .buttonizer_inner.opened .bt_4 {
+    opacity: 1;
+    top: -310px;
+}
+
+.buttonizer-button[button-animation="default"] .buttonizer_inner.opened .share_1 {
+    opacity: 1;
+    left: -105px;
+    top: -53px;
+}
+
+.buttonizer-button[button-animation="default"] .buttonizer_inner.opened .share_2 {
+    opacity: 1;
+    left: -154px;
+    top: -53px;
+}
+
+.buttonizer-button[button-animation="default"] .buttonizer_inner.opened .share_3 {
+    opacity: 1;
+    left: -202px;
+    top: -53px;
+}
+
+/* Circle animation */
+.buttonizer-button[button-animation="circle"] a.is_extra {
+    top: -50px;
+    right: 0px;
+}
+
+.buttonizer-button[button-animation="circle"] .buttonizer_inner a.is_extra .text {
+    opacity: 0;
+}
+
+.buttonizer-button[button-animation="circle"] .buttonizer_inner a.is_extra:hover .text {
+    opacity: 1;
+}
+
+.buttonizer-button[button-animation="circle"] .buttonizer_inner.opened .bt_0 {
+    opacity: 1;
+    top: -49px;
+    right: 150px;
+}
+
+.buttonizer-button[button-animation="circle"] .buttonizer_inner.opened .bt_1 {
+    opacity: 1;
+    top: -100px;
+    right: 137px;
+    -moz-transition-delay: 150ms;
+    -webkit-transition-delay: 150ms;
+    transition-delay: 150ms;
+}
+
+.buttonizer-button[button-animation="circle"] .buttonizer_inner.opened .bt_2 {
+    opacity: 1;
+    top: -150px;
+    right: 108px;
+    -moz-transition-delay: 300ms;
+    -webkit-transition-delay: 300ms;
+    transition-delay: 300ms;
+}
+
+.buttonizer-button[button-animation="circle"] .buttonizer_inner.opened .bt_3 {
+    opacity: 1;
+    top: -186px;
+    right: 63px;
+    -moz-transition-delay: 450ms;
+    -webkit-transition-delay: 450ms;
+    transition-delay: 450ms;
+}
+
+.buttonizer-button[button-animation="circle"] .buttonizer_inner.opened .bt_4 {
+    opacity: 1;
+    top: -208px;
+    right: 10px;
+    -moz-transition-delay: 600ms;
+    -webkit-transition-delay: 600ms;
+    transition-delay: 600ms;
+}
+
+
+/* Fade right to left animation */
+.buttonizer-button[button-animation="fade-left-to-right"] .buttonizer_inner:not(.opened) .is_extra {
+    margin-right: -40px;
+}
+
+.buttonizer-button[button-animation="fade-left-to-right"] .buttonizer_inner.opened .is_extra {
+    opacity: 1;
+}
+
+.buttonizer-button[button-animation="fade-left-to-right"] .buttonizer_inner .bt_0 {
+    top: -110px;
+}
+
+.buttonizer-button[button-animation="fade-left-to-right"] .buttonizer_inner .bt_1 {
+    top: -160px;
+    -moz-transition-delay: 150ms;
+    -webkit-transition-delay: 150ms;
+    transition-delay: 150ms;
+}
+
+.buttonizer-button[button-animation="fade-left-to-right"] .buttonizer_inner .bt_2 {
+    top: -210px;
+    -moz-transition-delay: 300ms;
+    -webkit-transition-delay: 300ms;
+    transition-delay: 300ms;
+}
+
+.buttonizer-button[button-animation="fade-left-to-right"] .buttonizer_inner .bt_3 {
+    top: -260px;
+    -moz-transition-delay: 450ms;
+    -webkit-transition-delay: 450ms;
+    transition-delay: 450ms;
+}
+
+.buttonizer-button[button-animation="fade-left-to-right"] .buttonizer_inner .bt_4 {
+    top: -310px;
+    -moz-transition-delay: 600ms;
+    -webkit-transition-delay: 600ms;
+    transition-delay: 600ms;
+}
+
+.buttonizer-button[button-animation="fade-left-to-right"] .buttonizer_inner:not(.opened) .share_1,
+.buttonizer-button[button-animation="fade-left-to-right"] .buttonizer_inner:not(.opened) .share_2,
+.buttonizer-button[button-animation="fade-left-to-right"] .buttonizer_inner:not(.opened) .share_3 {
+    margin-bottom: -40px;
+}
+
+.buttonizer-button[button-animation="fade-left-to-right"] .buttonizer_inner .share_1 {
+    left: -105px;
+    top: -53px;
+}
+
+.buttonizer-button[button-animation="fade-left-to-right"] .buttonizer_inner .share_2 {
+    left: -154px;
+    top: -53px;
+    -moz-transition-delay: 150ms;
+    -webkit-transition-delay: 150ms;
+    transition-delay: 150ms;
+}
+
+.buttonizer-button[button-animation="fade-left-to-right"] .buttonizer_inner .share_3 {
+    left: -202px;
+    top: -53px;
+    -moz-transition-delay: 300ms;
+    -webkit-transition-delay: 300ms;
+    transition-delay: 300ms;
 }

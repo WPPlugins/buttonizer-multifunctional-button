@@ -212,7 +212,7 @@ class InitializeAdmin {
      public function getPageButtons() {
          require BUTTONIZER_DIR . '/classes/admin/Buttons.php';
 
-         new Buttons($this->aFontAwesome);
+         new Buttons($this->aFontAwesome, $this->oIconManager);
      }
 
      /* Add general settings */

@@ -26,7 +26,7 @@
 
         }, options );
 
-        if(typeof $(settings.target).data("image") != 'undefined') {
+        if(typeof $(settings.target).attr("data-image") != 'undefined') {
             var img = $(settings.target).data("image");
         }else{
             var img = "";
