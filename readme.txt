@@ -1,10 +1,10 @@
 ﻿=== Wordpress Smart Floating Action and Conversion Button Plugin - Buttonizer ===
 Contributors: Buttonizer, freemius
 Buy plugin: https://buttonizer.pro
-Tags: floating menu, action button, call button, floating action button, Social Sharing button
+Tags: conversion button, smart action button, call button, smart button, buttonizer, floating action button, google event tracking, material design, call to action, conversion, Social Sharing, button
 Requires at least: 4.2
 Tested up to: 4.8.1
-Stable tag: 1.0.6
+Stable tag: 1.0.6.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -116,6 +116,9 @@ And the beauty of all: All actions are hidden in one button. The moment a visito
 In fact the Buttonizer is an addiction to use. You&#39;re website visitors will interact as never before.
 
 == Changelog ==
+
+= 1.0.6.1 =
+Javascript fix when an error occurs for incorrect color
 
 = 1.0.6 =
 Added new feature: Change the color of each button
