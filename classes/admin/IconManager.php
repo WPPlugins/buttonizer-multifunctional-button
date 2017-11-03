@@ -24,7 +24,7 @@ defined( 'ABSPATH' ) or die( 'No script kiddies please!' );
 class IconManager
 {
     private  $aFontAwesome = array() ;
-    public function __construct( $aFontAwesome )
+    function __construct( $aFontAwesome )
     {
         $this->aFontAwesome = $aFontAwesome;
     }
@@ -45,12 +45,12 @@ class IconManager
             <div class="placeholder-choose">
                 or <span class="buttonizer-click-to-pro" style="color: #0073aa; text-decoration: underline; cursor: pointer;">upload image (PRO ONLY)</span>
             </div>';
-        $p .= '<select name="' . $aData['icon_fieldname'] . '" id="' . $fieldName . '" style="font-family: \'FontAwesome\', \'Helvetica\';" class="fa-chooser">';
+        $p .= '<select name="' . $aData['icon_fieldname'] . '" id="' . $aData['icon_fieldname'] . '" style="font-family: \'FontAwesome\', \'Helvetica\';" class="fa-chooser">';
         $p .= '<option value="+">+</option>';
         foreach ( $this->aFontAwesome as $key => $row ) {
-            $p .= '<option value="' . $key . '" ' . (( $aData['icon'] == $key ? 'selected="selected"' : '' )) . '>' . $row . ' ' . $key . '</option>';
+            $p .= '<option value="' . $key . '" ' . (( $aData['icon'] == $key ? 'selected="selected"' : '' )) . '>' . $row . " " . $key . '</option>';
         }
-        $p .= '</select>';
+        $p .= "</select>";
         $p .= '</div>';
         return $p;
     }

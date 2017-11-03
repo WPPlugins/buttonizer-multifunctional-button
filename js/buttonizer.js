@@ -10,6 +10,7 @@ var buttonizer = {
         currentPageUrl: '',
         currentPageTitle: '',
         showedExitIntent: false,
+        animated: false,
     },
     init: function(options) {
         options = jQuery.extend({
@@ -46,13 +47,28 @@ var buttonizer = {
                     buttonizer.settings.buttonizerOpened = false;
 
                     if(document.querySelector("#buttonizer-sys .buttonizer_head .text") != null) {
-                        document.querySelector("#buttonizer-sys .buttonizer_head .text").remove();
+                        if(document.querySelector("#buttonizer-sys .buttonizer_head .text").hasClass('noremove')) {
+                            document.querySelector("#buttonizer-sys .buttonizer_head .text").remove();
+                        }
                     }
                 }else{
                     document.getElementById("buttonizer-sys").className = 'buttonizer_inner opened';
                     buttonizer.settings.buttonizerOpened = true;
                 }
             });
+
+            // Attenton animation
+            if(document.getElementById("buttonizer-button").getAttribute('attention-animation') != 'none') {
+                setInterval(function() {
+                    if(!buttonizer.settings.buttonizerOpened) {
+                        document.getElementById("buttonizer-button").setAttribute("attention-trigger", "true");
+
+                        setTimeout(function() {
+                            document.getElementById("buttonizer-button").setAttribute("attention-trigger", "false");
+                        }, 2000);
+                    }
+                }, 10000);
+            }
         }
 
         

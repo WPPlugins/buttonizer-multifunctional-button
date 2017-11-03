@@ -405,6 +405,14 @@ h2 .button {
     box-shadow: none !important;
 }
 
+.vertical-tabs .tabs a.nav-tab-active {
+    background-color: #fff !important;
+}
+
+.vertical-tabs .tabs a:hover {
+    background-color: #f3f3f3;
+}
+
 .vertical-tabs .tabs a.first {
     border-top: 1px solid #cccccc;
 }
@@ -420,6 +428,7 @@ h2 .button {
 .vertical-tabs .tab-container {
     display: block;
     border: 1px solid #cccccc;
+    background: #ffffff;
     margin-left: -1px;
     min-height: 200px;
     padding: 0 20px 20px 40px;
@@ -427,8 +436,78 @@ h2 .button {
     border-bottom: 0;
 }
 
+.vertical-tabs input[type=text] {
+    padding: 6px 12px;
+    margin-right: 5px;
+}
+
 .form-table td {
     vertical-align: middle !important;
+}
+
+.form-table .r-sit {
+    position: relative;
+    padding-top: 15px;
+}
+
+.form-table .r-sit .after-input {
+    position: absolute;
+    right: 11px;
+    top: 20px;
+    height: 35px;
+    line-height: 35px;
+}
+
+.form-table .r-sit small.after-input {
+    top: 17px;
+}
+
+.form-table fieldset {
+    border: 1px solid #d7d7d7;
+    background-color: #f7f7f7;
+    padding-right: 10px;
+    padding-left: 10px;
+    margin-top: 15px;
+}
+
+.form-table fieldset legend {
+    padding: 5px 15px;
+    font-size: 12px;
+    margin-left: 8px;
+    border: 1px solid #dfdfdf;
+    background: #FFFfff;
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+.form-table fieldset .form-table {
+    margin-top: 0;
+}
+
+.form-table fieldset .form-table tr:first [scope="row"] {
+    padding-top: 20px;
+}
+
+.form-table fieldset .form-table tr:first .r-sit {
+    padding-top: 3px !important;
+}
+
+.form-table input[type=text],
+.form-table select {
+    width: 100%;
+    height: auto;
+    padding: 8px 10px;
+    margin-bottom: 5px;
+}
+
+.form-table th {
+    padding: 27px 10px 20px 0;
+}
+
+.form-table .button-preview {
+    position: absolute;
+    top: 36px;
+    left: 200px;
 }
 
 /* Categories */
@@ -603,6 +682,7 @@ h2 .button {
     color: #FFFFFF;
     font-weight: 500;
     font-size: 13px;
+    line-height: 17px;
     padding: 4px 20px;
     display: inline-block;
     border-radius: 4px;

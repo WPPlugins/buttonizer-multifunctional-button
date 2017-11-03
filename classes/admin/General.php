@@ -34,7 +34,8 @@ class General
         $this->aFontAwesome = $aFontAwesome;
         $this->oIconManager = $oIconManager;
         $this->loadData();
-        $this->registerStylingSettings();
+        $this->registerPlacingSettings();
+        $this->registerDesignSettings();
         $this->registerAdvancedSettings();
         $this->registerSocialSettings();
         $this->registerOther();
@@ -68,24 +69,52 @@ class General
     /*
      * Register settings
      */
-    public function registerStylingSettings()
+    public function registerPlacingSettings()
     {
-        $this->aSubCatagories['styling'] = 'Styling settings';
-        $this->aSubPages['styling'] = '<table class="form-table"><tbody>';
-        $this->aSubPages['styling'] .= $this->createFormField( 'Right', array( &$this, 'field_position_right' ) );
-        $this->aSubPages['styling'] .= $this->createFormField( 'Bottom', array( &$this, 'field_position_bottom' ) );
-        $this->aSubPages['styling'] .= $this->createFormField( 'Button animation', array( &$this, 'field_button_animation' ) );
-        $this->aSubPages['styling'] .= $this->createFormField( 'Color button unpushed', array( &$this, 'field_button_unpushed' ) );
-        $this->aSubPages['styling'] .= $this->createFormField( 'Color button pushed', array( &$this, 'field_button_pushed' ) );
-        $this->aSubPages['styling'] .= $this->createFormField( 'Icon color', array( &$this, 'field_icon_color' ) );
-        $this->aSubPages['styling'] .= $this->createFormField( 'Main icon<br /><br /><small>Used only when more then one button and there is a menu.</small>', array( &$this, 'field_icon_icon' ) );
-        $this->aSubPages['styling'] .= '</tbody></table>';
+        $this->aSubCatagories['placing'] = __( 'Placing &amp; animations', BUTTONIZER_SLUG );
+        $this->aSubPages['placing'] = '<table class="form-table"><tbody>';
+        $this->aSubPages['placing'] .= '<tr>
+        <td colspan="2">
+        <h2>Placing &amp; animations</h2>
+        <p>You can change here the button position and the button animation.</p>
+        </td></tr>';
+        $this->aSubPages['placing'] .= $this->createFormField( 'Right', array( &$this, 'field_position_right' ) );
+        $this->aSubPages['placing'] .= $this->createFormField( 'Bottom', array( &$this, 'field_position_bottom' ) );
+        $this->aSubPages['placing'] .= $this->createFormField( 'Button animation', array( &$this, 'field_button_animation' ) );
+        $this->aSubPages['placing'] .= $this->createFormField( 'Attention animation', array( &$this, 'field_attention_animation' ) );
+        $this->aSubPages['placing'] .= '</tbody></table>';
+    }
+    
+    /*
+     * Register settings
+     */
+    public function registerDesignSettings()
+    {
+        $this->aSubCatagories['design'] = __( 'Design', BUTTONIZER_SLUG );
+        $this->aSubPages['design'] = '<table class="form-table"><tbody>';
+        $this->aSubPages['design'] .= '<tr>
+        <td colspan="2">
+        <h2>Design</h2>
+        <p>Style your button, make it blinky as you wish. You can change here the main color, main label and set the label hover types.</p>
+        </td></tr>';
+        $this->aSubPages['design'] .= $this->createFormField( 'Color button unpushed', array( &$this, 'field_button_unpushed' ) );
+        $this->aSubPages['design'] .= $this->createFormField( 'Color button pushed', array( &$this, 'field_button_pushed' ) );
+        $this->aSubPages['design'] .= $this->createFormField( 'Icon color', array( &$this, 'field_icon_color' ) );
+        $this->aSubPages['design'] .= $this->createFormField( 'Main icon<br /><br /><small>Used only when more then one button and there is a menu.</small>', array( &$this, 'field_icon_icon' ) );
+        $this->aSubPages['design'] .= $this->createFormField( 'Main label<br /><br /><small>Used only when more then one button and there is a menu.</small>', array( &$this, 'field_icon_label' ) );
+        $this->aSubPages['design'] .= $this->createFormField( 'Only show labels on hover<br /><br /><small>Only show the label when you hover the button.</small>', array( &$this, 'field_label_show_on_hover' ) );
+        $this->aSubPages['design'] .= '</tbody></table>';
     }
     
     public function registerAdvancedSettings()
     {
-        $this->aSubCatagories['advanced'] = 'Advanced settings';
+        $this->aSubCatagories['advanced'] = __( 'Advanced settings', BUTTONIZER_SLUG );
         $this->aSubPages['advanced'] = '<table class="form-table"><tbody>';
+        $this->aSubPages['advanced'] .= '<tr>
+        <td colspan="2">
+        <h2>Advanced settings</h2>
+        <p></p>
+        </td></tr>';
         $this->aSubPages['advanced'] .= $this->createFormField( '
             <span class="info-class">
                 <i class="fa fa-info-circle"></i>
@@ -93,63 +122,69 @@ class General
                 </span>
             </span>
             Google Analytics', array( &$this, 'field_analytics_code' ) );
+        $this->aSubPages['advanced'] .= $this->createFieldset( 'Show on scroll' );
         // Show on scroll
         $this->aSubPages['advanced'] .= $this->createFormField( '
-            <span class="info-class">
-                <i class="fa fa-info-circle"></i>
-                <span>
-                    When selected, the buttons will be shown after the user has scrolled a percentage of the page.
+                <span class="info-class">
+                    <i class="fa fa-info-circle"></i>
+                    <span>
+                        When selected, the buttons will be shown after the user has scrolled a percentage of the page.
+                    </span>
                 </span>
-            </span>
-            Show on scroll?', array( &$this, 'field_show_on_scroll' ) );
+                Show on scroll?', array( &$this, 'field_show_on_scroll' ) );
         $this->aSubPages['advanced'] .= $this->createFormField( '
-            <span class="info-class">
-                <i class="fa fa-info-circle"></i>
-                <span>
-                    Enter a percentage, starting from 0, up to 100.
+                <span class="info-class">
+                    <i class="fa fa-info-circle"></i>
+                    <span>
+                        Enter a percentage, starting from 0, up to 100.
+                    </span>
                 </span>
-            </span>
-            % from top to show:', array( &$this, 'field_procent_to_scroll' ) );
+                % from top to show:', array( &$this, 'field_procent_to_scroll' ) );
+        $this->aSubPages['advanced'] .= $this->closeFieldset();
         // Show after timeout
+        $this->aSubPages['advanced'] .= $this->createFieldset( 'Show after timeout' );
         $this->aSubPages['advanced'] .= $this->createFormField( '
-            <span class="info-class">
-                <i class="fa fa-info-circle"></i>
-                <span>
-                    When selected, the buttons will be shown when the user browsers more than the given seconds. So when you say: Show after 20<i>000</i>ms, the button shows after the user browsed on the website for 20 seconds.
+                <span class="info-class">
+                    <i class="fa fa-info-circle"></i>
+                    <span>
+                        When selected, the buttons will be shown when the user browsers more than the given seconds. So when you say: Show after 20<i>000</i>ms, the button shows after the user browsed on the website for 20 seconds.
+                    </span>
                 </span>
-            </span>
-            Show after timeout?', array( &$this, 'field_show_on_timeout' ) );
+                Show after timeout?', array( &$this, 'field_show_on_timeout' ) );
         $this->aSubPages['advanced'] .= $this->createFormField( '
-            <span class="info-class">
-                <i class="fa fa-info-circle"></i>
-                <span>
-                    Enter the miliseconds from when the buttons must get shown to the user.<br />
-                    <br />
-                    1 second = 1000 miliseconds<br />
-                    10 seconds = 10000 miliseconds<br />
-                    1 minute = 60000 miliseconds<br />
+                <span class="info-class">
+                    <i class="fa fa-info-circle"></i>
+                    <span>
+                        Enter the miliseconds from when the buttons must get shown to the user.<br />
+                        <br />
+                        1 second = 1000 miliseconds<br />
+                        10 seconds = 10000 miliseconds<br />
+                        1 minute = 60000 miliseconds<br />
+                    </span>
                 </span>
-            </span>
-            Milliseconds: ', array( &$this, 'field_time_to_timeout' ) );
+                Milliseconds: ', array( &$this, 'field_time_to_timeout' ) );
+        $this->aSubPages['advanced'] .= $this->closeFieldset();
         // Exit intent
+        $this->aSubPages['advanced'] .= $this->createFieldset( 'Exit intent' );
         $this->aSubPages['advanced'] .= $this->createFormField( '
-            <span class="info-class">
-                <i class="fa fa-info-circle"></i>
-                <span>
-                    When selected, the buttons will open with a effect when your guest/user tries to escape from your website. The user gets attracted from your buttons.
+                <span class="info-class">
+                    <i class="fa fa-info-circle"></i>
+                    <span>
+                        When selected, the buttons will open with a effect when your guest/user tries to escape from your website. The user gets attracted from your buttons.
+                    </span>
                 </span>
-            </span>
-            Exit intent', array( &$this, 'field_exit_intent' ) );
+                Exit intent', array( &$this, 'field_exit_intent' ) );
         $this->aSubPages['advanced'] .= $this->createFormField( '
-            <span class="info-class">
-                <i class="fa fa-info-circle"></i>
-                <span>
-                    When the exit intent activates, there will be shown some text next to the head-button. You can edit that here.<br />
-                    <br />
-                    When empty, no message will be shown.
+                <span class="info-class">
+                    <i class="fa fa-info-circle"></i>
+                    <span>
+                        When the exit intent activates, there will be shown some text next to the head-button. You can edit that here.<br />
+                        <br />
+                        When empty, no message will be shown.
+                    </span>
                 </span>
-            </span>
-            Exit intent text', array( &$this, 'field_exit_intent_text' ) );
+                Exit intent text', array( &$this, 'field_exit_intent_text' ) );
+        $this->aSubPages['advanced'] .= $this->closeFieldset();
         $this->aSubPages['advanced'] .= '</tbody></table>';
         if ( !ButtonizerLicense()->is_not_paying() && !ButtonizerLicense()->is_plan( 'premium' ) ) {
             $this->aSubPages['advanced'] .= '<div class="buttonizer-pro-text"><i class="fa fa-lock"></i> You are missing the fun! When upgrading to <a href="admin.php?page=Buttonizer-pricing">Buttonizer Pro</a> you will get these features.</div>';
@@ -158,75 +193,107 @@ class General
     
     public function registerSocialSettings()
     {
-        $this->aSubCatagories['social'] = 'Social share settings';
+        $this->aSubCatagories['social'] = __( 'Social share settings', BUTTONIZER_SLUG );
         $this->aSubPages['social'] = '<table class="form-table"><tbody>';
+        $this->aSubPages['social'] .= '<tr>
+       <td colspan="2">
+       <h2>Social sharing buttons</h2>
+       <p>This are separated pre-configured buttons to share a page. The buttons will be visible at every page, you can let the user share a page on Twitter, Facebook or LinkedIn.<p>
+       <p>You can enable them to check the checkbox at the end of the input. Don\'t forget that :)</p>
+       </td></tr>';
         // Facebook share button
         $this->aSubPages['social'] .= $this->createFormField( 'Share on Facebook', array( &$this, 'field_share_facebook' ) );
         // Twitter share button
         $this->aSubPages['social'] .= $this->createFormField( 'Share on Twitter', array( &$this, 'field_share_twitter' ) );
         // LinkedIn share button
         $this->aSubPages['social'] .= $this->createFormField( 'Share on LinkedIn', array( &$this, 'field_share_linkedin' ) );
+        $this->aSubPages['social'] .= '<tr>
+       <td colspan="2" style="text-align: right;">
+       <p>Do you want us to add more social media options? <a href="admin.php?page=Buttonizer-contact">Contact us</a></p>
+       </td></tr>';
         $this->aSubPages['social'] .= '</tbody></table>';
     }
     
     public function registerOther()
     {
-        $this->aSubCatagories['other'] = 'Other';
+        $this->aSubCatagories['other'] = __( 'Other', BUTTONIZER_SLUG );
         $this->aSubPages['other'] = '<table class="form-table"><tbody>';
-        $this->aSubPages['other'] .= '<tr><th scope="row">Reset Buttonizer</th><td><a href="?page=Buttonizer&tab=buttonizer_page_reset">More info</a></td></tr>';
+        $this->aSubPages['other'] .= '<tr>
+        <td colspan="2">
+        <h2>Other</h2>
+        <p>Nothing really specials here, just a way to reset the buttonizer to the default settings.</p>
+        <p>Click the button below to get some more information.</p>
+        </td></tr>';
+        $this->aSubPages['other'] .= '<tr><th scope="row">Reset Buttonizer</th><td><a href="?page=Buttonizer&tab=buttonizer_page_reset" class="button ">More info</a></td></tr>';
         $this->aSubPages['other'] .= '</tbody></table>';
     }
     
     private function createFormField( $sLabel, $aFunction )
     {
-        return '<tr><th scope="row">' . $sLabel . '</th><td>' . $aFunction() . '</td></tr>';
+        return '<tr><th scope="row">' . $sLabel . '</th><td class="r-sit">' . $aFunction() . '</td></tr>';
+    }
+    
+    private function createFieldset( $sLabel )
+    {
+        return '<tr><td colspan="2"><fieldset><legend>' . $sLabel . '</legend><table class="form-table">';
+    }
+    
+    private function closeFieldset()
+    {
+        return '</table></fieldset></td></tr>';
     }
     
     /*
      * Form
      */
-    public function field_button_unpushed()
+    function field_button_unpushed()
     {
         $button_unpushed = ( isset( $this->aSavedData['button_unpushed'] ) ? $this->aSavedData['button_unpushed'] : '#48A4DC' );
         return '<input type="text" name="buttonizer_general_settings[button_unpushed]" value="' . $button_unpushed . '" id="button_unpushed" data-default-color="#fffff" />';
     }
     
-    public function field_button_pushed()
+    function field_button_pushed()
     {
         $button_pushed = ( isset( $this->aSavedData['button_pushed'] ) ? $this->aSavedData['button_pushed'] : '#1D9BDB' );
         return '<input type="text" name="buttonizer_general_settings[button_pushed]" value="' . $button_pushed . '" id="button_pushed" data-default-color="#fffff" />';
     }
     
-    public function field_icon_color()
+    function field_icon_color()
     {
         $icon_color = ( isset( $this->aSavedData['icon_color'] ) ? $this->aSavedData['icon_color'] : '#fffff' );
         return '<input type="text" name="buttonizer_general_settings[icon_color]" value="' . $icon_color . '" id="icon_color" data-default-color="#fffff" />';
     }
     
-    public function field_icon_icon()
+    function field_icon_icon()
     {
-        $p = $this->oIconManager->generator( array(
+        $p = $this->oIconManager->generator( [
             'icon'            => ( isset( $this->aSavedData['icon_icon'] ) ? $this->aSavedData['icon_icon'] : '' ),
             'icon_fieldname'  => 'buttonizer_general_settings[icon_icon]',
             'image'           => ( isset( $this->aSavedData['custom_icon'] ) ? $this->aSavedData['custom_icon'] : '' ),
             'image_fieldname' => 'buttonizer_general_settings[custom_icon]',
-        ) );
+        ] );
         return $p;
     }
     
-    public function field_position_right()
+    function field_icon_label()
+    {
+        $icon_label = ( isset( $this->aSavedData['icon_label'] ) ? $this->aSavedData['icon_label'] : '' );
+        return '<input type="text" name="buttonizer_general_settings[icon_label]" value="' . $icon_label . '" placeholder="Fill in some text" />';
+    }
+    
+    function field_position_right()
     {
         $position_right = ( isset( $this->aSavedData['position_right'] ) ? $this->aSavedData['position_right'] : '5' );
-        return '<input type="text" name="buttonizer_general_settings[position_right]" value="' . $position_right . '"/><small><i>%</i><br />Recommended 5% then it will position itself on the right corner</small>';
+        return '<input type="text" name="buttonizer_general_settings[position_right]" value="' . $position_right . '" placeholder="Fill in a number from 0 to 100"/><small><i class="after-input">%</i><br />Recommended 5% then it will position itself on the right corner</small>';
     }
     
-    public function field_position_bottom()
+    function field_position_bottom()
     {
         $position_bottom = ( isset( $this->aSavedData['position_bottom'] ) ? $this->aSavedData['position_bottom'] : '5' );
-        return '<input type="text" name="buttonizer_general_settings[position_bottom]" value="' . $position_bottom . '"/><small><i>%</i><br>Recommended 5% then it will position itself on the bottom corner</small>';
+        return '<input type="text" name="buttonizer_general_settings[position_bottom]" value="' . $position_bottom . '" placeholder="Fill in a number from 0 to 100"/><small><i class="after-input">%</i><br>Recommended 5% then it will position itself on the bottom corner</small>';
     }
     
-    public function field_button_animation()
+    function field_button_animation()
     {
         $button_animation = ( isset( $this->aSavedData['buttons_animation'] ) ? $this->aSavedData['buttons_animation'] : 'default' );
         return '
@@ -237,23 +304,42 @@ class General
         </select>';
     }
     
+    function field_attention_animation()
+    {
+        $attention_animation = ( isset( $this->aSavedData['attention_animation'] ) ? $this->aSavedData['attention_animation'] : 'none' );
+        return '
+        <select name="buttonizer_general_settings[attention_animation]" style="width: 100%; padding: 0 10px; height: 40px;">
+            <option value="none" ' . (( $attention_animation == 'none' ? 'selected' : '' )) . '>No attention animation</option>
+            <option value="hello" ' . (( $attention_animation == 'hello' ? 'selected' : '' )) . '>Buttonizer Hello</option>
+            <option value="bounce" ' . (( $attention_animation == 'bounce' ? 'selected' : '' )) . '>Bouncing</option>
+        </select>
+        <small>This will get the button jumping out of the background. So it gets your attention. All animations will be played every 10 seconds. Average animation duration is 1.75 seconds.</small>
+        ';
+    }
+    
+    public function field_label_show_on_hover()
+    {
+        $is_selected = ( isset( $this->aSavedData['buttons_label_show_on_hover'] ) ? $this->aSavedData['buttons_label_show_on_hover'] : '' );
+        return '<input type="checkbox" name="buttonizer_general_settings[buttons_label_show_on_hover]" id="buttons_label_show_on_hover" value="1" ' . (( $is_selected == '1' ? 'checked="checked"' : '' )) . ' /> <small><label for="buttons_label_show_on_hover">Only show on hover</label></small>';
+    }
+    
     /*
      * Advanced
      */
-    public function field_analytics_code()
+    function field_analytics_code()
     {
         $google_analytics = ( isset( $this->aSavedData['google_analytics'] ) ? $this->aSavedData['google_analytics'] : '' );
-        return '<input type="text" name="buttonizer_general_settings[google_analytics]" value="' . $google_analytics . '" placeholder="Only when not inserted yet" style="width: 250px;"/>';
+        return '<input type="text" name="buttonizer_general_settings[google_analytics]" value="' . $google_analytics . '" placeholder="Only when not inserted yet" /><small>Insert here the Google Analytics tracking code. Like UA-000000-2</small>';
     }
     
     public function field_show_on_scroll()
     {
-        return '<input type="checkbox" class="buttonizer-click-to-pro" readonly /> <span class="buttonizer-pro-feature">PRO</span>';
+        return '<input type="checkbox" class="buttonizer-click-to-pro" readonly /> <div class="after-input"><span class="buttonizer-pro-feature">PRO</span></div>';
     }
     
     public function field_procent_to_scroll()
     {
-        return '<input type="text" value="0" class="buttonizer-click-to-pro" readonly /><small><i>%</i></small> <span class="buttonizer-pro-feature">PRO</span>';
+        return '<input type="text" value="0" class="buttonizer-click-to-pro" readonly /> <div class="after-input"><small><i>%</i></small> <span class="buttonizer-pro-feature">PRO</span></div>';
     }
     
     public function field_show_on_timeout()
@@ -263,7 +349,7 @@ class General
     
     public function field_time_to_timeout()
     {
-        return '<input type="text" class="buttonizer-click-to-pro" readonly value="0" /><span class="buttonizer-pro-feature">PRO</span>';
+        return '<input type="text" class="buttonizer-click-to-pro" readonly value="0" /><div class="after-input"><span class="buttonizer-pro-feature">PRO</span></div>';
     }
     
     // Exit intent
@@ -274,29 +360,29 @@ class General
     
     public function field_exit_intent_text()
     {
-        return '<input type="text" class="buttonizer-click-to-pro" readonly value="" /><span class="buttonizer-pro-feature">PRO</span>';
+        return '<input type="text" class="buttonizer-click-to-pro" readonly value="" /><div class="after-input"><span class="buttonizer-pro-feature">PRO</span></div>';
     }
     
     // Share page
-    public function field_share_facebook()
+    function field_share_facebook()
     {
         $share_facebook = ( isset( $this->aSavedData['share_facebook'] ) ? $this->aSavedData['share_facebook'] : '' );
         $share_facebook_text = ( isset( $this->aSavedData['share_facebook_text'] ) ? $this->aSavedData['share_facebook_text'] : 'Share this on Facebook' );
-        return '<input type="checkbox" name="buttonizer_general_settings[share_facebook]" value="1" ' . (( $share_facebook == '1' ? 'checked="checked"' : '' )) . ' /> <input type="text" name="buttonizer_general_settings[share_facebook_text]" value="' . $share_facebook_text . '" placeholder="Share this on Facebook" style="vertical-align: middle; margin-left: 10px;" />';
+        return '<span class="after-input"><input type="checkbox" name="buttonizer_general_settings[share_facebook]" value="1" ' . (( $share_facebook == '1' ? 'checked="checked"' : '' )) . ' /></span> <input type="text" name="buttonizer_general_settings[share_facebook_text]" value="' . $share_facebook_text . '" placeholder="Share this on Facebook" />';
     }
     
-    public function field_share_linkedin()
+    function field_share_linkedin()
     {
         $share_linkedin = ( isset( $this->aSavedData['share_linkedin'] ) ? $this->aSavedData['share_linkedin'] : '' );
         $share_linkedin_text = ( isset( $this->aSavedData['share_linkedin_text'] ) ? $this->aSavedData['share_linkedin_text'] : 'Share this on LinkedIn' );
-        return '<input type="checkbox" name="buttonizer_general_settings[share_linkedin]" value="1" ' . (( $share_linkedin == '1' ? 'checked="checked"' : '' )) . ' /> <input type="text" name="buttonizer_general_settings[share_linkedin_text]" value="' . $share_linkedin_text . '" placeholder="Share this on LinkedIn" style="vertical-align: middle; margin-left: 10px;" />';
+        return '<span class="after-input"><input type="checkbox" name="buttonizer_general_settings[share_linkedin]" value="1" ' . (( $share_linkedin == '1' ? 'checked="checked"' : '' )) . ' /></span> <input type="text" name="buttonizer_general_settings[share_linkedin_text]" value="' . $share_linkedin_text . '" placeholder="Share this on LinkedIn" />';
     }
     
-    public function field_share_twitter()
+    function field_share_twitter()
     {
         $share_twitter = ( isset( $this->aSavedData['share_twitter'] ) ? $this->aSavedData['share_twitter'] : '' );
         $share_twitter_text = ( isset( $this->aSavedData['share_twitter_text'] ) ? $this->aSavedData['share_twitter_text'] : 'Share this on Twitter' );
-        return '<input type="checkbox" name="buttonizer_general_settings[share_twitter]" value="1" ' . (( $share_twitter == '1' ? 'checked="checked"' : '' )) . ' /> <input type="text" name="buttonizer_general_settings[share_twitter_text]" value="' . $share_twitter_text . '" placeholder="Share this on Twitter" style="vertical-align: middle; margin-left: 10px;" />';
+        return '<span class="after-input"><input type="checkbox" name="buttonizer_general_settings[share_twitter]" value="1" ' . (( $share_twitter == '1' ? 'checked="checked"' : '' )) . ' /></span> <input type="text" name="buttonizer_general_settings[share_twitter_text]" value="' . $share_twitter_text . '" placeholder="Share this on Twitter" />';
     }
 
 }

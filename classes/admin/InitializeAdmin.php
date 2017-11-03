@@ -61,6 +61,15 @@ class InitializeAdmin {
             plugins_url('/assets/wp-icon.png', BUTTONIZER_PLUGIN_DIR),
             81
         );
+
+		add_filter( "plugin_action_links_" . plugin_basename(BUTTONIZER_PLUGIN_DIR), function($aLinks) {
+			$aButtonizerLinks = array(
+				'<a href="' . admin_url( 'admin.php?page=Buttonizer-contact' ) . '">I need support</a><br />',
+				'<a href="' . admin_url( 'admin.php?page=Buttonizer' ) . '">Buttonizer Buttons</a>',
+				'<a href="' . admin_url( 'admin.php?page=Buttonizer&tab=buttonizer_general_settings' ) . '">General settings</a>'
+			);
+			return array_merge($aLinks, $aButtonizerLinks);
+		});
     }
 
     /* Get media */
@@ -196,7 +205,7 @@ class InitializeAdmin {
 
      /* Add buttons tab */
      function register_buttonizer_buttons() {
-    	$this->aPluginTabs['buttonizer_buttons'] = __('Buttons', 'buttonizer');
+    	$this->aPluginTabs['buttonizer_buttons'] = __('Buttons', BUTTONIZER_SLUG);
 
   		register_setting('buttonizer_buttons', 'buttonizer_buttons');
 
@@ -217,7 +226,7 @@ class InitializeAdmin {
 
      /* Add general settings */
      function register_buttonizer_general_settings() {
-    	$this->aPluginTabs['buttonizer_general_settings'] = __('General settings', 'buttonizer');
+    	$this->aPluginTabs['buttonizer_general_settings'] = __('General settings', BUTTONIZER_SLUG);
 
   		register_setting('buttonizer_general_settings', 'buttonizer_general_settings');
 
@@ -238,7 +247,7 @@ class InitializeAdmin {
 
      /* Buttonizer opening times */
      private function register_buttonizer_opening_settings() {
- 		$this->aPluginTabs['buttonizer_opening_settings'] = __('Opening hours', 'buttonizer');
+ 		$this->aPluginTabs['buttonizer_opening_settings'] = __('Opening hours', BUTTONIZER_SLUG);
 
  		register_setting( 'buttonizer_opening_settings', 'buttonizer_opening_settings');
 
@@ -259,7 +268,7 @@ class InitializeAdmin {
 
      /* Buttonizer Page Categories */
      private function register_buttonizer_page_categories() {
- 		$this->aPluginTabs['buttonizer_page_categories'] = __('Page categories', 'buttonizer');
+ 		$this->aPluginTabs['buttonizer_page_categories'] = __('Page categories', BUTTONIZER_SLUG);
 
  		register_setting( 'buttonizer_page_categories', 'buttonizer_page_categories');
 

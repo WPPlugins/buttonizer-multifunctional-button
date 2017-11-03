@@ -4,7 +4,7 @@ Buy plugin: https://buttonizer.pro
 Tags: floating menu, action button, call button, floating action button, Social Sharing button
 Requires at least: 4.2
 Tested up to: 4.8.1
-Stable tag: 1.0.7
+Stable tag: 1.0.8
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -116,6 +116,19 @@ And the beauty of all: All actions are hidden in one button. The moment a visito
 In fact the Buttonizer is an addiction to use. You&#39;re website visitors will interact as never before.
 
 == Changelog ==
+= 1.0.8 =
+There are multiple changes inside Buttonizer. Like the settings page is better organised now and re-styled.
+
+Added to Buttonizer:
+- We are introducing 'Attention animations': There 2 animations to let the button jumping out of the background
+- It is now possible to give the main button a label
+- You can enable the option 'Show label on hover'
+
+Fixed:
+- Social sharing fix for the circle button menu
+- Some php notices warnings people 'noticed'
+- Style fix
+- Some bugs
 
 = 1.0.7 =
 Javascript fix when an error occurs for incorrect color

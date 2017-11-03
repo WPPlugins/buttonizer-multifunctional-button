@@ -57,12 +57,12 @@ class CompanyOpened
         echo  '<div class="buttonizer-pro-text"><i class="fa fa-lock"></i> You are missing the fun! When upgrading to <a href="admin.php?page=Buttonizer-pricing">Buttonizer Pro</a> you will unlock opening hours.</div>' ;
     }
     
-    public function fieldOpeningTimeSelector( $sDay )
+    function fieldOpeningTimeSelector( $sDay )
     {
         return '<div class="buttonizer-slider buttonizer-click-to-pro" data-day="' . $sDay . '"></div>';
     }
     
-    public function fieldOpenedToday( $sDay = 'monday' )
+    function fieldOpenedToday( $sDay = 'monday' )
     {
         return '<input type="checkbox" class="buttonizer-click-to-pro" readonly /> <span class="buttonizer-click-to-pro">Opened on ' . $sDay . ' (<span class="opening-' . $sDay . '"></span>)</span>';
     }

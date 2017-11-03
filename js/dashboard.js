@@ -265,6 +265,7 @@ var buttonizer = {
             colorPalet.find(".color.default").css({ 'background-color': currentColors.default});
             colorPalet.find(".color.pushed").css({ 'background-color': currentColors.pushed});
             colorPalet.find(".color.icon").css({ 'background-color': currentColors.icon});
+            colorPalet.find(".text").html(customColors ? 'Custom colors' : 'Default colors');
 
             colorPalet.find("input.custom").val(customColors ? '1' : '0').change();
             colorPalet.find("input.default").val(currentColors.default);

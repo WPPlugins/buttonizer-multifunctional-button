@@ -41,9 +41,9 @@ class PageCategories
     private function loadCategories()
     {
         // Get buttons
-        $aCategories = ( isset( $this->aSavedData['categorieOrder'] ) && is_array( $this->aSavedData['categorieOrder'] ) ? $this->aSavedData['categorieOrder'] : array(
+        $aCategories = ( isset( $this->aSavedData['categorieOrder'] ) && is_array( $this->aSavedData['categorieOrder'] ) ? $this->aSavedData['categorieOrder'] : [
             0 => '-1',
-        ) );
+        ] );
         if ( $aCategories[0] != '-1' ) {
             $aCategories[-1] = '-1';
         }
