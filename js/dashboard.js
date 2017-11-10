@@ -21,6 +21,7 @@ var buttonizer = {
         buttonizer.overwriteFavIcon();
         buttonizer.faInit();
         buttonizer.initButtons();
+        buttonizer.initIntro();
 
         // WP color picker
         jQuery('#button_unpushed').wpColorPicker();
@@ -74,8 +75,10 @@ var buttonizer = {
 
         // Hash
         if(document.location.hash != "") {
-            var tabKey = document.location.hash;
-            buttonizer.tabNavigate(tabKey.replace("#tab_", ""));
+            if(document.location.hash != "#buttonizer-tour") {
+                var tabKey = document.location.hash;
+                buttonizer.tabNavigate(tabKey.replace("#tab_", ""));
+            }
         }
 
         jQuery(".buttonizer-click-to-pro").each(function() {
@@ -335,6 +338,7 @@ var buttonizer = {
         	scroll: true,
         	scrollSensitivity: 30,
         	scrollSpeed: 10,
+            handle: ".drag-handle",
 
         	onSort: function (evt) {
                 jQuery("#" + evt.clone.children[0].id + " .row-info").css({
@@ -470,6 +474,8 @@ var buttonizer = {
                 // Image icon handler
                 buttonizer.iconImageHandler(rowObj.find(".icon-or-image"));
                 buttonizer.colorPaletHandler(rowObj.find(".button-color-palet"));
+
+                buttonizer.buttonTypeHandler(rowObj);
             }
         });
     },
@@ -650,6 +656,13 @@ var buttonizer = {
         jQuery("#btn_row_"+ buttonId + " input.pushed").attr("name", buttonizer.settings.wpButtonSaveKey + "[button_"+ buttonId +"_colors_pushed]");
         jQuery("#btn_row_"+ buttonId + " input.icon").attr("name", buttonizer.settings.wpButtonSaveKey + "[button_"+ buttonId +"_colors_icon]");
 
+        // Button action
+        jQuery("#btn_row_"+ buttonId + " .button_action").attr("name", buttonizer.settings.wpButtonSaveKey + "[button_"+ buttonId +"_action]");
+
+        // Button value
+        jQuery("#btn_row_"+ buttonId + " .button_input").attr("name", buttonizer.settings.wpButtonSaveKey + "[button_"+ buttonId +"_url]");
+
+
         // Show on phone
         jQuery("#btn_row_"+ buttonId + " .button_showonphone")
             .attr("name", buttonizer.settings.wpButtonSaveKey + "[button_"+ buttonId +"_show_on_phone]")
@@ -713,6 +726,176 @@ var buttonizer = {
         jQuery("#btn_row_"+ buttonId + " .mobiledesktop.desktop-button").attr("href", "javascript:buttonizer.toggleDesktop("+ buttonId +")");
     },
 
+    /* Button type handler */
+    buttonTypeHandler: function(rowObj) {
+        var currentButtonType = rowObj.find(".button_action");
+        var currentButtonInput = rowObj.find(".button_input");
+        var newTab = rowObj.find(".setting-new-tab");
+
+        var isInitializing = true;
+
+        var waitUntilTriggering = setTimeout(function() {});
+
+        // The button type
+        currentButtonType.change(function() {
+            isInitializing = true;
+            checkInput();
+        });
+
+        currentButtonInput.keyup(function() {
+            clearInterval(waitUntilTriggering);
+
+            waitUntilTriggering = setTimeout(function(){
+                isInitializing = true;
+                checkInput();
+            }, 250);
+        });
+
+        currentButtonInput.change(checkInput);
+
+        //
+        function checkInput() {
+            var inputError = false;
+            var currentAction = currentButtonType.val();
+            var currentValueText = currentButtonInput.val();
+
+            // if(!isInitializing && currentValueText == '') {
+            //     isInitializing = false;
+            //     rowObj.find(".input_error").html('Hello there... You left the input empty here... Do you want to fill him up? It\'s up to you.').show();
+            //     return;
+            // }
+
+            if(currentButtonType.val() == 'url') {
+                newTab.show();
+            }else{
+                newTab.hide();
+            }
+
+            if(currentAction == 'url' && currentValueText == '#') {
+                inputError = true;
+                rowObj.find(".input_error").html('<p>You only have #... That doesn\'t open anything...</p>');
+            }else if(currentAction == 'url' && !buttonizer.buttonTypeInputController(currentValueText, 'url')) {
+                inputError = true;
+                rowObj.find(".input_error").html('<p>This looks like an invalid URL. The button may not work as expected.</p><p>&nbsp;</p><p>Do you miss <b>http://</b> or <b>https://</b>? A space somewhere on the wrong place?</p>');
+            }
+
+            if((currentAction == 'phone' || currentAction == 'whatsapp') && !/^(?=.*\d)[\d ]+$/.test(currentValueText)) {
+                inputError = true;
+                rowObj.find(".input_error").html('Invalid phone number. Please use only the number format. Omit any zeroes, brackets or dashes when adding the phone number in international format.');
+            }
+
+            if(currentAction == 'mail' && !buttonizer.buttonTypeInputController(currentValueText, 'mail')) {
+                inputError = true;
+                rowObj.find(".input_error").html('<p>This looks like an invalid mail address. Make sure the mail address looks like <b><i>user</i>@domain.com</b></p>');
+            }
+
+            
+/* Premium Code Stripped by Freemius */
+
+
+            if(!isInitializing && currentValueText == '') {
+                rowObj.find(".input_error").html('Uhm... You forgot something to fill in...').show();
+                return;
+            }
+
+            // Stay here
+            if(!isInitializing) {
+                if(currentAction != 'phone' && currentAction != 'whatsapp' && /^(?=.*\d)[\d ]+$/.test(currentValueText)) {
+                    buttonizer.createWindow({
+                        title: 'Uhm? Shall I call you?',
+                        text:
+                            '<p>It\'s looks like you are having a phone number as value. Do you want to let this button behave as a call button?</p>' +
+                            '<p>If it\'s not a phone number, you can click \'No thanks\'. If you click \'Yes please\' I will change it for you.</p>',
+
+                        confirmText: 'Yes please',
+                        canCancel: true,
+                        cancelText: 'No thanks',
+
+                        onConfirm: function() {
+                            currentButtonType.val('phone');
+                            rowObj.find(".input_error").hide();
+                        }
+                    });
+                }
+
+                if(currentAction != 'url' && buttonizer.buttonTypeInputController(currentValueText, 'url')) {
+                    buttonizer.createWindow({
+                        title: 'Uhm? WWW.?',
+                        text:
+                            '<p>It\'s looks like you are having a website URL as value. Do you want to let this button behave as a link?</p>' +
+                            '<p>If you just about to change that, you can click \'No thanks\'. If you click \'Yes please\' I will change it for you.</p>',
+
+                        confirmText: 'Yes please',
+                        canCancel: true,
+                        cancelText: 'No thanks',
+
+                        onConfirm: function() {
+                            currentButtonType.val('url');
+                            rowObj.find(".input_error").hide();
+                        }
+                    });
+                }
+
+                if(currentAction != 'mail' && buttonizer.buttonTypeInputController(currentValueText, 'mail')) {
+                    buttonizer.createWindow({
+                        title: 'Uhm? That\'s a mail address?',
+                        text:
+                            '<p>It\'s looks like you are having a mail address as value. Do you want to change the button action to open the mail program?</p>' +
+                            '<p>If you just about to change that, you can click \'No thanks\'. If you click \'Yes please\' I will change it for you.</p>',
+
+                        confirmText: 'Yes please',
+                        canCancel: true,
+                        cancelText: 'No thanks',
+
+                        onConfirm: function() {
+                            currentButtonType.val('mail');
+                            currentButtonInput.val(currentValueText.replace("mailto:", ""));
+                            rowObj.find(".input_error").hide();
+                        }
+                    });
+                }
+
+                
+/* Premium Code Stripped by Freemius */
+
+            }
+
+            if(inputError) {
+                rowObj.find(".input_error").show();
+            }else{
+                rowObj.find(".input_error").hide();
+            }
+
+            isInitializing = false;
+        };
+
+        // Start
+        checkInput();
+    },
+
+    buttonTypeInputController: function(inputValue, action) {
+        var websiteUrlPattern = /(http|https):\/\/(\w+:{0,1}\w*)?(\S+)(:[0-9]+)?(\/|\/([\w#!:.?+=&%!\-\/]))?/;
+        var mailUrlPattern = /^(([^<>()\[\]\.,;:\s@\"]+(\.[^<>()\[\]\.,;:\s@\"]+)*)|(\".+\"))@(([^<>()[\]\.,;:\s@\"]+\.)+[^<>()[\]\.,;:\s@\"]{2,})$/i;
+
+        // URL
+        if(action == 'url') {
+            if(!websiteUrlPattern.test(inputValue) && !websiteUrlPattern.substring(0, 1) == '#') {
+                return false;
+            } else {
+                return true;
+            }
+        }else
+
+        // E-mail
+        if(action == 'mail') {
+            if(!mailUrlPattern.test(inputValue) && inputValue.indexOf("mailto:") == -1) {
+                return false;
+            } else {
+                return true;
+            }
+        }
+    },
+
     createWindow: function(data) {
         this.settings.windowNumber++;
         var currentWindow = this.settings.windowNumber;
@@ -739,6 +922,10 @@ var buttonizer = {
 
         if(!data.onConfirm) {
             data.onConfirm = function() {};
+        }
+
+        if(!data.onCancel) {
+            data.onCancel = function() {};
         }
 
         if(!data.onClose) {
@@ -771,6 +958,10 @@ var buttonizer = {
 
             if(jQuery(this).hasClass("confirm")) {
                 data.onConfirm();
+            }
+
+            if(jQuery(this).hasClass("cancel")) {
+                data.onCancel();
             }
 
             data.onClose();
@@ -879,6 +1070,305 @@ var buttonizer = {
         buttonizer.faSettings.currentSelect.val(icon).change();
         buttonizer.faSettings.currentObject.html("Icon: "+ icon +" &nbsp; <i class=\"fa "+ icon +"\"></i>");
         jQuery("#" + buttonizer.faSettings.currentObject.attr("id")).click();
+    },
+
+    /* intro */
+    initIntro: function() {
+        var openedDesign = false;
+
+        if(RegExp("welcome-splash", "gi").test(document.location.href)) {
+            buttonizer.createWindow({
+                title: 'Welcome to Buttonizer',
+                text:
+                    '<img src="'+ jQuery(".buttonizer-logo img").attr("src").replace("logo.png", "plugin-icon.png") +'" width="100" align="left" style="margin-right: 20px; margin-bottom: 50px;" />' +
+                    '<p>We are pleasured to welcome you to Buttonizer!</p>' +
+                    '<p>We\'ve created a tour for our new users, would you like to take the tour? We will make your first Buttonizer button there and show some things how it works!</p>' +
+                    '<p>Would you like to take the tour?</p>',
+
+                confirmText: 'Yes please <i class="fa fa-chevron-right" style="margin-left: 10px; vertical-align: middle;" aria-hidden="true"></i>',
+                canCancel: true,
+                cancelText: 'No thanks, I know how it works',
+
+                onConfirm: function() {
+                    document.location.href = '?page=Buttonizer&tab=buttonizer_general_settings#buttonizer-tour';
+                },
+
+                onCancel: function() {
+                    document.location.href = '?page=Buttonizer';
+                }
+            });
+        }
+
+        // Check if we need to send the user to the next page
+        if(RegExp("buttonizer_tour_ready=toStep2", "gi").test(document.cookie)) {
+            var d = new Date();
+            d.setTime(d.getTime() - 10);
+            document.cookie = "buttonizer_tour_ready=toStep2;expires="+ d.toUTCString() + ";path=/";
+
+            document.location.href = './admin.php?page=Buttonizer&tab=buttonizer_buttons#buttonizer-tour';
+            return;
+        }
+
+        jQuery("#take-the-tour").click(function() {
+            setTimeout(function() {
+                if (RegExp("buttonizer_general_settings", "gi").test(window.location.href)) {
+                    buttonizer.initIntro();
+                }
+            }, 250);
+        });
+
+        if (RegExp("buttonizer-tour", "gi").test(window.location.href)) {
+
+            // Page one: General settings
+            if(document.location.href.indexOf('buttonizer_general_settings') != -1) {
+                var buttonizer_tour_1 = buttonizer.startTour('design');
+                buttonizer.tabNavigate('design');
+
+                buttonizer_tour_1.onbeforechange(function(targetElement) {
+                    if (buttonizer_tour_1._currentStep == 5 && buttonizer_tour_1._direction == "forward") {
+                        buttonizer.tabNavigate('placing');
+                        openedDesign = true;
+                    }else if(buttonizer_tour_1._currentStep == 4 && buttonizer_tour_1._direction == "backward") {
+                        buttonizer.tabNavigate('design');
+
+                        openedDesign = false;
+                    }
+                }).oncomplete(function() {
+                    document.querySelector('.button.savebutton').click();
+                }).setOptions({
+                    doneLabel: 'Save &rarr;'
+                }).start();
+
+                jQuery("#tab_container_placing").click(function() {
+                    buttonizer_tour_1.nextStep();
+                });
+
+                jQuery('.button.savebutton').click(function() {
+                    var d = new Date();
+                    d.setTime(d.getTime() + (2*24*60*60*1000));
+                    document.cookie = "buttonizer_tour_ready=toStep2;expires="+ d.toUTCString() + ";path=/";
+                });
+            }
+
+            if(document.location.href.indexOf('buttonizer_buttons') != -1) {
+                var buttonizer_tour_2 = buttonizer.startTour('buttons');
+                var buttonCreated = true;
+
+                buttonizer_tour_2.onchange(function(targetElement) {
+                    if(buttonizer_tour_2._currentStep == 4) {
+                        jQuery("#new-button").click();
+                    }
+                }).setOptions({
+                    doneLabel: 'Next',
+                    hidePrev: true,
+                    hideNext: true,
+                }).start();
+
+                // Create button
+                var buttonCreated = false;
+                jQuery("#new-button").click(function() {
+                    if(buttonCreated) {
+                        alert("Please finish the tour first.")
+                        return;
+                    }
+                    buttonCreated = true;
+                    buttonizer.addRow();
+
+                    setTimeout(function() {
+                        var id = jQuery("#button-rows .button-row.opened").attr("id");
+                        buttonizer_tour_2.exit(true);
+
+                        var buttonizer_tour_3 = buttonizer.startTour('edit-button', id);
+
+                        buttonizer_tour_3.onchange(function(targetElement) {
+                            if(buttonizer_tour_3._currentStep == 1) {
+                                // buttonizer_tour_3.nextStep();
+                            }
+                        }).setOptions({
+                            doneLabel: 'Finish tour',
+                            hidePrev: true,
+                            hideNext: true,
+                        }).start();
+                    }, 400);
+                });
+            }
+        }
+    },
+
+    startTour: function(type, newButtonId) {
+        var intro = introJs();
+
+        if(!newButtonId) {
+            newButtonId = false;
+        }
+
+        intro.setOption('tooltipPosition', 'top');
+        intro.setOptions({
+            showBullets: false,
+            exitOnOverlayClick: false,
+            skipLabel: 'Exit tour'
+        });
+
+        if(type == 'design') {
+            intro.setOptions({
+                steps: [
+                {
+                    intro: "Let's start the tour through Buttonizer. You can skip this every second."
+                },
+                {
+                    element: document.querySelector('.intro-styling'),
+                    intro: "Set the default colors of your Floating Action Button. We recommend to use the colors of your corporate identity.",
+                    position: 'top'
+                },
+                {
+                    element: document.querySelector('.intro-icon'),
+                    intro: "Select the main icon. This icon will appear when you have multiple floating action buttons on one page (So you can create a Floating Menu).<br><br>When you have PRO featues, you will be able to choose a custom image.",
+                    position: 'top'
+                },
+                {
+                    element: document.querySelector('.intro-label'),
+                    intro: "Optional: Add text If you want to have a label next to your button to explain the button action like 'Click here' or 'Contact options'.",
+                    position: 'top'
+                },
+                {
+                    element: document.querySelector('#tab_container_placing'),
+                    intro: "Click here to get to the position and animation page",
+                    position: 'right'
+                },
+                {
+                    element: document.querySelector('.intro-position'),
+                    intro: "D​ecide where you want to place your floating action buttons. 5% right means 5% from the right side of the screen. The default setting is bottom 5% and right 5%. It will place itself on the right corner of your screen (mobile & desktop).",
+                    position: 'top'
+                },
+                {
+                    element: document.querySelector('.intro-animaton'),
+                    intro: "The Button animation option is only relevant if you are going to add multiple floating action buttons on one page (create a floating menu). This options lets you choose how the different buttons will 'pop' open.",
+                    position: 'top'
+                },
+                {
+                    element: document.querySelector('.intro-attention'),
+                    intro: "If you want your floating action button to have extra attention from your website visitors you can add a attention animation. The button will make a specific 'move' each 10 seconds.",
+                    position: 'top'
+                },
+                {
+                    element: document.querySelector('.button.savebutton'),
+                    intro: "For now, we are finished here. Click the save button.",
+                    position: 'left'
+                }
+            ]});
+        }else if(type == 'buttons') {
+            intro.setOptions({
+                steps: [
+                {
+                    element: document.querySelector('#new-button'),
+                    intro: "Great! You are ready to make your first Floating Action Buttons. As an example we will make a Click-to-Call button. To start click on 'New Button'.",
+                    position: 'left'
+                },
+                {
+                    element: document.querySelector('#new-button'),
+                    intro: "Waiting on you for clicking the button at the right... It says '+ New button'",
+                    position: 'left'
+                },
+                {
+                    element: document.querySelector('#new-button'),
+                    intro: "Hello? Please click that button...",
+                    position: 'left'
+                },
+                {
+                    element: document.querySelector('#new-button'),
+                    intro: "Here, on the right... If you won't click it, I will click it >:-)",
+                    position: 'left'
+                },
+                {
+                    element: document.querySelector('#new-button'),
+                    intro: "Okay. Nothing to say.",
+                    position: 'bottom'
+                },
+            ]});
+        }
+        else if(type == 'edit-button') {
+            intro.setOptions({
+                steps: [
+                {
+                    element: document.querySelector('#' + newButtonId + " .row-info"),
+                    intro: "This is the button-quick info bar.<br /><br />When you have multiple buttons, you can drag them to position them on the right place.",
+                    position: 'bottom',
+                    disableInteraction: true
+                },
+                {
+                    element: document.querySelector('#' + newButtonId + " .row-info .row-title"),
+                    intro: "This is the button title. Your webvisitors won't see this name, this is just for here. We will change the name in 2 steps.",
+                    position: 'right',
+                    disableInteraction: true
+                },
+                {
+                    element: document.querySelector('#' + newButtonId + " .row-info .desktop-button"),
+                    intro: "This is a quick-button to enable the button on desktop. When it's blue it's enabled. When grey it's disabled for desktop.",
+                    position: 'left',
+                    disableInteraction: true
+                },
+                {
+                    element: document.querySelector('#' + newButtonId + " .row-info .mobile-button"),
+                    intro: "Like we have one for desktop, this one is for mobile.",
+                    position: 'left',
+                    disableInteraction: true
+                },
+                {
+                    element: document.querySelector('#' + newButtonId + " .button_title"),
+                    intro: "Create a descend name for your Button like 'Call Buttons Sales department'. Your webvisitors won't see this name. It will also appear on Google Analytics on your 'event tracking' section so you know for each button how many times it is clicked on.",
+                    position: 'bottom'
+                },
+                {
+                    element: document.querySelector('#' + newButtonId + " .button-pdr"),
+                    intro: "Choose a appropriate icon or upload your own. Type 'phone' and select the phone icon to make a call button.",
+                    position: 'bottom'
+                },
+                {
+                    element: document.querySelector('#' + newButtonId + " .button_textfield"),
+                    intro: "Optional - Add text If you want to have a label next to your button to explain the button action like 'Call our sales department'. This label will be shown next to the button.",
+                    position: 'bottom'
+                },
+                {
+                    element: document.querySelector('#' + newButtonId + " .button-action"),
+                    intro: "Choose the appropriate click action. When you want to add a click-to-call button select the option phone-number. Type in the phone-number you want your visitors to call when clicking on the button.",
+                    position: 'bottom'
+                },
+                {
+                    element: document.querySelector('#' + newButtonId + " #button_category"),
+                    intro: "Premium function - By default the button is shown on every page. If you want to show your button on selected pages you can add 'page categories'. You have to have a premium account if you want to do this.",
+                    position: 'bottom'
+                },
+                {
+                    element: document.querySelector('#' + newButtonId + " .show-mobile-btn"),
+                    intro: "Decide if your button is shown on mobile, desktop or both by selecting the show on mobile and desktop functions. If you don't select at least one of both the button won't show on your website. In the case of a call button we recommend only selecting the option 'show on mobile'. ",
+                    position: 'top'
+                },
+                {
+                    element: document.querySelector('#' + newButtonId + " .show-desktop-btn"),
+                    intro: "Do you like to enable this button on desktop too?",
+                    position: 'bottom'
+                },
+                {
+                    element: document.querySelector('#' + newButtonId + " .must-save-button"),
+                    intro: "This is a quick Save button. It will save all buttons witch has changes. When the button has no changes, it says 'live'.",
+                    position: 'left',
+                    disableInteraction: true
+                },
+                {
+                    intro: "Congratzz! Your first Floating Action button is ready! Click on save and take a look at the result. Go to your website on your mobile phone and test your button.",
+                },
+                {
+                    intro: "Now it's time to get creative. Add another button on your website like a navigation button or just a url like your contact page or maybe even opening Facebook Messenger. By adding a second page you will see that your floating menu icon will appear and the animation you selected (In General Settings) when you click on the button.",
+                },
+                {
+                    element: document.querySelector('h2 .savebutton'),
+                    intro: "Do you have creative ideas or do you need support? Feel free to contact us! Push the save button to finish the tour.",
+                    position: 'left',
+                },
+            ]});
+        }
+
+        return intro;
     }
 }
 

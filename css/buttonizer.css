@@ -74,7 +74,7 @@
 }
 
 .buttonizer-button .buttonizer_inner a.buttonizer_head i {
-    font-size: 40px !important;
+    font-size: 28px !important;
     font-style: normal;
     width: 56px !important;
     height: 56px !important;
@@ -348,12 +348,14 @@
     transition-delay: 300ms;
 }
 
-.buttonizer-button.show_labels_on_hover a > .text {
+.buttonizer-button.show_labels_on_hover a > .text,
+.buttonizer-button.show_labels_on_hover .buttonizer_head.onlyone > .text {
     opacity: 0;
     visibility: hidden;
 }
 
-.buttonizer-button.show_labels_on_hover a:hover > .text {
+.buttonizer-button.show_labels_on_hover a:hover > .text,
+.buttonizer-button.show_labels_on_hover .buttonizer_head.onlyone:hover > .text {
     opacity: 1;
     visibility: visible;
 }

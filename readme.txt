@@ -4,7 +4,7 @@ Buy plugin: https://buttonizer.pro
 Tags: floating menu, action button, call button, floating action button, Social Sharing button
 Requires at least: 4.2
 Tested up to: 4.8.1
-Stable tag: 1.0.8
+Stable tag: 1.0.9
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -116,6 +116,26 @@ And the beauty of all: All actions are hidden in one button. The moment a visito
 In fact the Buttonizer is an addiction to use. You&#39;re website visitors will interact as never before.
 
 == Changelog ==
+= 1.0.9 =
+A new cool update! We added for our new users a tour (of course, if you are already using Buttonizer, feel free to take the tour!). If someone has some feedback, about the tour, contact us through the plugin! :)
+
+We've added something magical! For each button it's now possible to use one of the following actions:
+- Website URL: For opening a webpage
+- Phone number: Direct action
+- E-mail: Opens the desktop client from the user with your mail address filled in already
+
+New this release:
+- Information tour for our new users
+- Button actions easier
+
+Changed:
+- Re-ordered the settings page a bit
+
+Fixed:
+- When enabling 'show on hover' with only one button, the label won't be visible anymore
+- Some caching plugins liked to cache our javascript, we've added a fix to that
+- Other bugs
+
 = 1.0.8 =
 There are multiple changes inside Buttonizer. Like the settings page is better organised now and re-styled.
 

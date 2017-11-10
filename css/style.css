@@ -46,6 +46,7 @@ h2 .button {
     color: #9d8a7e;
     padding: 3px 5px;
     margin-right: 4px;
+    border: 1px solid rgba(0, 0, 0, 0);
 }
 
 .info-class >span {
@@ -65,14 +66,17 @@ h2 .button {
     -webkit-border-top-left-radius: 0;
     min-width: 200px;
     padding: 10px;
-    background-color: rgba(0, 0, 0, 0.56);
-    color: #FFFFFF;
+    background-color: #FFFFFF;
+    color: #333333;
     font-weight: 200;
+    line-height: 20px;
+    border: 1px solid #d2d2d2;
 }
 
 .info-class:hover >i {
-    background-color: rgba(0, 0, 0, 0.56);
-    color: rgba(255, 255, 255, 0.5);
+    background-color: #FFFFFF;
+    color: #f08216;
+    border-color: #d2d2d2;
 
     border-top-left-radius: 3px;
     -moz-border-top-left-radius: 3px;
@@ -82,6 +86,9 @@ h2 .button {
     -moz-border-top-right-radius: 3px;
     -webkit-border-top-right-radius: 3px;
 
+    position: relative;
+    z-index: 800;
+    border-bottom: 0;
 }
 
 .info-class:hover >span {
@@ -307,6 +314,25 @@ h2 .button {
     background-color: blue;
 }
 
+.button-row table.settings-row-type tr td {
+    vertical-align: top;
+}
+
+.button-row table.settings-row-type .input_error {
+    background-color: #ffcfcf;
+    color: #ff0000;
+    border: 1px solid #cc6a6a;
+    padding: 10px 20px;
+    margin-top: 8px;
+    border-radius: 2px;
+    -webkit-border-radius: 2px;
+    -moz-border-radius: 2px;
+}
+
+.button-row table.settings-row-type .input_error p {
+    margin: 0;
+}
+
 .button-row .button-color-palet {
     border: 1px solid #ccc;
     -webkit-box-shadow: 0 1px 0 #ccc;
@@ -357,6 +383,11 @@ h2 .button {
     font-size: 11px;
     line-height: 22px;
     height: 24px;
+}
+
+.button-row .extra_info {
+    padding: 5px;
+    line-height: 20px;
 }
 
 .button-preview {
@@ -450,7 +481,8 @@ h2 .button {
     padding-top: 15px;
 }
 
-.form-table .r-sit .after-input {
+.form-table .r-sit .after-input,
+.form-table .r-sit .before-input {
     position: absolute;
     right: 11px;
     top: 20px;
@@ -458,8 +490,18 @@ h2 .button {
     line-height: 35px;
 }
 
-.form-table .r-sit small.after-input {
+.form-table .r-sit .before-input {
+    right: auto;
+    left: 11px;
+}
+
+.form-table .r-sit small.after-input,
+.form-table .r-sit small.before-input {
     top: 17px;
+}
+
+.form-table .r-sit .before-input-padding {
+    padding-left: 40px;
 }
 
 .form-table fieldset {
@@ -508,6 +550,15 @@ h2 .button {
     position: absolute;
     top: 36px;
     left: 200px;
+}
+
+.form-table .wp-picker-container {
+    position: relative;
+}
+
+.form-table .wp-picker-container.wp-picker-active .wp-picker-holder {
+    position: absolute;
+    z-index: 99999;
 }
 
 /* Categories */
@@ -586,7 +637,7 @@ h2 .button {
 	box-shadow: 0px 0px 10px rgba(183, 183, 183, 0.18);
 	min-width: 250px;
 	border: 1px solid #e7e7e7;
-	z-index: 999;
+	z-index: 99999999;
 }
 
 .fontawesome-searcher .fontawesome-searcher-searchbar {

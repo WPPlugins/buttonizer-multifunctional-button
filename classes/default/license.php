@@ -41,8 +41,9 @@ class License
                 'has_addons'     => false,
                 'has_paid_plans' => true,
                 'menu'           => array(
-                'slug'    => 'Buttonizer',
-                'support' => false,
+                'first-path' => 'admin.php?page=Buttonizer&welcome-splash=true',
+                'slug'       => 'Buttonizer',
+                'support'    => false,
             ),
                 'is_live'        => true,
             ) );

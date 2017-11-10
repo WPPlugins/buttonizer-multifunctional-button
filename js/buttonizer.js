@@ -26,7 +26,7 @@ var buttonizer = {
         this.settings.exitIntent = options.exitIntent;
         this.settings.exitIntentText = options.exitIntentText;
 
-        document.addEventListener('DOMContentLoaded', this.ready);
+        this.ready();
     },
     ready: function() {
         if(document.getElementById("buttonizer-sys") != null) {
@@ -42,6 +42,10 @@ var buttonizer = {
             }, false);
 
             document.getElementById("buttonizer-sys").addEventListener("click", function() {
+                if(document.querySelector("#buttonizer-sys .buttonizer_head.onlyone") != null) {
+                    return;
+                }
+
                 if(buttonizer.settings.buttonizerOpened == true) {
                     document.getElementById("buttonizer-sys").className = 'buttonizer_inner';
                     buttonizer.settings.buttonizerOpened = false;

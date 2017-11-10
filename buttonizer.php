@@ -3,7 +3,7 @@
 Plugin Name: Buttonizer - Smart Floating Action Button
 Plugin URI:  https://buttonizer.pro
 Description: The Buttonizer is a new way to give a boost to your number of interactions, actions and conversions from your website visitor by adding one or multiple Customizable Smart Floating Button in the corner of your website.
-Version:     1.0.8
+Version:     1.0.9
 Author:      Buttonizer
 Author URI:  https://buttonizer.pro
 License:     GPL2
@@ -28,11 +28,13 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 Copyright 2017 Buttonizer
 */
 
+// error_reporting(E_ALL);
+
 define('BUTTONIZER_NAME', 'buttonizer');
 define('BUTTONIZER_DIR', dirname(__FILE__));
 define('BUTTONIZER_SLUG', basename(BUTTONIZER_DIR));
 define('BUTTONIZER_PLUGIN_DIR', __FILE__ );
-define('BUTTONIZER_VERSION','1.0.8');
+define('BUTTONIZER_VERSION','1.0.9');
 
 # No script kiddies
 defined( 'ABSPATH' ) or die('No script kiddies please!');
@@ -114,16 +116,21 @@ else
 /* LAST FEW FUNCTIONS */
 if(!function_exists("buttonizer_custom_connect_message_on_update")) {
     function buttonizer_custom_connect_message_on_update(
-            $message,
-            $user_first_name,
-            $plugin_title,
-            $user_login,
-            $site_link,
-            $freemius_link
-        ) {
+        $message,
+        $user_first_name,
+        $plugin_title,
+        $user_login,
+        $site_link,
+        $freemius_link
+    ) {
         return sprintf(
-            __fs( 'hey-x' ) . '<br>' .
-            __( 'Hey %2$s! We want to ask you to help us to improve Buttonizer! If you opt-in, some data about your usage of %2$s will be sent to %5$s. If you skip this, that\'s no problem! %2$s will still be improved!', 'buttonizer' ),
+            __( 'Hey %1$s' ) . ',<br>' .
+            '<br />' .
+            __( 'Click on Allow & Continue to start Buttonizing your website :)! Create Floating Action Buttons & Floating Menu\'s. Decide on a number of click actions like start chatting with Whatsapp, click-to-call, open a URL and more.') . '<br />' .
+            __('Never miss an important update -- opt-in to our security and feature updates notifications​.') . '<br />' .
+            '<br />' .
+            __('​See you on the other side.')
+            ,
             $user_first_name,
             '<b>' . $plugin_title . '</b>',
             '<b>' . $user_login . '</b>',

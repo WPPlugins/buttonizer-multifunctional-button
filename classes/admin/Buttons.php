@@ -46,9 +46,9 @@ class Buttons
     private function loadButtons()
     {
         // Get buttons
-        $aButtons = ( isset( $this->aSavedData['buttonorder'] ) && is_array( $this->aSavedData['buttonorder'] ) ? $this->aSavedData['buttonorder'] : array(
+        $aButtons = ( isset( $this->aSavedData['buttonorder'] ) && is_array( $this->aSavedData['buttonorder'] ) ? $this->aSavedData['buttonorder'] : [
             0 => -1,
-        ) );
+        ] );
         if ( $aButtons[0] != '-1' ) {
             $aButtons[-1] = '-1';
         }
@@ -71,55 +71,45 @@ class Buttons
         <li>
     		<div class="button-row" id="btn_row_<?php 
         echo  $iButtonId ;
-        ?>
-" button-id="<?php 
+        ?>" button-id="<?php 
         echo  $iButtonId ;
-        ?>
-"<?php 
+        ?>" data-button-action="<?php 
+        echo  ( isset( $this->aSavedData['button_' . $iButtonId . '_type'] ) ? $this->aSavedData['button_' . $iButtonId . '_type'] : 'url' ) ;
+        ?>" <?php 
         if ( $iButtonId == -1 ) {
             echo  ' style="display: none"' ;
         }
-        ?>
->
+        ?>>
     			<input type="checkbox" name="buttonizer_buttons[buttonorder][]" value="<?php 
         echo  $iButtonId ;
-        ?>
-" checked="checked" style="display: none;" />
+        ?>" checked="checked" style="display: none;" />
 
     			<div class="row-info drag-handle">
                     <div class="mover"></div>
     				<span><i class="fa <?php 
         echo  $this->buttonOutputIcon( $iButtonId ) ;
-        ?>
- button-icon"></i> <span class="row-title"><?php 
+        ?> button-icon"></i> <span class="row-title"><?php 
         echo  ( $iButtonId == -1 ? 'New button' : $sButtonTitle ) ;
-        ?>
-</span> <i class="fa fa-pencil pencil-edit"></i></span>
+        ?></span> <i class="fa fa-pencil pencil-edit"></i></span>
 
     				<a href="javascript:buttonizer.removeRow(<?php 
         echo  $iButtonId ;
-        ?>
-)" class="delete-button">Delete <i class="fa fa-trash-o"></i></a>
+        ?>)" class="delete-button">Delete <i class="fa fa-trash-o"></i></a>
 
     				<a href="javascript:buttonizer.toggleMobile(<?php 
         echo  $iButtonId ;
-        ?>
-)" class="mobiledesktop mobile-button <?php 
-        echo  ( $onMobile == '' ? 'selected' : '' ) ;
-        ?>
-"><i class="fa fa-mobile"></i></a>
+        ?>)" class="mobiledesktop mobile-button <?php 
+        echo  ( $onMobile == "" ? 'selected' : '' ) ;
+        ?>"><i class="fa fa-mobile"></i></a>
     				<a href="javascript:buttonizer.toggleDesktop(<?php 
         echo  $iButtonId ;
-        ?>
-)" class="mobiledesktop desktop-button <?php 
-        echo  ( $onDesktop == '' ? 'selected' : '' ) ;
-        ?>
-"><i class="fa fa-desktop"></i></a>
+        ?>)" class="mobiledesktop desktop-button <?php 
+        echo  ( $onDesktop == "" ? 'selected' : '' ) ;
+        ?>"><i class="fa fa-desktop"></i></a>
 
                     <a href="javascript:void(0)" class="is-live-button" style="<?php 
-        echo  ( $onMobile != '' || $onDesktop != '' ? '' : 'display: none;' ) ;
-        ?>
-"><i class="fa fa-circle"></i> Live</a>
+        echo  ( $onMobile != "" || $onDesktop != "" ? '' : 'display: none;' ) ;
+        ?>"><i class="fa fa-circle"></i> Live</a>
 
                     <button type="submit" class="must-save-button savebutton " style="display: none;"><i class="fa fa-floppy-o"></i> Save changes</button>
                 </div>
@@ -138,11 +128,9 @@ class Buttons
     							</label>
     							<input type="text" name="buttonizer_buttons[button_<?php 
         echo  $iButtonId ;
-        ?>
-_title]" value="<?php 
+        ?>_title]" value="<?php 
         echo  $sButtonTitle ;
-        ?>
-" class="button_title" />
+        ?>" class="button_title" />
     						</td>
     						<td class="button-pdr">
     							<label for="button_icon" class="label-top">
@@ -186,28 +174,30 @@ _title]" value="<?php
     						<td></td>
     					</tr>
 
-    					<tr class="settings-row">
-    						<td>
-    							<i class="fa fa-globe setting-icon"></i> URL or phone-number
-                                <span class="info-class"><i class="fa fa-info-circle"></i> <span>This is the click-action of your button. You can input a full url (http://myawesomewebsite.com), a URI (/contact), an anchor-link (#anchor) or a phone number. Note that if you input a phone number that you select the option ‘Is phone number’. This will be a direct click-to-call action. Please don’t add a full url without the http:// (like: www.myawesomewebsite.com). </span></span>
-    						</td>
-    						<td><?php 
+    					<tr class="settings-row button-action">
+                            <td colspan="2">
+    							<i class="fa fa-globe setting-icon"></i> Button action
+                                <span class="info-class"><i class="fa fa-info-circle"></i> <span>This is the click-action of your button. When you choose for a phone number, it will be a direct click-to-call action.</span></span>
+
+                                <table width="100%" class="settings-row-type">
+                                    <tr>
+                                        <td width="200"><?php 
+        echo  $this->buttonGetType( $iButtonId ) ;
+        ?></td>
+                                        <td>
+                                            <?php 
         echo  $this->buttonGetUrl( $iButtonId ) ;
         ?>
-</td>
-    					</tr>
 
-    					<tr class="settings-row">
-    						<td>
-    							<i class="fa fa-phone setting-icon"></i> Is phone number
-    						</td>
-    						<td><?php 
-        echo  $this->buttonGetIsPhoneNumber( $iButtonId ) ;
-        ?>
-<label for="button_<?php 
-        echo  $iButtonId ;
-        ?>
-_is_phonenumber"> Yes</label></td>
+                                            <div class="input_error" style="display: none;"></div>
+
+                                            <div class="extra_info" data-button-type="phone">
+
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
     					</tr>
 
     					<tr class="settings-row setting-new-tab">
@@ -216,22 +206,19 @@ _is_phonenumber"> Yes</label></td>
     						</td>
     						<td><?php 
         echo  $this->buttonGetNewTab( $iButtonId ) ;
-        ?>
-<label for="button_<?php 
+        ?><label for="button_<?php 
         echo  $iButtonId ;
-        ?>
-_url_newtab"> Yes</label></td>
+        ?>_url_newtab"> Yes</label></td>
     					</tr>
 
     					<tr class="settings-row">
     						<td>
     							<i class="fa fa-paint-brush setting-icon"></i> Button colors
-                                <span class="info-class"><i class="fa fa-info-circle"></i> <span>... </span></span>
+                                <span class="info-class"><i class="fa fa-info-circle"></i> <span>You can change the colors of this button, like the default background, the background on hover or the icon color. You can undo them too. Click the palet for changing the colors.</span></span>
     						</td>
     						<td><?php 
         echo  $this->buttonColors( $iButtonId ) ;
-        ?>
-</td>
+        ?></td>
     					</tr>
 
     					<tr>
@@ -239,30 +226,26 @@ _url_newtab"> Yes</label></td>
     						<td></td>
     					</tr>
 
-    					<tr class="settings-row">
+    					<tr class="settings-row show-mobile-btn">
     						<td>
     							<i class="fa fa-mobile setting-icon"></i> Show on mobile
     						</td>
     						<td><?php 
         echo  $this->buttonGetShowPhone( $iButtonId ) ;
-        ?>
-<label for="button_<?php 
+        ?><label for="button_<?php 
         echo  $iButtonId ;
-        ?>
-_show_on_phone"> Yes</label></td>
+        ?>_show_on_phone"> Yes</label></td>
     					</tr>
 
-    					<tr class="settings-row">
+    					<tr class="settings-row show-desktop-btn">
     						<td>
     							<i class="fa fa-desktop setting-icon"></i> Show on desktop
     						</td>
     						<td><?php 
         echo  $this->buttonGetShowDesktop( $iButtonId ) ;
-        ?>
-<label for="button_<?php 
+        ?><label for="button_<?php 
         echo  $iButtonId ;
-        ?>
-_show_on_desktop"> Yes</label></td>
+        ?>_show_on_desktop"> Yes</label></td>
     					</tr>
 
     					<tr class="settings-row">
@@ -278,11 +261,9 @@ _show_on_desktop"> Yes</label></td>
     						</td>
     						<td><?php 
         echo  $this->buttonGetHideLabel( $iButtonId ) ;
-        ?>
-<label for="button_<?php 
+        ?><label for="button_<?php 
         echo  $iButtonId ;
-        ?>
-_hide_label"> Yes</label></td>
+        ?>_hide_label"> Yes</label></td>
     					</tr>
 
     					<tr>
@@ -318,7 +299,7 @@ _hide_label"> Yes</label></td>
      * Form functions
      */
     // Get the text of the button
-    public function buttonGetText( $iButtonId = 0 )
+    function buttonGetText( $iButtonId = 0 )
     {
         $fieldName = 'button_' . $iButtonId . '_text';
         $fieldValue = ( isset( $this->aSavedData[$fieldName] ) ? $this->aSavedData[$fieldName] : 'New button' );
@@ -326,26 +307,26 @@ _hide_label"> Yes</label></td>
     }
     
     // Get button icon
-    public function buttonGetIcon( $iButtonId = 0 )
+    function buttonGetIcon( $iButtonId = 0 )
     {
-        return $this->oIconManager->generator( array(
+        return $this->oIconManager->generator( [
             'icon'            => ( isset( $this->aSavedData['button_' . $iButtonId . '_icon'] ) ? $this->aSavedData['button_' . $iButtonId . '_icon'] : '' ),
             'icon_fieldname'  => 'buttonizer_buttons[button_' . $iButtonId . '_icon]',
             'image'           => ( isset( $this->aSavedData['button_' . $iButtonId . '_image'] ) ? $this->aSavedData['button_' . $iButtonId . '_image'] : '' ),
             'image_fieldname' => 'buttonizer_buttons[button_' . $iButtonId . '_image]',
             'choose_type'     => true,
-        ) );
+        ] );
     }
     
     // Get button icon
-    public function buttonOutputIcon( $iButtonId = 0 )
+    function buttonOutputIcon( $iButtonId = 0 )
     {
         $fieldName = 'button_' . $iButtonId . '_icon';
         return ( isset( $this->aSavedData[$fieldName] ) ? $this->aSavedData[$fieldName] : 'fa-info' );
     }
     
     // Only show this button on phone?
-    public function buttonGetShowPhone( $iButtonId = 0 )
+    function buttonGetShowPhone( $iButtonId = 0 )
     {
         $fieldName = 'button_' . $iButtonId . '_show_on_phone';
         $is_selected = ( isset( $this->aSavedData[$fieldName] ) ? $this->aSavedData[$fieldName] : '' );
@@ -353,11 +334,11 @@ _hide_label"> Yes</label></td>
     }
     
     // buttonGetShowOnPages
-    public function buttonGetShowOnPages( $iButtonId = 0 )
+    function buttonGetShowOnPages( $iButtonId = 0 )
     {
         $fieldName = 'button_' . $iButtonId . '_show_on_pages';
         $is_selected = ( isset( $this->aSavedData[$fieldName] ) ? $this->aSavedData[$fieldName] : '' );
-        $pageOrders = ( isset( $this->aPageCategories['categorieOrder'] ) ? $this->aPageCategories['categorieOrder'] : array() );
+        $pageOrders = ( isset( $this->aPageCategories['categorieOrder'] ) ? $this->aPageCategories['categorieOrder'] : [] );
         /*
          * Generate <select>
          */
@@ -372,7 +353,7 @@ _hide_label"> Yes</label></td>
     }
     
     // Only show this button on desktop?
-    public function buttonGetShowDesktop( $iButtonId = 0 )
+    function buttonGetShowDesktop( $iButtonId = 0 )
     {
         $fieldName = 'button_' . $iButtonId . '_show_on_desktop';
         $is_selected = ( isset( $this->aSavedData[$fieldName] ) ? $this->aSavedData[$fieldName] : '' );
@@ -380,7 +361,7 @@ _hide_label"> Yes</label></td>
     }
     
     // Only show when company is open?
-    public function buttonGetShowWenOpen( $iButtonId = 0 )
+    function buttonGetShowWenOpen( $iButtonId = 0 )
     {
         $fieldName = 'button_' . $iButtonId . '_show_when_opened';
         $is_selected = ( isset( $this->aSavedData[$fieldName] ) ? $this->aSavedData[$fieldName] : '' );
@@ -388,44 +369,56 @@ _hide_label"> Yes</label></td>
     }
     
     // Only show when company is open?
-    public function buttonGetShowNotWenOpen( $iButtonId = 0 )
+    function buttonGetShowNotWenOpen( $iButtonId = 0 )
     {
         $fieldName = 'button_' . $iButtonId . '_show_not_when_opened';
         $is_selected = ( isset( $this->aSavedData[$fieldName] ) ? $this->aSavedData[$fieldName] : '' );
         return '<input type="checkbox" name="buttonizer_buttons[' . $fieldName . ']" id="' . $fieldName . '" value="1" class="button_showwhenopened" ' . (( $is_selected == '1' ? 'checked="checked"' : '' )) . ' />';
     }
     
-    public function buttonGetHideLabel( $iButtonId = 0 )
+    function buttonGetHideLabel( $iButtonId = 0 )
     {
         $fieldName = 'button_' . $iButtonId . '_hide_label';
         $is_selected = ( isset( $this->aSavedData[$fieldName] ) ? $this->aSavedData[$fieldName] : '' );
         return '<input type="checkbox" name="buttonizer_buttons[' . $fieldName . ']" id="' . $fieldName . '" value="1" class="button_hidelabel" ' . (( $is_selected == '1' ? 'checked="checked"' : '' )) . ' />';
     }
     
-    // Is this a phone number?
-    public function buttonGetIsPhoneNumber( $iButtonId = 0 )
+    function buttonGetType( $iButtonId = 0 )
     {
-        $fieldName = 'button_' . $iButtonId . '_is_phonenumber';
-        $is_selected = ( isset( $this->aSavedData[$fieldName] ) ? $this->aSavedData[$fieldName] : '' );
-        return '<input type="checkbox" name="buttonizer_buttons[' . $fieldName . ']" id="' . $fieldName . '" value="1" class="button_isphonenumber" ' . (( $is_selected == '1' ? 'checked="checked"' : '' )) . ' />';
+        $aTypes = [
+            'url'   => 'Website URL',
+            'phone' => 'Phone number',
+            'mail'  => 'E-mail',
+        ];
+        $aTypes = array_merge( $aTypes, [
+            'disabled_whatsapp'   => 'Open whatsapp (phone number) - PRO ONLY',
+            'disabled_javascript' => 'Javascript function - PRO ONLY',
+        ] );
+        $fieldName = 'button_' . $iButtonId . '_action';
+        $is_selected = ( isset( $this->aSavedData[$fieldName] ) ? $this->aSavedData[$fieldName] : 'url' );
+        $html = '<select name="buttonizer_buttons[' . $fieldName . ']" id="button_type" class="button_action">';
+        foreach ( $aTypes as $sType => $sTitle ) {
+            $html .= '<option value="' . str_replace( 'disabled_', '', $sType ) . '"' . (( $sType == $is_selected ? 'selected="selected"' : '' )) . '  ' . (( strpos( $sType, 'disabled_' ) !== false > 0 ? 'disabled' : '' )) . '>' . $sTitle . '</option>';
+        }
+        return $html . '</select>';
     }
     
-    public function buttonGetUrl( $iButtonId = 0 )
+    function buttonGetUrl( $iButtonId = 0 )
     {
         $fieldName = 'button_' . $iButtonId . '_url';
         $fieldValue = ( isset( $this->aSavedData[$fieldName] ) ? $this->aSavedData[$fieldName] : '' );
-        return '<input type="text" name="buttonizer_buttons[' . $fieldName . ']" id="' . $fieldName . '" value="' . $fieldValue . '" class="button_isurl" placeholder="URL/Phone number" />';
+        return '<input type="text" name="buttonizer_buttons[' . $fieldName . ']" id="' . $fieldName . '" value="' . $fieldValue . '" class="button_input" placeholder="URL/Phone number" />';
     }
     
     // Only show this button on phone?
-    public function buttonGetNewTab( $iButtonId = 0 )
+    function buttonGetNewTab( $iButtonId = 0 )
     {
         $fieldName = 'button_' . $iButtonId . '_url_newtab';
         $is_selected = ( isset( $this->aSavedData[$fieldName] ) ? $this->aSavedData[$fieldName] : '' );
         return '<input type="checkbox" name="buttonizer_buttons[' . $fieldName . ']" id="' . $fieldName . '" value="1" class="button_isnewtab" ' . (( $is_selected == '1' ? 'checked="checked"' : '' )) . ' />';
     }
     
-    public function buttonColors( $iButtonId = 0 )
+    function buttonColors( $iButtonId = 0 )
     {
         // Default button colors
         $sDefaultColor1 = $this->aSystemSettings['button_unpushed'];
