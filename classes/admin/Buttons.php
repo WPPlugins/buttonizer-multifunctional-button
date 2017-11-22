@@ -421,9 +421,9 @@ class Buttons
     function buttonColors( $iButtonId = 0 )
     {
         // Default button colors
-        $sDefaultColor1 = $this->aSystemSettings['button_unpushed'];
-        $sDefaultColor2 = $this->aSystemSettings['button_pushed'];
-        $sDefaultColor3 = $this->aSystemSettings['icon_color'];
+        $sDefaultColor1 = ( isset( $this->aSystemSettings['button_unpushed'] ) ? $this->aSystemSettings['button_unpushed'] : '#48A4DC' );
+        $sDefaultColor2 = ( isset( $this->aSystemSettings['button_pushed'] ) ? $this->aSystemSettings['button_pushed'] : '#1D9BDB' );
+        $sDefaultColor3 = ( isset( $this->aSystemSettings['icon_color'] ) ? $this->aSystemSettings['icon_color'] : '#fffff' );
         // Using custom colors?
         $bCustomColors = ( isset( $this->aSavedData['button_' . $iButtonId . '_using_custom_colors'] ) && $this->aSavedData['button_' . $iButtonId . '_using_custom_colors'] == '1' ? true : false );
         // Get button colors

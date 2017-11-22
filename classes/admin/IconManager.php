@@ -40,13 +40,12 @@ class IconManager
     
     private function generator_start( $aData )
     {
-        $p = '<div class="icon-or-image" data-type="' . (( $aData['image'] != '' ? 'image' : 'icon' )) . '">
-        <div class="icon-placeholder" ' . (( $aData['image'] != '' ? 'style="display: none;"' : '' )) . '>
+        $p = '<div class="icon-or-image" data-type="icon">
+        <div class="icon-placeholder">
             <div class="placeholder-choose">
                 or <span class="buttonizer-click-to-pro" style="color: #0073aa; text-decoration: underline; cursor: pointer;">upload image (PRO ONLY)</span>
             </div>';
         $p .= '<select name="' . $aData['icon_fieldname'] . '" id="' . $aData['icon_fieldname'] . '" style="font-family: \'FontAwesome\', \'Helvetica\';" class="fa-chooser">';
-        $p .= '<option value="+">+</option>';
         foreach ( $this->aFontAwesome as $key => $row ) {
             $p .= '<option value="' . $key . '" ' . (( $aData['icon'] == $key ? 'selected="selected"' : '' )) . '>' . $row . " " . $key . '</option>';
         }

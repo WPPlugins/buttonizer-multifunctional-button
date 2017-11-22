@@ -771,10 +771,10 @@ var buttonizer = {
                 newTab.hide();
             }
 
-            if(currentAction == 'url' && currentValueText == '#') {
+            if(!isInitializing && currentAction == 'url' && currentValueText == '#') {
                 inputError = true;
                 rowObj.find(".input_error").html('<p>You only have #... That doesn\'t open anything...</p>');
-            }else if(currentAction == 'url' && !buttonizer.buttonTypeInputController(currentValueText, 'url')) {
+            }else if(!isInitializing && currentAction == 'url' && !buttonizer.buttonTypeInputController(currentValueText, 'url')) {
                 inputError = true;
                 rowObj.find(".input_error").html('<p>This looks like an invalid URL. The button may not work as expected.</p><p>&nbsp;</p><p>Do you miss <b>http://</b> or <b>https://</b>? A space somewhere on the wrong place?</p>');
             }
@@ -879,10 +879,10 @@ var buttonizer = {
 
         // URL
         if(action == 'url') {
-            if(!websiteUrlPattern.test(inputValue) && !websiteUrlPattern.substring(0, 1) == '#') {
-                return false;
-            } else {
+            if(websiteUrlPattern.test(inputValue) || inputValue.substring(0, 1) == '#' || inputValue.substring(0, 1) == '/') {
                 return true;
+            } else {
+                return false;
             }
         }else
 
