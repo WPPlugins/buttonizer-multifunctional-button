@@ -250,20 +250,20 @@ class Buttons
 
     					<tr class="settings-row">
     						<td>
-    							<i class="fa fa-tag setting-icon"></i> Hide label
+    							<i class="fa fa-tag setting-icon"></i> Show label on hover
 
                                 <span class="info-class">
                                     <i class="fa fa-info-circle"></i>
                                     <span>
-                                        This is the label what the guest on your website will see. Something like 'Contact me!', or 'Like us on Facebook'
+                                        When you hover over the button, the label will be hided until the user hovers the icon.
                                     </span>
                                 </span>
     						</td>
     						<td><?php 
-        echo  $this->buttonGetHideLabel( $iButtonId ) ;
+        echo  $this->buttonShowOnHover( $iButtonId ) ;
         ?><label for="button_<?php 
         echo  $iButtonId ;
-        ?>_hide_label"> Yes</label></td>
+        ?>_show_label_on_hover"> Yes</label></td>
     					</tr>
 
     					<tr>
@@ -288,6 +288,22 @@ class Buttons
                         </tr>
                         <?php 
         ?>
+
+                        <tr>
+                            <td>&nbsp;</td>
+                            <td></td>
+                        </tr>
+
+                        <tr class="settings-row">
+                            <td>
+                                <i class="fa fa-css3 setting-icon"></i> Custom CSS class <?php 
+        echo  $this->showPro() ;
+        ?>
+                            </td>
+                            <td><?php 
+        echo  $this->buttonCustomClass( $iButtonId ) ;
+        ?></td>
+                        </tr>
     				</table>
     			</div>
     		</div>
@@ -376,11 +392,11 @@ class Buttons
         return '<input type="checkbox" name="buttonizer_buttons[' . $fieldName . ']" id="' . $fieldName . '" value="1" class="button_showwhenopened" ' . (( $is_selected == '1' ? 'checked="checked"' : '' )) . ' />';
     }
     
-    function buttonGetHideLabel( $iButtonId = 0 )
+    function buttonShowOnHover( $iButtonId = 0 )
     {
-        $fieldName = 'button_' . $iButtonId . '_hide_label';
+        $fieldName = 'button_' . $iButtonId . '_show_label_on_hover';
         $is_selected = ( isset( $this->aSavedData[$fieldName] ) ? $this->aSavedData[$fieldName] : '' );
-        return '<input type="checkbox" name="buttonizer_buttons[' . $fieldName . ']" id="' . $fieldName . '" value="1" class="button_hidelabel" ' . (( $is_selected == '1' ? 'checked="checked"' : '' )) . ' />';
+        return '<input type="checkbox" name="buttonizer_buttons[' . $fieldName . ']" id="' . $fieldName . '" value="1" class="button_showlabelonhover" ' . (( $is_selected == '1' ? 'checked="checked"' : '' )) . ' />';
     }
     
     function buttonGetType( $iButtonId = 0 )
@@ -418,6 +434,7 @@ class Buttons
         return '<input type="checkbox" name="buttonizer_buttons[' . $fieldName . ']" id="' . $fieldName . '" value="1" class="button_isnewtab" ' . (( $is_selected == '1' ? 'checked="checked"' : '' )) . ' />';
     }
     
+    // Button colors
     function buttonColors( $iButtonId = 0 )
     {
         // Default button colors
@@ -442,6 +459,18 @@ class Buttons
         $sColorPalet .= '</div>';
         $sColorPalet .= '<a href="javascript:void(0)" id="reset_colors_' . $iButtonId . '" style="' . (( !$bCustomColors ? 'display: none' : '' )) . '" class="button color_default_btn">Back to default</a>';
         return $sColorPalet;
+    }
+    
+    // Button custom class
+    public function buttonCustomClass( $iButtonId )
+    {
+        return '<input type="text" class="buttonizer-click-to-pro" value="Use PRO for custom classes" readonly>';
+    }
+    
+    // Show the pro message
+    public function showPro()
+    {
+        return '<span class="buttonizer-pro-feature buttonizer-click-to-pro">PRO</span>';
     }
 
 }

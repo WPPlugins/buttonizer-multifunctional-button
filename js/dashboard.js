@@ -707,11 +707,18 @@ var buttonizer = {
         jQuery("label[for='button_"+ -1 +"_show_when_opened']").attr("for", "button_"+ buttonId +"_show_when_opened");
 
         // Show only on opening hours
-        jQuery("#btn_row_"+ buttonId + " .button_hidelabel")
-            .attr("name", buttonizer.settings.wpButtonSaveKey + "[button_"+ buttonId +"_hide_label]")
-            .attr("id", "button_"+ buttonId +"_hide_label");
+        jQuery("#btn_row_"+ buttonId + " .button_showlabelonhover")
+            .attr("name", buttonizer.settings.wpButtonSaveKey + "[button_"+ buttonId +"_show_label_on_hover]")
+            .attr("id", "button_"+ buttonId +"_show_label_on_hover");
 
-        jQuery("label[for='button_"+ -1 +"_hide_label']").attr("for", "button_"+ buttonId +"_hide_label");
+        jQuery("label[for='button_"+ -1 +"_show_label_on_hover']").attr("for", "button_"+ buttonId +"_show_label_on_hover");
+
+        // Custom class
+        jQuery("#btn_row_"+ buttonId + " .button_custom_class")
+            .attr("name", buttonizer.settings.wpButtonSaveKey + "[button_"+ buttonId +"_custom_class]")
+            .attr("id", "button_"+ buttonId +"_custom_class");
+
+        jQuery("label[for='button_"+ -1 +"_custom_class']").attr("for", "button_"+ buttonId +"_custom_class");
 
         /*
          * Link fixes
@@ -952,7 +959,7 @@ var buttonizer = {
 
         jQuery(document).ready(data.afterInit);
 
-        jQuery("#buttonizer-window-"+ currentWindow + " .fs-close, #buttonizer-window-"+ currentWindow + " button").click(function(e) {
+        jQuery("#buttonizer-window-"+ currentWindow + " .fs-close, #buttonizer-window-"+ currentWindow + " .fs-modal-footer button").click(function(e) {
             e.preventDefault();
             jQuery("#buttonizer-window-"+ currentWindow).fadeOut();
 

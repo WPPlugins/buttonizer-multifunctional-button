@@ -274,14 +274,6 @@
     right: 0px;
 }
 
-.buttonizer-button[button-animation="circle"] .buttonizer_inner a.is_extra .text {
-    opacity: 0;
-}
-
-.buttonizer-button[button-animation="circle"] .buttonizer_inner a.is_extra:hover .text {
-    opacity: 1;
-}
-
 .buttonizer-button[button-animation="circle"] .buttonizer_inner.opened .bt_0 {
     opacity: 1;
     top: -49px;
@@ -348,14 +340,23 @@
     transition-delay: 300ms;
 }
 
+.buttonizer-button[button-animation="circle"] .buttonizer_inner.opened .share_1 .text,
+.buttonizer-button[button-animation="circle"] .buttonizer_inner.opened .share_2 .text,
+.buttonizer-button[button-animation="circle"] .buttonizer_inner.opened .share_3 .text {
+    top: 7px;
+    right: 48px;
+}
+
 .buttonizer-button.show_labels_on_hover a > .text,
-.buttonizer-button.show_labels_on_hover .buttonizer_head.onlyone > .text {
+.buttonizer-button.show_labels_on_hover .buttonizer_head.onlyone > .text,
+.buttonizer-button .buttonizer_inner a.show_on_hover .text {
     opacity: 0;
     visibility: hidden;
 }
 
 .buttonizer-button.show_labels_on_hover a:hover > .text,
-.buttonizer-button.show_labels_on_hover .buttonizer_head.onlyone:hover > .text {
+.buttonizer-button.show_labels_on_hover .buttonizer_head.onlyone:hover > .text,
+.buttonizer-button .buttonizer_inner a.show_on_hover:hover .text {
     opacity: 1;
     visibility: visible;
 }

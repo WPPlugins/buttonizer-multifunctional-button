@@ -176,6 +176,12 @@ class Button
         }
         
         $sButtonClasses = 'is_extra bt_' . $this->iAmountOfButtons;
+        // Show label on hover
+        if ( isset( $this->aButtons['button_' . $bNmbr . '_show_label_on_hover'] ) && $this->aButtons['button_' . $bNmbr . '_show_label_on_hover'] == '1' ) {
+            $sButtonClasses .= ' show_on_hover';
+        }
+        // Custom classes
+        $sButtonClasses .= ' ' . $this->getCustomClass( $bNmbr );
         // Custom colors?
         if ( isset( $this->aButtons['button_' . $bNmbr . '_using_custom_colors'] ) && $this->aButtons['button_' . $bNmbr . '_using_custom_colors'] == '1' ) {
             $this->sButtonCss .= '
@@ -215,6 +221,12 @@ class Button
     
     // Exit intent
     private function enableExitIntentText()
+    {
+        return '';
+    }
+    
+    // Custom class
+    private function getCustomClass( $iButtonId )
     {
         return '';
     }
@@ -273,7 +285,7 @@ class Button
                 return 'saturday';
                 break;
             case '7':
-                return 'monday';
+                return 'sunday';
                 break;
             default:
                 return 'sunday';

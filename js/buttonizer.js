@@ -50,7 +50,7 @@ var buttonizer = {
                     document.getElementById("buttonizer-sys").className = 'buttonizer_inner';
                     buttonizer.settings.buttonizerOpened = false;
 
-                    if(document.querySelector("#buttonizer-sys .buttonizer_head .text") != null) {
+                    if(document.querySelector("#buttonizer-sys .buttonizer_head .text") != null && typeof document.querySelector("#buttonizer-sys .buttonizer_head .text").hasClass != 'undefined') {
                         if(document.querySelector("#buttonizer-sys .buttonizer_head .text").hasClass('noremove')) {
                             document.querySelector("#buttonizer-sys .buttonizer_head .text").remove();
                         }
