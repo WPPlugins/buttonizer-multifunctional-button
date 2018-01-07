@@ -4,7 +4,7 @@ Buy plugin: https://buttonizer.pro
 Tags: floating menu, action button, call button, floating action button, Social Sharing button
 Requires at least: 4.2
 Tested up to: 4.9.1
-Stable tag: 1.1
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -116,6 +116,7 @@ And the beauty of all: All actions are hidden in one button. The moment a visito
 In fact the Buttonizer is an addiction to use. You&#39;re website visitors will interact as never before.
 
 == Changelog ==
+
 = 1.1 =
 Bug fix:
 - Wordpress 4.9 fix for changing colors. The window closed when you tried to change colors. It should work now.
@@ -126,7 +127,7 @@ Removed:
 
 Added:
 - Show label on hover
-- Custom classes for our pro users
+- Austom classes
 
 = 1.0.10 =
 Important bug fix:
