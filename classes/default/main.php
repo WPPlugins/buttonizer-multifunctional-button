@@ -61,6 +61,9 @@ class Button
         add_action( 'wp_print_styles', array( &$this, 'siteLoadStyles' ) );
     }
     
+    /**
+     * Buttonizer setup
+     */
     private function setup()
     {
         // Timezone
@@ -105,6 +108,12 @@ class Button
         }
     }
     
+    /**
+     * Button generator
+     *
+     * @param $bNmbr
+     * @return string
+     */
     private function generateB( $bNmbr )
     {
         // Check if this one must be showed when the company is open:
@@ -197,45 +206,69 @@ class Button
                 color: ' . $this->aButtons['button_' . $bNmbr . '_colors_icon'] . ';
             } ';
         }
-        return '<a href="' . $sButtonActionLink . '" class="' . $sButtonClasses . ' buttonizer_' . $bNmbr . '" ' . $linkNewTab . ' onclick="onButtonizerClickEvent(\'' . $buttonText . '\')">' . (( $buttonText != "" ? '<div class="text"' . (( $hideLabel == '1' ? 'style="display: none;"' : '' )) . '><div>' . $buttonText . '</div></div>' : '' )) . $sButtonIcon . '</a>';
+        return '<a href="' . $sButtonActionLink . '" class="' . $sButtonClasses . ' is_btzn_btn buttonizer_' . $bNmbr . '" ' . $linkNewTab . ' onclick="onButtonizerClickEvent(\'' . $buttonTitle . '\')">' . (( $buttonText != "" ? '<div class="text"' . (( $hideLabel == '1' ? 'style="display: none;"' : '' )) . '><div>' . $buttonText . '</div></div>' : '' )) . $sButtonIcon . '</a>';
         // Thanks, end
     }
     
-    // Show on timeout
+    /**
+     * Show on timeout
+     *
+     * @return float|int|string
+     */
     private function showOnTimeout()
     {
         return '0';
     }
     
-    // Show on scroll
+    /**
+     * Show on scroll
+     *
+     * @return string|int
+     */
     private function showOnScroll()
     {
         return '0';
     }
     
-    // Exit intent
+    /**
+     * Exit intent
+     *
+     * @return string
+     */
     private function enableExitIntent()
     {
         return '0';
     }
     
-    // Exit intent
+    /**
+     * Exit intent
+     *
+     * @return mixed|string
+     */
     private function enableExitIntentText()
     {
         return '';
     }
     
-    // Custom class
+    /**
+     * Custom class
+     *
+     * @param $iButtonId
+     * @return string
+     */
     private function getCustomClass( $iButtonId )
     {
         return '';
     }
     
-    // Is the store opened right now?
+    /**
+     * Is the store opened right now?
+     *
+     * @return bool
+     */
     private function isOpened()
     {
         $sDayOfWeek = $this->getDay( date( 'N' ) );
-        $bIsOpened = true;
         // Result
         $bTodayOpened = ( isset( $this->aOpeningData['buttonizer_' . $sDayOfWeek . '_opened'] ) ? $this->aOpeningData['buttonizer_' . $sDayOfWeek . '_opened'] : '' );
         // If result == 1 => Opened
@@ -262,7 +295,12 @@ class Button
         return $bIsOpened;
     }
     
-    // Day-number to text
+    /**
+     * Day-number to text
+     *
+     * @param $sDay
+     * @return string
+     */
     private function getDay( $sDay )
     {
         switch ( $sDay ) {
@@ -293,7 +331,9 @@ class Button
         }
     }
     
-    // Share buttons
+    /**
+     * Share buttons
+     */
     private function share_btns()
     {
         
@@ -319,12 +359,23 @@ class Button
     
     }
     
-    // Output
+    /**
+     * Get the positioning of the buttons
+     * @param string $sPositioning
+     * @return string
+     */
+    public function buttonPositioning( $sPositioning = '' )
+    {
+        $sPositioning .= (( isset( $this->aSettings['buttons_placing'] ) && $this->aSettings['buttons_placing'] == 'left' ? 'left' : 'right' )) . ': ' . (( isset( $this->aSettings['position_horizontal'] ) ? $this->aSettings['position_horizontal'] : (( isset( $this->aSettings['position_right'] ) ? $this->aSettings['position_right'] : '5' )) )) . '%;';
+        $sPositioning .= 'bottom: ' . (( isset( $this->aSettings['position_bottom'] ) ? $this->aSettings['position_bottom'] : '5' )) . '%;';
+        return $sPositioning;
+    }
+    
+    /**
+     * Output of the button
+     */
     public function output()
     {
-        $bShowOnScroll = ( isset( $this->aSettings['show_on_scroll'] ) ? true : false );
-        $bShowOnProcent = ( isset( $this->aSettings['procent_to_scroll'] ) ? $this->aSettings['procent_to_scroll'] : '0' );
-        $sGoogleAnalyticsCode = ( isset( $this->aSettings['google_analytics'] ) ? $this->aSettings['google_analytics'] : false );
         $showAfterTimeout = $this->showOnTimeout();
         $showOnScroll = $this->showOnScroll();
         // Main button image or icon
@@ -369,7 +420,12 @@ class Button
         
         list( $sShadowColorRed, $sShadowColorGreen, $sShadowColorBlue ) = sscanf( $this->aSettings['button_unpushed'], "#%02x%02x%02x" );
         echo  '<style>.buttonizer-button a:hover, .buttonizer-button a:focus{ background:' . $this->aSettings['button_pushed'] . '; } .buttonizer-button a { background:' . $this->aSettings['button_unpushed'] . '; } .buttonizer-button a i { color: ' . $this->aSettings['icon_color'] . '; } ' . $this->sButtonCss . '</style>
-        <div class="buttonizer-button ' . (( $showOnScroll > 0 || $showAfterTimeout > 0 ? 'hide' : '' )) . ' ' . (( isset( $this->aSettings['buttons_label_show_on_hover'] ) && $this->aSettings['buttons_label_show_on_hover'] == '1' ? ' show_labels_on_hover' : '' )) . '" button-animation="' . $sButtonAnimation . '" attention-animation="' . $sAttentionAnimation . '" style=" right: ' . $this->aSettings['position_right'] . '%; bottom: ' . $this->aSettings['position_bottom'] . '%;" id="buttonizer-button"><div class="buttonizer_inner" id="buttonizer-sys">' . $output . '</div></div>' ;
+        <div class="buttonizer-button ' . (( $showOnScroll > 0 || $showAfterTimeout > 0 ? 'hide' : '' )) . ' ' . (( isset( $this->aSettings['buttons_label_show_on_hover'] ) && $this->aSettings['buttons_label_show_on_hover'] == '1' ? ' show_labels_on_hover' : '' )) . '" 
+            button-animation="' . $sButtonAnimation . '" 
+            attention-animation="' . $sAttentionAnimation . '" 
+            label-style="' . (( isset( $this->aSettings['buttons_label_placing'] ) ? $this->aSettings['buttons_label_placing'] : 'default' )) . '"
+            style="' . $this->buttonPositioning() . '" 
+            id="buttonizer-button"><div class="buttonizer_inner" id="buttonizer-sys">' . $output . '</div></div>' ;
         echo  '
         <script defer type="text/javascript" src="' . plugins_url( '/js/buttonizer.js?v=' . md5( BUTTONIZER_VERSION ), BUTTONIZER_PLUGIN_DIR ) . '"></script>
         <script type="text/javascript">

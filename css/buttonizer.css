@@ -1,7 +1,5 @@
 .buttonizer-button{
     position:fixed;
-    right: 40px;
-    bottom: 40px;
     z-index: 9999;
     transition: all 0.2s ease-in-out;
     -moz-transition: all 0.2s ease-in-out;
@@ -71,6 +69,11 @@
     z-index: 999;
     bottom: 0;
     right: 0;
+}
+
+.buttonizer-button[label-style="mirrored"] a.buttonizer_head {
+    left: 0;
+    right: auto;
 }
 
 .buttonizer-button .buttonizer_inner a.buttonizer_head i {
@@ -250,37 +253,60 @@
     top: -410px;
 }
 
-.buttonizer-button[button-animation="default"] .buttonizer_inner.opened .share_1 {
+.buttonizer-button[button-animation="default"][label-style='default'] .buttonizer_inner.opened .share_1 {
     opacity: 1;
     left: -105px;
     top: -53px;
 }
 
-.buttonizer-button[button-animation="default"] .buttonizer_inner.opened .share_2 {
+.buttonizer-button[button-animation="default"][label-style='default'] .buttonizer_inner.opened .share_2 {
     opacity: 1;
     left: -154px;
     top: -53px;
 }
 
-.buttonizer-button[button-animation="default"] .buttonizer_inner.opened .share_3 {
+.buttonizer-button[button-animation="default"][label-style='default'] .buttonizer_inner.opened .share_3 {
     opacity: 1;
     left: -202px;
     top: -53px;
 }
 
+.buttonizer-button[button-animation="default"][label-style='mirrored'] a.is_extra {
+    left: 9px;
+    right: auto;
+}
+
+.buttonizer-button[button-animation="default"][label-style='mirrored'] .buttonizer_inner.opened .share_1 {
+    opacity: 1;
+    left: 65px;
+    top: -51px;
+}
+
+.buttonizer-button[button-animation="default"][label-style='mirrored'] .buttonizer_inner.opened .share_2 {
+    opacity: 1;
+    left: 114px;
+    top: -51px;
+}
+
+.buttonizer-button[button-animation="default"][label-style='mirrored'] .buttonizer_inner.opened .share_3 {
+    opacity: 1;
+    left: 163px;
+    top: -51px;
+}
+
 /* Circle animation */
-.buttonizer-button[button-animation="circle"] a.is_extra {
+.buttonizer-button[button-animation="circle"][label-style='default'] a.is_extra {
     top: -50px;
     right: 0px;
 }
 
-.buttonizer-button[button-animation="circle"] .buttonizer_inner.opened .bt_0 {
+.buttonizer-button[button-animation="circle"][label-style='default'] .buttonizer_inner.opened .bt_0 {
     opacity: 1;
     top: -49px;
     right: 150px;
 }
 
-.buttonizer-button[button-animation="circle"] .buttonizer_inner.opened .bt_1 {
+.buttonizer-button[button-animation="circle"][label-style='default'] .buttonizer_inner.opened .bt_1 {
     opacity: 1;
     top: -100px;
     right: 137px;
@@ -289,7 +315,7 @@
     transition-delay: 150ms;
 }
 
-.buttonizer-button[button-animation="circle"] .buttonizer_inner.opened .bt_2 {
+.buttonizer-button[button-animation="circle"][label-style='default'] .buttonizer_inner.opened .bt_2 {
     opacity: 1;
     top: -150px;
     right: 108px;
@@ -298,7 +324,7 @@
     transition-delay: 300ms;
 }
 
-.buttonizer-button[button-animation="circle"] .buttonizer_inner.opened .bt_3 {
+.buttonizer-button[button-animation="circle"][label-style='default'] .buttonizer_inner.opened .bt_3 {
     opacity: 1;
     top: -186px;
     right: 63px;
@@ -307,7 +333,7 @@
     transition-delay: 450ms;
 }
 
-.buttonizer-button[button-animation="circle"] .buttonizer_inner.opened .bt_4 {
+.buttonizer-button[button-animation="circle"][label-style='default'] .buttonizer_inner.opened .bt_4 {
     opacity: 1;
     top: -208px;
     right: 10px;
@@ -316,13 +342,13 @@
     transition-delay: 600ms;
 }
 
-.buttonizer-button[button-animation="circle"] .buttonizer_inner.opened .share_1 {
+.buttonizer-button[button-animation="circle"][label-style='default'] .buttonizer_inner.opened .share_1 {
     opacity: 1;
     left: -125px;
     top: -53px;
 }
 
-.buttonizer-button[button-animation="circle"] .buttonizer_inner.opened .share_2 {
+.buttonizer-button[button-animation="circle"][label-style='default'] .buttonizer_inner.opened .share_2 {
     opacity: 1;
     left: -95px;
     top: -104px;
@@ -331,7 +357,7 @@
     transition-delay: 150ms;
 }
 
-.buttonizer-button[button-animation="circle"] .buttonizer_inner.opened .share_3 {
+.buttonizer-button[button-animation="circle"][label-style='default'] .buttonizer_inner.opened .share_3 {
     opacity: 1;
     left: -48px;
     top: -137px;
@@ -340,13 +366,86 @@
     transition-delay: 300ms;
 }
 
-.buttonizer-button[button-animation="circle"] .buttonizer_inner.opened .share_1 .text,
-.buttonizer-button[button-animation="circle"] .buttonizer_inner.opened .share_2 .text,
-.buttonizer-button[button-animation="circle"] .buttonizer_inner.opened .share_3 .text {
+.buttonizer-button[button-animation="circle"][label-style='default'] .buttonizer_inner.opened .share_1 .text,
+.buttonizer-button[button-animation="circle"][label-style='default'] .buttonizer_inner.opened .share_2 .text,
+.buttonizer-button[button-animation="circle"][label-style='default'] .buttonizer_inner.opened .share_3 .text {
     top: 7px;
     right: 48px;
 }
 
+/* Mirrored circle */
+.buttonizer-button[button-animation="circle"][label-style='mirrored'] a.is_extra {
+    top: -50px;
+    left: 0px;
+}
+
+.buttonizer-button[button-animation="circle"][label-style='mirrored'] .buttonizer_inner.opened .bt_0 {
+    opacity: 1;
+    top: -49px;
+    left: 150px;
+}
+
+.buttonizer-button[button-animation="circle"][label-style='mirrored'] .buttonizer_inner.opened .bt_1 {
+    opacity: 1;
+    top: -100px;
+    left: 137px;
+    -moz-transition-delay: 150ms;
+    -webkit-transition-delay: 150ms;
+    transition-delay: 150ms;
+}
+
+.buttonizer-button[button-animation="circle"][label-style='mirrored'] .buttonizer_inner.opened .bt_2 {
+    opacity: 1;
+    top: -150px;
+    left: 108px;
+    -moz-transition-delay: 300ms;
+    -webkit-transition-delay: 300ms;
+    transition-delay: 300ms;
+}
+
+.buttonizer-button[button-animation="circle"][label-style='mirrored'] .buttonizer_inner.opened .bt_3 {
+    opacity: 1;
+    top: -186px;
+    left: 63px;
+    -moz-transition-delay: 450ms;
+    -webkit-transition-delay: 450ms;
+    transition-delay: 450ms;
+}
+
+.buttonizer-button[button-animation="circle"][label-style='mirrored'] .buttonizer_inner.opened .bt_4 {
+    opacity: 1;
+    top: -208px;
+    left: 10px;
+    -moz-transition-delay: 600ms;
+    -webkit-transition-delay: 600ms;
+    transition-delay: 600ms;
+}
+
+.buttonizer-button[button-animation="circle"][label-style='mirrored'] .buttonizer_inner.opened .share_1 {
+    opacity: 1;
+    left: 85px;
+    top: -53px;
+}
+
+.buttonizer-button[button-animation="circle"][label-style='mirrored'] .buttonizer_inner.opened .share_2 {
+    opacity: 1;
+    left: 55px;
+    top: -104px;
+    -moz-transition-delay: 150ms;
+    -webkit-transition-delay: 150ms;
+    transition-delay: 150ms;
+}
+
+.buttonizer-button[button-animation="circle"][label-style='mirrored'] .buttonizer_inner.opened .share_3 {
+    opacity: 1;
+    left: 8px;
+    top: -137px;
+    -moz-transition-delay: 300ms;
+    -webkit-transition-delay: 300ms;
+    transition-delay: 300ms;
+}
+
+/* Label things */
 .buttonizer-button.show_labels_on_hover a > .text,
 .buttonizer-button.show_labels_on_hover .buttonizer_head.onlyone > .text,
 .buttonizer-button .buttonizer_inner a.show_on_hover .text {
@@ -371,9 +470,19 @@
     animation: buttonizer-bounce 1.4s linear;
 }
 
+/* Mirroring */
+.buttonizer-button[label-style='mirrored'] a.is_btzn_btn .text {
+    left: 55px;
+    right: auto;
+}
+
 /* Fade right to left animation */
-.buttonizer-button[button-animation="fade-left-to-right"] .buttonizer_inner:not(.opened) .is_extra {
+.buttonizer-button[button-animation="fade-left-to-right"][label-style='default'] .buttonizer_inner:not(.opened) .is_extra {
     margin-right: -40px;
+}
+
+.buttonizer-button[button-animation="fade-left-to-right"][label-style='mirrored'] .buttonizer_inner:not(.opened) .is_extra {
+    margin-right: 40px;
 }
 
 .buttonizer-button[button-animation="fade-left-to-right"] .buttonizer_inner.opened .is_extra {
@@ -432,12 +541,17 @@
     margin-bottom: -40px;
 }
 
-.buttonizer-button[button-animation="fade-left-to-right"] .buttonizer_inner .share_1 {
+.buttonizer-button[button-animation="fade-left-to-right"][label-style='mirrored'] .is_extra {
+    left: 9px;
+    right: auto;
+}
+
+.buttonizer-button[button-animation="fade-left-to-right"][label-style='default'] .buttonizer_inner .share_1 {
     left: -105px;
     top: -53px;
 }
 
-.buttonizer-button[button-animation="fade-left-to-right"] .buttonizer_inner .share_2 {
+.buttonizer-button[button-animation="fade-left-to-right"][label-style='default'] .buttonizer_inner .share_2 {
     left: -154px;
     top: -53px;
     -moz-transition-delay: 150ms;
@@ -445,13 +559,53 @@
     transition-delay: 150ms;
 }
 
-.buttonizer-button[button-animation="fade-left-to-right"] .buttonizer_inner .share_3 {
+.buttonizer-button[button-animation="fade-left-to-right"][label-style='default'] .buttonizer_inner .share_3 {
     left: -202px;
     top: -53px;
     -moz-transition-delay: 300ms;
     -webkit-transition-delay: 300ms;
     transition-delay: 300ms;
 }
+
+.buttonizer-button[button-animation="fade-left-to-right"][label-style='mirrored'] .buttonizer_inner .share_1 {
+    left: 66px;
+    top: -51px;
+}
+
+.buttonizer-button[button-animation="fade-left-to-right"][label-style='mirrored'] .buttonizer_inner .share_2 {
+    left: 115px;
+    top: -51px;
+
+    -moz-transition-delay: 150ms;
+    -webkit-transition-delay: 150ms;
+    transition-delay: 150ms;
+}
+
+.buttonizer-button[button-animation="fade-left-to-right"][label-style='mirrored'] .buttonizer_inner .share_3 {
+    left: 164px;
+    top: -51px;
+
+    -moz-transition-delay: 300ms;
+    -webkit-transition-delay: 300ms;
+    transition-delay: 300ms;
+}
+
+.buttonizer-button[button-animation="fade-left-to-right"][label-style='mirrored'] .buttonizer_inner .is_extra {
+    margin-left: -40px;
+}
+
+.buttonizer-button[button-animation="fade-left-to-right"][label-style='mirrored'] .buttonizer_inner.opened .is_extra {
+    margin-left: 0;
+}
+
+.buttonizer-button[button-animation="fade-left-to-right"][label-style='mirrored'] .buttonizer_inner .share_1,
+.buttonizer-button[button-animation="fade-left-to-right"][label-style='mirrored'] .buttonizer_inner .share_2,
+.buttonizer-button[button-animation="fade-left-to-right"][label-style='mirrored'] .buttonizer_inner .share_3 {
+    margin-right: 0 !important;
+    margin-left: 0 !important;
+}
+
+
 
 /* Animation */
 @-webkit-keyframes buttonizer-hello {

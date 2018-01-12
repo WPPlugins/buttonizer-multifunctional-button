@@ -4,7 +4,7 @@ Buy plugin: https://buttonizer.pro
 Tags: floating menu, action button, call button, floating action button, Social Sharing button
 Requires at least: 4.2
 Tested up to: 4.9.1
-Stable tag: 1.1.1
+Stable tag: 1.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -116,6 +116,18 @@ And the beauty of all: All actions are hidden in one button. The moment a visito
 In fact the Buttonizer is an addiction to use. You&#39;re website visitors will interact as never before.
 
 == Changelog ==
+
+= 1.2 =
+New to Buttonizer: Repositionize the button easier! You are able to reposition the button from the left bottom corner, or from the right bottom corner. We have added button mirroring also: Mirror the style of the button and change the position of the label from the right side of the button, to the left side of the button.
+
+New features this release:
+- Button placing: Align the button to the left, or allign to right
+- Button mirroring: The button animation style can be mirrored
+
+Bug fixes:
+- Conflict with Postman SMTP fixed
+- Label text was used for labeling Google Analytics events. Now we've changed it to use the button title as it should be. Sorry for the inconvenience
+- Other small fixes
 
 = 1.1 =
 Bug fix:

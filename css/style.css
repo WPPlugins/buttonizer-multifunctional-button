@@ -619,6 +619,16 @@ h2 .button {
     cursor: pointer;
 }
 
+.buttonizer-note {
+    padding: 12px 21px;
+    color: #484848;
+    background: #f1f1f1;
+    border: 1px solid #c8c8c8;
+    font-size: 13px;
+    line-height: 22px;
+    margin-top: 10px;
+}
+
 /* FontAwesome searcher */
 .fontawesome-searcher-clicker {
 	display: inline-block;

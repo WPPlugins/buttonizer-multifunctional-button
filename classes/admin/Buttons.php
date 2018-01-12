@@ -426,7 +426,12 @@ class Buttons
         return '<input type="text" name="buttonizer_buttons[' . $fieldName . ']" id="' . $fieldName . '" value="' . $fieldValue . '" class="button_input" placeholder="URL/Phone number" />';
     }
     
-    // Only show this button on phone?
+    /**
+     * New tab
+     *
+     * @param int $iButtonId
+     * @return string
+     */
     function buttonGetNewTab( $iButtonId = 0 )
     {
         $fieldName = 'button_' . $iButtonId . '_url_newtab';
@@ -434,7 +439,12 @@ class Buttons
         return '<input type="checkbox" name="buttonizer_buttons[' . $fieldName . ']" id="' . $fieldName . '" value="1" class="button_isnewtab" ' . (( $is_selected == '1' ? 'checked="checked"' : '' )) . ' />';
     }
     
-    // Button colors
+    /**
+     * Button colors
+     *
+     * @param int $iButtonId
+     * @return string
+     */
     function buttonColors( $iButtonId = 0 )
     {
         // Default button colors
@@ -461,13 +471,21 @@ class Buttons
         return $sColorPalet;
     }
     
-    // Button custom class
+    /**
+     * Button custom class
+     *
+     * @param $iButtonId
+     * @return string
+     */
     public function buttonCustomClass( $iButtonId )
     {
         return '<input type="text" class="buttonizer-click-to-pro" value="Use PRO for custom classes" readonly>';
     }
     
-    // Show the pro message
+    /**
+     * Show the pro message
+     * @return string
+     */
     public function showPro()
     {
         return '<span class="buttonizer-pro-feature buttonizer-click-to-pro">PRO</span>';

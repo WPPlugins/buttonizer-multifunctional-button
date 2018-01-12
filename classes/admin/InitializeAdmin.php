@@ -29,12 +29,18 @@ class InitializeAdmin {
 	private $oIconManager = null;
     private $aFontAwesome = null;
 
-    // Construct
+    /**
+     * InitializeAdmin constructor.
+     */
     public function __construct() {
-        if(!function_exists('wp_get_current_user')) {
-            include(ABSPATH . "wp-includes/pluggable.php");
-        }
+        // Let's wait for Wordpress to initialize... Otherways we are way to early
+		add_action( 'init', array( &$this, 'wordpress_initialized') );
+    }
 
+    /**
+     * Wordpress initialized
+     */
+    public function wordpress_initialized() {
         $this->createButtonizerAdminMenu();
         $this->getFontAwesome();
 
@@ -45,11 +51,11 @@ class InitializeAdmin {
             add_action('wp_print_scripts', array(&$this, 'getPluginScripts'));
         }
 
-		add_action( 'admin_init', array( &$this, 'register_allSettings') );
+        add_action( 'admin_init', array( &$this, 'register_settings_pages') );
     }
 
-    /*
-     * Create menus
+    /**
+     * Create admin menu
      */
     private function createButtonizerAdminMenu() {
         add_menu_page(
@@ -72,7 +78,9 @@ class InitializeAdmin {
 		});
     }
 
-    /* Get media */
+    /**
+     * Get media and add scripts/styles that Buttonizer uses
+     */
     public function getPluginScripts() {
         wp_enqueue_media();
         wp_enqueue_style(array('wp-color-picker'));
@@ -96,8 +104,10 @@ class InitializeAdmin {
 
     }
 
-    /* Register tabs */
-    public function register_allSettings() {
+    /**
+     * Register the Buttonizer settings pages
+     */
+    public function register_settings_pages() {
         $this->register_buttonizer_buttons();
         $this->register_buttonizer_general_settings();
 		$this->register_buttonizer_page_categories();
@@ -105,8 +115,8 @@ class InitializeAdmin {
 		$this->register_buttonizer_reset_everything();
     }
 
-    /*
-     * Tabs and things
+    /**
+     * Default setting page template
      */
     function plugin_options_page() {
 		// Add IconManager
@@ -201,7 +211,7 @@ class InitializeAdmin {
         echo '</h1>';
     }
 
-    /* =============================
+    /** ============================
      *        Add the tabs
      * =============================
      */
