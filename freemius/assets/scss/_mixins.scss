@@ -132,19 +132,6 @@ $useIEFilters: 0;
     }
 }
 
-/*@mixin rgba-bg ($hex, $alpha, $ie: $useIEFilters) {
-  @if $ie == 1 { 
-    background-color: none;
-    $hexopac: ie-hex-str(rgba($hex, $alpha));
-        filter: progid:DXImageTransform.Microsoft.gradient(startColorStr='#{$hexopac}',EndColorStr='#{$hexopac}}');
-    -ms-filter: quote(progid:DXImageTransform.Microsoft.gradient(startColorStr='#{$hexopac}',EndColorStr='#{$hexopac}'));
-  }
-  @else {
-    background-color: $hex;
-    background-color: rgba($hex, $alpha);
-  }
-}*/
-
 @mixin perspective($perspective) {
      -moz-perspective: $perspective;
       -ms-perspective: $perspective;
@@ -276,7 +263,7 @@ $useIEFilters: 0;
     // Firefox
     &::-moz-placeholder {
         color: $color;
-        opacity: 1; // Override Firefox's unusual Utils opacity; see https://github.com/twbs/bootstrap/pull/11526
+        opacity: 1; // Override Firefox's unusual default opacity; see https://github.com/twbs/bootstrap/pull/11526
     }
     &:-ms-input-placeholder { color: $color; } // Internet Explorer 10+
     &::-webkit-input-placeholder  { color: $color; } // Safari and Chrome
