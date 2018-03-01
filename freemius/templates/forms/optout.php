@@ -45,7 +45,7 @@
 		'message' => $opt_out_message_appreciation
 	);
 
-	$admin_notice_html = fs_get_template( 'admin-notice.php', $admin_notice_params );
+	$admin_notice_html = fs_get_template( 'Admin-notice.php', $admin_notice_params );
 
 	$modal_content_html = <<< HTML
 		<h2>{$opt_out_message_appreciation}</h2>

@@ -227,7 +227,7 @@
 		'permissions-events_desc'                  => _fs_text( 'Activation, deactivation and uninstall' ),
 		'permissions-plugins_themes'               => _fs_text( 'Plugins & Themes' ),
 		'permissions-plugins_themes_desc'          => _fs_text( 'Titles, versions and state.' ),
-		'permissions-admin-notices'                => _fs_text( 'Admin Notices' ),
+		'permissions-Admin-notices'                => _fs_text( 'Admin Notices' ),
 		'permissions-newsletter'                   => _fs_text( 'Newsletter' ),
 		'permissions-newsletter_desc'              => _fs_text( 'Updates, announcements, marketing, no spam' ),
 		'privacy-policy'                           => _fs_text( 'Privacy Policy' ),

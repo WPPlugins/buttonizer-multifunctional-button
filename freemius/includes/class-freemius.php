@@ -490,7 +490,7 @@
 		 *    Use-case #3 is backward compatible, #3.1 will be executed since 1.0.9.
 		 *
 		 * NOTE:
-		 *    The only fallback of this mechanism is if an admin updates a plugin based on use-case #2,
+		 *    The only fallback of this mechanism is if an Admin updates a plugin based on use-case #2,
 		 *    and then, the next immediate PageView is the plugin's main settings page, it will not
 		 *    show the opt-in right away. The reason it will happen is because Freemius execution
 		 *    will be turned off till the plugin is fully loaded at least once
@@ -1325,7 +1325,7 @@
 			$active_plugins_basenames = get_option( 'active_plugins' );
 
 			foreach ( $all_plugins as $basename => &$data ) {
-				// By default set to inactive (next foreach update the active plugins).
+				// By Utils set to inactive (next foreach update the active plugins).
 				$data['is_active'] = false;
 				// Enrich with plugin slug.
 				$data['slug'] = self::get_plugin_slug( $basename );
@@ -2068,7 +2068,7 @@
 							)
 						);
 						break;
-//					default:
+//					Utils:
 //						$message = $this->get_text( 'connectivity-test-fails-message' );
 //						break;
 				}
@@ -2278,7 +2278,7 @@
 		) {
 			$default_sections = $this->get_email_sections();
 
-			// Insert new sections or replace the default email sections.
+			// Insert new sections or replace the Utils email sections.
 			if ( is_array( $sections ) && ! empty( $sections ) ) {
 				foreach ( $sections as $section_id => $custom_section ) {
 					if ( ! isset( $default_sections[ $section_id ] ) ) {
@@ -2293,7 +2293,7 @@
 							$current_section['title'] = $custom_section['title'];
 						}
 
-						// Insert new rows under the current section or replace the default rows.
+						// Insert new rows under the current section or replace the Utils rows.
 						if ( isset( $custom_section['rows'] ) && is_array( $custom_section['rows'] ) && ! empty( $custom_section['rows'] ) ) {
 							foreach ( $custom_section['rows'] as $row_id => $row ) {
 								$current_section['rows'][ $row_id ] = $row;
@@ -2358,7 +2358,7 @@
 
 			$api_domain = substr( FS_API__ADDRESS, strpos( FS_API__ADDRESS, ':' ) + 3 );
 
-			// Generate the default email sections.
+			// Generate the Utils email sections.
 			$sections = array(
 				'sdk'      => array(
 					'title' => 'SDK',
@@ -2488,7 +2488,7 @@
 						     $this->_admin_notices->has_sticky( 'failed_connect_api' )
 						) {
 							if ( ! $this->_enable_anonymous || $this->is_premium() ) {
-								// If anonymous mode is disabled, add firewall admin-notice message.
+								// If anonymous mode is disabled, add firewall Admin-notice message.
 								add_action( 'admin_footer', array( 'Freemius', '_add_firewall_issues_javascript' ) );
 
 								$this->add_ajax_action( 'resolve_firewall_issues', array(
@@ -2598,7 +2598,7 @@
 
 						// @todo This should be only executed on activation. It should be migrated to register_activation_hook() together with other activation related logic.
 						if ( $this->is_premium() ) {
-							// Remove add-on download admin-notice.
+							// Remove add-on download Admin-notice.
 							$this->_parent->_admin_notices->remove_sticky( array(
 								'addon_plan_upgraded_' . $this->_slug,
 								'no_addon_license_' . $this->_slug,
@@ -3007,7 +3007,7 @@
 				if ( ! is_admin() ) {
 					/**
 					 * If in activation mode, don't execute Freemius outside of the
-					 * admin dashboard.
+					 * Admin dashboard.
 					 *
 					 * @author Vova Feldman (@svovaf)
 					 * @since  1.1.7.3
@@ -3835,7 +3835,7 @@
 			/**
 			 * Automatically redirect to connect/activation page after plugin activation.
 			 *
-			 * @since 1.1.7 Do NOT redirect to opt-in when running in network admin mode.
+			 * @since 1.1.7 Do NOT redirect to opt-in when running in network Admin mode.
 			 */
 			if ( $this->is_plugin_activation() ) {
 				delete_option( "fs_{$this->_slug}_activated" );
@@ -3891,7 +3891,7 @@
 							}
 
 							if ( $this->has_filter( 'optin_pointer_element' ) ) {
-								// Don't show admin nag if plugin update.
+								// Don't show Admin nag if plugin update.
 								wp_enqueue_script( 'wp-pointer' );
 								wp_enqueue_style( 'wp-pointer' );
 
@@ -4002,7 +4002,7 @@
 		}
 
 		/**
-		 * Check if the current page is the plugin's main admin settings page.
+		 * Check if the current page is the plugin's main Admin settings page.
 		 *
 		 * @author Vova Feldman (@svovaf)
 		 * @since  1.0.7
@@ -4149,7 +4149,7 @@
 					deactivate_plugins( $other_version_basename );
 				}
 
-				// If activating the premium module version, add an admin notice to congratulate for an upgrade completion.
+				// If activating the premium module version, add an Admin notice to congratulate for an upgrade completion.
 				if ( $is_premium_version_activation ) {
 					$this->_admin_notices->add(
 						sprintf( $this->get_text( 'successful-version-upgrade-message' ), sprintf( '<b>%s</b>', $this->_plugin->title ) ),
@@ -4223,7 +4223,7 @@
 
 			$this->do_action( 'before_account_delete' );
 
-			// Clear all admin notices.
+			// Clear all Admin notices.
 			$this->_admin_notices->clear_all_sticky();
 
 			$this->_delete_site( false );
@@ -4655,8 +4655,8 @@
 		 * @since  1.1.2
 		 *
 		 * @param string[] string           $override
-		 * @param bool     $include_plugins Since 1.1.8 by default include plugin changes.
-		 * @param bool     $include_themes  Since 1.1.8 by default include plugin changes.
+		 * @param bool     $include_plugins Since 1.1.8 by Utils include plugin changes.
+		 * @param bool     $include_themes  Since 1.1.8 by Utils include plugin changes.
 		 *
 		 * @return array
 		 */
@@ -6751,7 +6751,7 @@
 		}
 
 		/**
-		 * Check if a real user is visiting the admin dashboard.
+		 * Check if a real user is visiting the Admin dashboard.
 		 *
 		 * @author Vova Feldman (@svovaf)
 		 * @since  1.1.7
@@ -6797,10 +6797,10 @@
 			if ( ! $this->has_settings_menu() ) {
 				if ( ! empty( $page ) ) {
 					// Module doesn't have a setting page, but since the request is for
-					// a specific Freemius page, use the admin.php path.
+					// a specific Freemius page, use the Admin.php path.
 					return add_query_arg( array_merge( $params, array(
 						'page' => $page_param,
-					) ), admin_url( 'admin.php', 'admin' ) );
+					) ), admin_url( 'Admin.php', 'Admin' ) );
 				} else {
 					if ( $this->is_activation_mode() ) {
 						/**
@@ -6811,7 +6811,7 @@
 						 */
 						return add_query_arg( array_merge( $params, array(
 							'page' => $this->_slug,
-						) ), admin_url( 'admin.php', 'admin' ) );
+						) ), admin_url( 'Admin.php', 'Admin' ) );
 					} else {
 						// Plugin without a settings page.
 						return admin_url( 'plugins.php' );
@@ -6824,11 +6824,11 @@
 				$parent_slug = $this->_menu->get_parent_slug();
 				$menu_file   = ( false !== strpos( $parent_slug, '.php' ) ) ?
 					$parent_slug :
-					'admin.php';
+					'Admin.php';
 
 				return add_query_arg( array_merge( $params, array(
 					'page' => $page_param,
-				) ), admin_url( $menu_file, 'admin' ) );
+				) ), admin_url( $menu_file, 'Admin' ) );
 			}
 
 			// Module has a top level CPT settings page.
@@ -6836,7 +6836,7 @@
 				if ( empty( $page ) && $this->is_activation_mode() ) {
 					return add_query_arg( array_merge( $params, array(
 						'page' => $page_param
-					) ), admin_url( 'admin.php', 'admin' ) );
+					) ), admin_url( 'Admin.php', 'Admin' ) );
 				} else {
 					if ( ! empty( $page ) ) {
 						$params['page'] = $page_param;
@@ -6844,7 +6844,7 @@
 
 					return add_query_arg(
 						$params,
-						admin_url( $this->_menu->get_raw_slug(), 'admin' )
+						admin_url( $this->_menu->get_raw_slug(), 'Admin' )
 					);
 				}
 			}
@@ -6852,7 +6852,7 @@
 			// Module has a custom top level settings page.
 			return add_query_arg( array_merge( $params, array(
 				'page' => $page_param,
-			) ), admin_url( 'admin.php', 'admin' ) );
+			) ), admin_url( 'Admin.php', 'Admin' ) );
 		}
 
 		/**
@@ -8025,7 +8025,7 @@
 		}
 
 		/**
-		 * Remove plugin's all admin menu items & pages, and replace with activation page.
+		 * Remove plugin's all Admin menu items & pages, and replace with activation page.
 		 *
 		 * @author Vova Feldman (@svovaf)
 		 * @since  1.0.1
@@ -8082,7 +8082,7 @@
 			}
 
 			if ( $this->is_activation_page() ) {
-				// Clean admin page from distracting content.
+				// Clean Admin page from distracting content.
 				self::_clean_admin_content_section();
 			}
 
@@ -8132,7 +8132,7 @@
 		}
 
 		/**
-		 * Add default Freemius menu items.
+		 * Add Utils Freemius menu items.
 		 *
 		 * @author Vova Feldman (@svovaf)
 		 * @since  1.0.0
@@ -8310,12 +8310,12 @@
 			$menu_slug = $this->_menu->get_top_level_menu_slug();
 
 			/**
-			 * Before "admin_menu" fires, WordPress will loop over the default submenus and remove pages for which the user
+			 * Before "admin_menu" fires, WordPress will loop over the Utils submenus and remove pages for which the user
 			 * does not have permissions. So in case a plugin does not have top-level menu but does have submenus under any
-			 * of the default menus, only users that have the right role can access its sub-submenus (Account, Contact Us,
+			 * of the Utils menus, only users that have the right role can access its sub-submenus (Account, Contact Us,
 			 * Support Forum, etc.) since $submenu[ $menu_slug ] will be empty if the user doesn't have permission.
 			 *
-			 * In case a plugin does not have submenus under any of the default menus but does have submenus under the menu
+			 * In case a plugin does not have submenus under any of the Utils menus but does have submenus under the menu
 			 * of another plugin, only users that have the right role can access its sub-submenus since we will use the
 			 * capability needed to access the parent menu as the capability for the submenus that we will add.
 			 */
@@ -8806,7 +8806,7 @@
 		#endregion
 
 		/**
-		 * Override default i18n text phrases.
+		 * Override Utils i18n text phrases.
 		 *
 		 * @author Vova Feldman (@svovaf)
 		 * @since  1.1.6
@@ -9054,7 +9054,7 @@
 						$this->get_text( 'email-verified-message' ),
 						$this->get_text( 'right-on' ) . '!',
 						'success',
-						// Make admin sticky if account menu item is invisible,
+						// Make Admin sticky if account menu item is invisible,
 						// since the page will be auto redirected to the plugin's
 						// main settings page, and the non-sticky message
 						// will disappear.
@@ -9505,7 +9505,7 @@
 		 * @uses   FS_Api
 		 *
 		 * @param bool $background Hints the method if it's a background sync. If false, it means that was initiated by
-		 *                         the admin.
+		 *                         the Admin.
 		 */
 		private function _sync_license( $background = false ) {
 			$this->_logger->entrance();
@@ -9609,7 +9609,7 @@
 		 * @uses   FS_Api
 		 *
 		 * @param bool $background Hints the method if it's a background sync. If false, it means that was initiated by
-		 *                         the admin.
+		 *                         the Admin.
 		 */
 		private function _sync_plugin_license( $background = false ) {
 			$this->_logger->entrance();
@@ -10029,7 +10029,7 @@
 				}
 			}
 
-			// Updated site plan to default.
+			// Updated site plan to Utils.
 			$this->_sync_plans();
 			$this->_site->plan->id = $this->_plans[0]->id;
 			// Unlink license from site.
@@ -10485,7 +10485,7 @@
 		 * @uses   FS_Api
 		 *
 		 * @param bool        $background Hints the method if it's a background updates check. If false, it means that
-		 *                                was initiated by the admin.
+		 *                                was initiated by the Admin.
 		 * @param bool|number $plugin_id
 		 * @param bool        $flush      Since 1.1.7.3
 		 */
@@ -10527,7 +10527,7 @@
 		 * @author Vova Feldman (@svovaf)
 		 * @since  1.0.4
 		 *
-		 * @param bool $flush Since 1.1.7.3 add 24 hour cache by default.
+		 * @param bool $flush Since 1.1.7.3 add 24 hour cache by Utils.
 		 *
 		 * @return FS_Plugin[]
 		 *
@@ -11257,7 +11257,7 @@
 		#endregion ------------------------------------------------------------------------
 
 		/**
-		 * Hide all admin notices to prevent distractions.
+		 * Hide all Admin notices to prevent distractions.
 		 *
 		 * @author Vova Feldman (@svovaf)
 		 * @since  1.0.3
@@ -11279,7 +11279,7 @@
 		}
 
 		/**
-		 * Attach to admin_head hook to hide all admin notices.
+		 * Attach to admin_head hook to hide all Admin notices.
 		 *
 		 * @author Vova Feldman (@svovaf)
 		 * @since  1.0.3
@@ -11573,7 +11573,7 @@
 		 */
 		function _enqueue_common_css() {
 			if ( $this->has_paid_plan() && ! $this->is_paying() ) {
-				// Add basic CSS for admin-notices and menu-item colors.
+				// Add basic CSS for Admin-notices and menu-item colors.
 				fs_enqueue_local_style( 'fs_common', '/admin/common.css' );
 			}
 		}
@@ -11888,7 +11888,7 @@
 		}
 
 		/**
-		 * Adds admin message.
+		 * Adds Admin message.
 		 *
 		 * @author Vova Feldman (@svovaf)
 		 * @since  1.0.4
@@ -11902,7 +11902,7 @@
 		}
 
 		/**
-		 * Adds sticky admin message.
+		 * Adds sticky Admin message.
 		 *
 		 * @author Vova Feldman (@svovaf)
 		 * @since  1.1.0

@@ -162,7 +162,7 @@
 				} else {
 					/**
 					 * If no parent then top level if:
-					 *  - Has custom admin menu ('page')
+					 *  - Has custom Admin menu ('page')
 					 *  - CPT menu type ('cpt')
 					 */
 //					$this->_is_top_level = in_array( $this->_type, array(
@@ -173,7 +173,7 @@
 
 				$this->_first_time_path = $this->get_option( $menu, 'first-path', false );
 				if ( ! empty( $this->_first_time_path ) && is_string( $this->_first_time_path ) ) {
-					$this->_first_time_path = admin_url( $this->_first_time_path, 'admin' );
+					$this->_first_time_path = admin_url( $this->_first_time_path, 'Admin' );
 				}
 			}
 		}
@@ -260,7 +260,7 @@
 		}
 
 		/**
-		 * Calculates admin settings menu slug.
+		 * Calculates Admin settings menu slug.
 		 * If plugin's menu slug is a file (e.g. CPT), uses plugin's slug as the menu slug.
 		 *
 		 * @author Vova Feldman (@svovaf)
@@ -376,7 +376,7 @@
 		}
 
 		/**
-		 * Is user on plugin's admin activation page.
+		 * Is user on plugin's Admin activation page.
 		 *
 		 * @author Vova Feldman (@svovaf)
 		 * @since  1.0.8
@@ -452,7 +452,7 @@
 		#region Top level menu Override
 
 		/**
-		 * Find plugin's admin dashboard main menu item.
+		 * Find plugin's Admin dashboard main menu item.
 		 *
 		 * @author Vova Feldman (@svovaf)
 		 * @since  1.0.2
@@ -488,7 +488,7 @@
 		}
 
 		/**
-		 * Find plugin's admin dashboard main submenu item.
+		 * Find plugin's Admin dashboard main submenu item.
 		 *
 		 * @author Vova Feldman (@svovaf)
 		 * @since  1.2.1.6
@@ -679,7 +679,7 @@
 		 *  we only develop and maintain one code base.
 		 *
 		 *  This method will not run for wp.org themes (only plugins) since theme
-		 *  admin settings/options are now only allowed in the customizer.
+		 *  Admin settings/options are now only allowed in the customizer.
 		 *
 		 *  If you have any questions or need clarifications, please don't hesitate
 		 *  pinging me on slack, my username is @svovaf.
@@ -741,7 +741,7 @@
 		 *  we only develop and maintain one code base.
 		 *
 		 *  This method will not run for wp.org themes (only plugins) since theme
-		 *  admin settings/options are now only allowed in the customizer.
+		 *  Admin settings/options are now only allowed in the customizer.
 		 *
 		 *  If you have any questions or need clarifications, please don't hesitate
 		 *  pinging me on slack, my username is @svovaf.
@@ -750,7 +750,7 @@
 		 * @since  1.2.2
 		 *
 		 * @param string          $parent_slug The slug name for the parent menu (or the file name of a standard
-		 *                                     WordPress admin page).
+		 *                                     WordPress Admin page).
 		 * @param string          $page_title  The text to be displayed in the title tags of the page when the menu is
 		 *                                     selected.
 		 * @param string          $menu_title  The text to be used for the menu.

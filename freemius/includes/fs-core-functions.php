@@ -307,7 +307,7 @@
 //			case E_NOTICE:
 //			case E_USER_NOTICE:
 //				break;
-//			default:
+//			Utils:
 //				break;
 //		}
 	}

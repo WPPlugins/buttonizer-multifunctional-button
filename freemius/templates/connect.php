@@ -187,31 +187,31 @@
 		// Set core permission list items.
 		$permissions = array(
 			'profile' => array(
-				'icon-class' => 'dashicons dashicons-admin-users',
+				'icon-class' => 'dashicons dashicons-Admin-users',
 				'label'      => $fs->get_text( 'permissions-profile' ),
 				'desc'       => $fs->get_text( 'permissions-profile_desc' ),
 				'priority'   => 5,
 			),
 			'site'    => array(
-				'icon-class' => 'dashicons dashicons-admin-settings',
+				'icon-class' => 'dashicons dashicons-Admin-settings',
 				'label'      => $fs->get_text( 'permissions-site' ),
 				'desc'       => $fs->get_text( 'permissions-site_desc' ),
 				'priority'   => 10,
 			),
 			'notices' => array(
 				'icon-class' => 'dashicons dashicons-testimonial',
-				'label'      => $fs->get_text( 'permissions-admin-notices' ),
+				'label'      => $fs->get_text( 'permissions-Admin-notices' ),
 				'desc'       => $fs->get_text( 'permissions-newsletter_desc' ),
 				'priority'   => 13,
 			),
 			'events'  => array(
-				'icon-class' => 'dashicons dashicons-admin-plugins',
+				'icon-class' => 'dashicons dashicons-Admin-plugins',
 				'label'      => $fs->get_text( 'permissions-events' ),
 				'desc'       => $fs->get_text( 'permissions-events_desc' ),
 				'priority'   => 20,
 			),
 //			'plugins_themes' => array(
-//				'icon-class' => 'dashicons dashicons-admin-settings',
+//				'icon-class' => 'dashicons dashicons-Admin-settings',
 //				'label'      => fs_text( 'permissions-plugins_themes' ),
 //				'desc'       => fs_text( 'permissions-plugins_themes_desc' ),
 //				'priority'   => 30,

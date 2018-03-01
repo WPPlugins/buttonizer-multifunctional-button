@@ -42,7 +42,7 @@
 		'plugin_version' => $fs->get_plugin_version(),
 		'wp_login_url'   => wp_login_url(),
 		'site_url'       => get_site_url(),
-//		'wp_admin_css' => get_bloginfo('wpurl') . "/wp-admin/load-styles.php?c=1&load=buttons,wp-admin,dashicons",
+//		'wp_admin_css' => get_bloginfo('wpurl') . "/wp-Admin/load-styles.php?c=1&load=buttons,wp-Admin,dashicons",
 	) ) );
 ?>
 	<div class="fs-secure-notice">

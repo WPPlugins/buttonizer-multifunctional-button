@@ -79,7 +79,7 @@ var buttonizer = {
 /* Premium Code Stripped by Freemius */
 
     }
-}
+};
 
 function onButtonizerClickEvent(text) {
     if (typeof ga == 'function') {
@@ -96,9 +96,25 @@ function onButtonizerButtonFacebook() {
 }
 
 function onButtonizerButtonTwitter() {
-    window.open('https://twitter.com/intent/tweet?text='+ document.title +'&url='+ document.location.href +'', 'popupTwitter', 'width=610, height=480, resizable=0, toolbar=0, menubar=0, status=0, location=0, scrollbars=0'); return false;
+    window.open('https://twitter.com/intent/tweet?text='+ document.title + ' Hey! Check out this link:' + '&url='+ document.location.href +'', 'popupTwitter', 'width=610, height=480, resizable=0, toolbar=0, menubar=0, status=0, location=0, scrollbars=0'); return false;
 }
 
 function onButtonizerButtonLinkedin() {
     window.open('http://www.linkedin.com/shareArticle?mini=true&url='+ document.location.href +'&title='+ document.title +'&summary='+ document.title +'', 'popupLinkedIn', 'width=610, height=480, resizable=0, toolbar=0, menubar=0, status=0, location=0, scrollbars=0'); return false;
 }
+
+function onButtonizerButtonEmail() {
+window.location.href = "mailto:?subject=" + document.title + "&body= Hey! Check out this link:" + document.location.href;
+}
+
+// Next update, we promise! :)
+
+// function onButtonizerButtonWhatsapp() {
+//     window.location.href = "whatsapp:?text=Hey! I recoomend using Buttonizer!";
+// }
+//
+// function onButtonizerButtonPinterest() {
+//     window.open('http://www.pinterest.com/pin/create/button/?url=/node'+ document.location.href +'&description='+ document.title, 'popupTwitter', 'width=610, height=480, resizable=0, toolbar=0, menubar=0, status=0, location=0, scrollbars=0'); return false;
+// }
+
+

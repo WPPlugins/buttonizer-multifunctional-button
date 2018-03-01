@@ -36,7 +36,7 @@
 
 			$this->_logger = FS_Logger::get_logger( WP_FS__SLUG . '_' . $fs->get_slug() . '_info', WP_FS__DEBUG_SDK, WP_FS__ECHO_DEBUG_SDK );
 
-			// Remove default plugin information action.
+			// Remove Utils plugin information action.
 			remove_all_actions( 'install_plugins_pre_plugin-information' );
 
 			// Override action with custom plugins function for add-ons.
@@ -81,7 +81,7 @@
 			}
 
 			if ( ! isset( $selected_addon->info ) ) {
-				// Setup some default info.
+				// Setup some Utils info.
 				$selected_addon->info                  = new stdClass();
 				$selected_addon->info->selling_point_0 = 'Selling Point 1';
 				$selected_addon->info->selling_point_1 = 'Selling Point 2';
@@ -726,7 +726,7 @@
 												});
 
 												<?php if ( $has_annual ) : ?>
-												// Select annual by default.
+												// Select annual by Utils.
 												$plan.find('.nav-tab[data-billing-cycle=annual]').click();
 												<?php else : ?>
 												// Select first tab.
@@ -921,7 +921,7 @@
 						'id'      => md5( microtime() ),
 						'message' => fs_text( ( $api->is_paid ? 'paid-addon-not-deployed' : 'free-addon-not-deployed' ), $api->slug ),
 					);
-					fs_require_template( 'admin-notice.php', $missing_notice );
+					fs_require_template( 'Admin-notice.php', $missing_notice );
 				}
 				echo "\t<div id='section-{$san_section}' class='section' style='display: {$display};'>\n";
 				echo $content;

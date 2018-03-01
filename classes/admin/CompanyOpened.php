@@ -54,7 +54,7 @@ class CompanyOpened
         echo  $this->fieldOpeningTimeSelector( 'sunday', false ) ;
         echo  '</div>' ;
         echo  '<script>initOpeningTimes()</script>' ;
-        echo  '<div class="buttonizer-pro-text"><i class="fa fa-lock"></i> You are missing the fun! When upgrading to <a href="admin.php?page=Buttonizer-pricing">Buttonizer Pro</a> you will unlock opening hours.</div>' ;
+        echo  '<div class="buttonizer-pro-text"><i class="fa fa-lock"></i> You are missing the fun! When upgrading to <a href="Admin.php?page=Buttonizer-pricing">Buttonizer Pro</a> you will unlock opening hours.</div>' ;
     }
     
     function fieldOpeningTimeSelector( $sDay )

@@ -85,9 +85,6 @@
 .buttonizer-button .buttonizer_inner a.buttonizer_head i {
     font-size: 28px !important;
     font-style: normal;
-    width: 56px !important;
-    height: 56px !important;
-    line-height: 56px !important;
     display: block;
     text-align: center;
 }
@@ -103,10 +100,23 @@
     visibility: hidden;
 }
 
-.buttonizer-button a.buttonizer_head.onlyone:hover .text, .buttonizer-button a.buttonizer_head .text.showlabel {
-    opacity: 1;
-    visibility: visible;
+.buttonizer-button.buttonizer_label_hover a.buttonizer_head .text{
+    opacity: 0 !important;
+    visibility: hidden !important;
 }
+
+.buttonizer-button.buttonizer_label_hidden a.buttonizer_head .text{
+    opacity: 0 !important;
+    visibility: hidden !important;
+}
+
+.buttonizer-button.buttonizer_label_hover a.buttonizer_head:hover .text,
+.buttonizer-button.buttonizer_label_hover {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+
 
 .buttonizer-button a.buttonizer_head.onlyone i {
     font-size: 26px !important;
@@ -691,3 +701,6 @@
         transform: translateY(-15px)
     }
 }
+
+
+

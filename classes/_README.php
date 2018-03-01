@@ -10,7 +10,7 @@
 
     If you want to get a free license, you are here on the wrong place. Please
     buy your license here:
-    /wp-admin/admin.php?page=Buttonizer-pricing
+    /wp-admin/Admin.php?page=Buttonizer-pricing
 
     Questons? www.buttonizer.pro
 

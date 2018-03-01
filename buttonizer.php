@@ -3,7 +3,7 @@
 Plugin Name: Buttonizer - Smart Floating Action Button
 Plugin URI:  https://buttonizer.pro
 Description: The Buttonizer is a new way to give a boost to your number of interactions, actions and conversions from your website visitor by adding one or multiple Customizable Smart Floating Button in the corner of your website.
-Version:     1.3
+Version:     1.4
 Author:      Buttonizer
 Author URI:  https://buttonizer.pro
 License:     GPL2
@@ -34,7 +34,7 @@ define('BUTTONIZER_NAME', 'buttonizer');
 define('BUTTONIZER_DIR', dirname(__FILE__));
 define('BUTTONIZER_SLUG', basename(BUTTONIZER_DIR));
 define('BUTTONIZER_PLUGIN_DIR', __FILE__ );
-define('BUTTONIZER_VERSION','1.3');
+define('BUTTONIZER_VERSION','1.4');
 
 # No script kiddies
 defined( 'ABSPATH' ) or die('No script kiddies please!');
@@ -67,24 +67,24 @@ defined( 'ABSPATH' ) or die('No script kiddies please!');
  * ================================================
  */
 
-if(!class_exists("\\Buttonizer\\Maintain")) {
+if(!class_exists("\\Buttonizer\\Utils\\Maintain")) {
     /* Install, deactivate and remove Buttonizer */
-    require BUTTONIZER_DIR . '/classes/default/maintain.php';
+    require BUTTONIZER_DIR . '/classes/Utils/Maintain.php';
 
     // Main stuff
-    require BUTTONIZER_DIR . '/classes/default/main.php';
+    require BUTTONIZER_DIR . '/classes/Button.php';
 
     // License stuff
-    require BUTTONIZER_DIR . '/classes/default/license.php';
+    require BUTTONIZER_DIR . '/classes/Licensing/License.php';
 
     // Admin stuff
-    require BUTTONIZER_DIR . '/classes/admin/InitializeAdmin.php';
+    require BUTTONIZER_DIR . '/classes/Admin/Admin.php';
 }
 
 /*
  * License setup
  */
-$oButtonizer = new Buttonizer\License();
+$oButtonizer = new Buttonizer\Licensing\License();
 $oButtonizer->init();
 
 if(!function_exists("ButtonizerLicense")) {
@@ -98,14 +98,14 @@ if(!function_exists("ButtonizerLicense")) {
 /*
  * Installation, removing and initiallization
  */
-$oButtonizerMaintain = new Buttonizer\Maintain(true, 'init');
+$oButtonizerMaintain = new Buttonizer\Utils\Maintain(true, 'init');
 
 /*
- * Buttonizer admin stuff or button
+ * Buttonizer Admin stuff or button
  */
 if(is_admin()) {
-    // Load admin page
-    new Buttonizer\Admin\InitializeAdmin();
+    // Load Admin page
+    new Buttonizer\Admin\Admin();
 }
 else
 {

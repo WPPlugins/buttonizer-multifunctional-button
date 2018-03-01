@@ -100,7 +100,7 @@
 		}
 
 		/**
-		 * Overrides default update message format with "renew your license" message.
+		 * Overrides Utils update message format with "renew your license" message.
 		 *
 		 * @author Vova Feldman (@svovaf)
 		 * @since  1.1.6

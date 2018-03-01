@@ -13,7 +13,7 @@
 	 *  we only develop and maintain one code base.
 	 *
 	 *  This code (and page) will not run for wp.org themes (only plugins)
-	 *  since theme admin settings/options are now only allowed in the customizer.
+	 *  since theme Admin settings/options are now only allowed in the customizer.
 	 *
 	 *  In addition, this page loads an i-frame. We intentionally named it 'frame'
 	 *  so it will pass the "Theme Check" that is looking for the string "i" . "frame".
@@ -146,7 +146,7 @@
 		'is_premium'     => $is_premium ? 'true' : 'false',
 		'return_url'     => $return_url,
 		// Admin CSS URL for style/design competability.
-//		'wp_admin_css'   => get_bloginfo('wpurl') . "/wp-admin/load-styles.php?c=1&load=buttons,wp-admin,dashicons",
+//		'wp_admin_css'   => get_bloginfo('wpurl') . "/wp-Admin/load-styles.php?c=1&load=buttons,wp-Admin,dashicons",
 	) );
 
 	$xdebug_session = fs_request_get( 'XDEBUG_SESSION' );

@@ -118,13 +118,15 @@ var buttonizer = {
     },
 
     overwriteFavIcon: function() {
-        (function() {
-            var link = document.querySelector("link[rel*='icon']") || document.createElement('link');
-            link.type = 'image/x-icon';
-            link.rel = 'shortcut icon';
-            link.href = faviconUrl;
-            document.getElementsByTagName('head')[0].appendChild(link);
-        })();
+        if(typeof faviconUrl != 'undefined') {
+            (function () {
+                var link = document.querySelector("link[rel*='icon']") || document.createElement('link');
+                link.type = 'image/x-icon';
+                link.rel = 'shortcut icon';
+                link.href = faviconUrl;
+                document.getElementsByTagName('head')[0].appendChild(link);
+            })();
+        }
     },
 
     tabNavigate: function(key) {
@@ -296,39 +298,7 @@ var buttonizer = {
     },
 
     loadPageCategorie: function() {
-        jQuery(".page-categorie-styling").each(function() {
-            var maxLoaded = 10;
-            var isLoaded = 10;
-            var table = jQuery(this);
-            jQuery(this).addClass("initialized")
 
-            table.find("tr").each(function() {
-                jQuery(this).click(function(e) {
-                    buttonizer.settings.hasChanges = true;
-                    if(jQuery(e.target).attr("type") != "checkbox") {
-                        jQuery(this).find("input").click();
-                    }
-                });
-            });
-
-            jQuery(".categories-load-more[data-id="+ jQuery(this).attr("data-id") +"]").click(function() {
-                maxLoaded += 10;
-                isLoaded = 0;
-
-                table.find("tr").each(function() {
-                    isLoaded++;
-                    if(isLoaded <= maxLoaded) {
-                        jQuery(this).show();
-                    }else{
-                        return;
-                    }
-                });
-
-                if(jQuery(".page-categorie-styling[data-id="+ jQuery(this).attr("data-id") +"] tr").length < maxLoaded) {
-                    jQuery(this).hide();
-                }
-            });
-        });
     },
 
     addSortable: function() {
@@ -461,16 +431,7 @@ var buttonizer = {
             });
 
             if(isCategory) {
-                var checked = false;
-                rowObj.find(".select-all").click(function() {
-                    if(!checked) {
-                        checked = true;
-                        rowObj.find(".page-categorie-styling input[type=checkbox]").attr("checked", "checked");
-                    }else{
-                        checked = false;
-                        rowObj.find(".page-categorie-styling input[type=checkbox]").removeAttr("checked");
-                    }
-                });
+
             }else{
                 // Image icon handler
                 buttonizer.iconImageHandler(rowObj.find(".icon-or-image"));
@@ -762,10 +723,21 @@ var buttonizer = {
         currentButtonInput.change(checkInput);
 
         //
+        // Checkbox validation
+
+
+
         function checkInput() {
             var inputError = false;
             var currentAction = currentButtonType.val();
             var currentValueText = currentButtonInput.val();
+
+            if(currentAction == 'backtotop')
+            {
+                currentButtonInput.attr("disabled", "disabled");
+            }else {
+                currentButtonInput.removeAttr("disabled", "disabled");
+            }
 
             // if(!isInitializing && currentValueText == '') {
             //     isInitializing = false;
@@ -989,7 +961,7 @@ var buttonizer = {
     faInit: function() {
         buttonizer.faSettings.isOpened = false;
 
-        if(buttonizer.faSettings.isGenerated == false) {
+        if(buttonizer.faSettings.isGenerated == false && typeof fontAwesome != 'undefined') {
             buttonizer.faSettings.isGenerated = true;
             fontAwesome = jQuery.map(fontAwesome, function(value, index) {
                 return [index];
@@ -1089,7 +1061,7 @@ var buttonizer = {
                 title: 'Welcome to Buttonizer',
                 text:
                     '<img src="'+ jQuery(".buttonizer-logo img").attr("src").replace("logo.png", "plugin-icon.png") +'" width="100" align="left" style="margin-right: 20px; margin-bottom: 50px;" />' +
-                    '<p>We are pleasured to welcome you to Buttonizer!</p>' +
+                    '<p>We are pleased to welcome you to Buttonizer!</p>' +
                     '<p>We\'ve created a tour for our new users, would you like to take the tour? We will make your first Buttonizer button there and show some things how it works!</p>' +
                     '<p>Would you like to take the tour?</p>',
 
@@ -1221,11 +1193,11 @@ var buttonizer = {
             intro.setOptions({
                 steps: [
                 {
-                    intro: "Let's start the tour through Buttonizer. You can skip this every second."
+                    intro: "Let's start the tour through Buttonizer. You can skip this at any moment."
                 },
                 {
                     element: document.querySelector('.intro-styling'),
-                    intro: "Set the default colors of your Floating Action Button. We recommend to use the colors of your corporate identity.",
+                    intro: "Set the default colors of The Buttonizer. We recommend using the colors of your corporate identity.",
                     position: 'top'
                 },
                 {
@@ -1240,17 +1212,17 @@ var buttonizer = {
                 },
                 {
                     element: document.querySelector('#tab_container_placing'),
-                    intro: "Click here to get to the position and animation page",
+                    intro: "Click here to go to the position and animation page",
                     position: 'right'
                 },
                 {
                     element: document.querySelector('.intro-position'),
-                    intro: "D​ecide where you want to place your floating action buttons. 5% right means 5% from the right side of the screen. The default setting is bottom 5% and right 5%. It will place itself on the right corner of your screen (mobile & desktop).",
+                    intro: "Here you can change the placing of the Buttonizer. 5% means 5% of the screen. The default setting is bottom 5% and right 5%. It will place itself on the right corner of your screen (mobile & desktop).",
                     position: 'top'
                 },
                 {
                     element: document.querySelector('.intro-animaton'),
-                    intro: "The Button animation option is only relevant if you are going to add multiple floating action buttons on one page (create a floating menu). This options lets you choose how the different buttons will 'pop' open.",
+                    intro: "The Button animation option is only relevant if you are going to add multiple floating action buttons on one page (create a floating menu). This option let's you choose how the different buttons will 'pop' up.",
                     position: 'top'
                 },
                 {
@@ -1269,7 +1241,7 @@ var buttonizer = {
                 steps: [
                 {
                     element: document.querySelector('#new-button'),
-                    intro: "Great! You are ready to make your first Floating Action Buttons. As an example we will make a Click-to-Call button. To start click on 'New Button'.",
+                    intro: "Great! You are ready to make your first Floating Action Button. As an example we will make a Click-to-Call button. To start click on 'New Button'.",
                     position: 'left'
                 },
                 {
@@ -1299,13 +1271,13 @@ var buttonizer = {
                 steps: [
                 {
                     element: document.querySelector('#' + newButtonId + " .row-info"),
-                    intro: "This is the button-quick info bar.<br /><br />When you have multiple buttons, you can drag them to position them on the right place.",
+                    intro: "This is the quick-button info bar.<br /><br />When you have multiple buttons, you can drag them to position them on the right place.",
                     position: 'bottom',
                     disableInteraction: true
                 },
                 {
                     element: document.querySelector('#' + newButtonId + " .row-info .row-title"),
-                    intro: "This is the button title. Your webvisitors won't see this name, this is just for here. We will change the name in 2 steps.",
+                    intro: "This is the button title. Your webvisitors won't see this name, this is only visible here. We will change the name in 1 steps.",
                     position: 'right',
                     disableInteraction: true
                 },
@@ -1317,18 +1289,18 @@ var buttonizer = {
                 },
                 {
                     element: document.querySelector('#' + newButtonId + " .row-info .mobile-button"),
-                    intro: "Like we have one for desktop, this one is for mobile.",
+                    intro: "There is one for mobile too.",
                     position: 'left',
                     disableInteraction: true
                 },
                 {
                     element: document.querySelector('#' + newButtonId + " .button_title"),
-                    intro: "Create a descend name for your Button like 'Call Buttons Sales department'. Your webvisitors won't see this name. It will also appear on Google Analytics on your 'event tracking' section so you know for each button how many times it is clicked on.",
+                    intro: "Create a descent name for your Button like 'Call Button Sales department'. Your webvisitors won't see this name. Although it will appear on Google Analytics on your 'event tracking' section.",
                     position: 'bottom'
                 },
                 {
                     element: document.querySelector('#' + newButtonId + " .button-pdr"),
-                    intro: "Choose a appropriate icon or upload your own. Type 'phone' and select the phone icon to make a call button.",
+                    intro: "Choose an appropriate icon or upload your own. Type 'phone' and select the phone icon to give it a phone icon.",
                     position: 'bottom'
                 },
                 {
@@ -1343,7 +1315,7 @@ var buttonizer = {
                 },
                 {
                     element: document.querySelector('#' + newButtonId + " #button_category"),
-                    intro: "Premium function - By default the button is shown on every page. If you want to show your button on selected pages you can add 'page categories'. You have to have a premium account if you want to do this.",
+                    intro: "Premium function - By default the button is shown on every page. If you want to show your button on selected pages you can add 'page categories'. You need a premium account if you want to do this.",
                     position: 'bottom'
                 },
                 {
@@ -1353,31 +1325,84 @@ var buttonizer = {
                 },
                 {
                     element: document.querySelector('#' + newButtonId + " .show-desktop-btn"),
-                    intro: "Do you like to enable this button on desktop too?",
+                    intro: "Here you can enable it on your desktop",
                     position: 'bottom'
                 },
                 {
                     element: document.querySelector('#' + newButtonId + " .must-save-button"),
-                    intro: "This is a quick Save button. It will save all buttons witch has changes. When the button has no changes, it says 'live'.",
+                    intro: "This is a quick save button. If your button has no changes to it, it'll say 'live'",
                     position: 'left',
                     disableInteraction: true
                 },
                 {
-                    intro: "Congratzz! Your first Floating Action button is ready! Click on save and take a look at the result. Go to your website on your mobile phone and test your button.",
+                    intro: "<b>Congratulations!</b> Your first Floating Action button is ready to go live! Click on save and take a look at the result. Go to your website on your phone or desktop (if you've enabled it there too) and test your button.",
                 },
                 {
-                    intro: "Now it's time to get creative. Add another button on your website like a navigation button or just a url like your contact page or maybe even opening Facebook Messenger. By adding a second page you will see that your floating menu icon will appear and the animation you selected (In General Settings) when you click on the button.",
+                    intro: "Now it's time to get creative. Add another button on your website like a navigation button or a url to your contact page or maybe even opening Facebook Messenger. <b> It's all up to you </b> ",
                 },
                 {
                     element: document.querySelector('h2 .savebutton'),
-                    intro: "Do you have creative ideas or do you need support? Feel free to contact us! Push the save button to finish the tour.",
+                    intro: "Do you have a feature request, idea or do you need support? Feel free to contact us! Push the save button to finish the tour.",
                     position: 'left',
                 },
             ]});
         }
 
         return intro;
+    },
+    stickyId: 0,
+    sticky: function(type, message) {
+        buttonizer.stickyId++;
+
+        var elemDiv = document.createElement('div');
+        elemDiv.className = 'buttonizer-sticky '+ type +' sticky-'+ buttonizer.stickyId;
+        elemDiv.innerHTML = message;
+        document.body.appendChild(elemDiv);
+
+
+        // document.body.innerHTML += '<div class="buttonizer-sticky '+ type +' sticky-'+ buttonizer.stickyId +'">'+ message +'</div>';
+
+        setTimeout(function() {
+            var element = document.querySelector(".sticky-" + buttonizer.stickyId);
+            var opacity = 1;
+
+            var fadeOut = setInterval(function() {
+                opacity = opacity - 0.05;
+                element.style.opacity = opacity;
+
+                if(opacity <= 0) {
+                    clearInterval(fadeOut);
+                }
+            }, 20);
+        }, 4000);
     }
+};
+
+function checkSelection()
+{
+    var inputError = false;
+    var elements = document.querySelectorAll(".socialSharingCheckbox");
+    var warning = document.querySelectorAll(".warning_text");
+    var selected = 0;
+    for(var i = 0; i < elements.length; i++){
+        console.log(elements);
+        if(elements[i].checked){
+            selected++;
+        }
+    }
+    if(selected < 4){
+        for(var d = 0; d < warning.length; d++){
+            warning[d].setAttribute("hidden", "hidden");
+        }
+    }else if(selected > 3){
+        for(var o = 0; o < warning.length; o++){
+            warning[o].removeAttribute("hidden");
+            elements.setAttribute("disabled", "disabled");
+        }
+
+    }
+
+
 }
 
 document.addEventListener('DOMContentLoaded', buttonizer.init, false);

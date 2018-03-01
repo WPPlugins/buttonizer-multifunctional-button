@@ -105,12 +105,12 @@
 			}
 
 			if ( ! $icon_found ) {
-				// No icons found, fallback to default icon.
+				// No icons found, fallback to Utils icon.
 				if ( $have_write_permissions ) {
-					// If have write permissions, copy default icon.
+					// If have write permissions, copy Utils icon.
 					copy( fs_normalize_path( $img_dir . '/plugin-icon.png' ), $local_path );
 				} else {
-					// If doesn't have write permissions, use default icon path.
+					// If doesn't have write permissions, use Utils icon path.
 					$local_path = fs_normalize_path( $img_dir . '/plugin-icon.png' );
 				}
 			}

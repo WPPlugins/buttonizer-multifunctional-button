@@ -217,7 +217,7 @@
 
 	if ( ! function_exists( 'fs_override_i18n' ) ) {
 		/**
-		 * Override default i18n text phrases.
+		 * Override Utils i18n text phrases.
 		 *
 		 * @author Vova Feldman (@svovaf)
 		 * @since  1.1.6

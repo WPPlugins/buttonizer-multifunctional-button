@@ -67,7 +67,7 @@
 					) );
 
 					foreach ( $this->_sticky_storage as $id => $msg ) {
-						// Add admin notice.
+						// Add Admin notice.
 						$this->add(
 							$msg['message'],
 							$msg['title'],
@@ -102,7 +102,7 @@
 		 */
 		static function _add_sticky_dismiss_javascript() {
 			$params = array();
-			fs_require_once_template( 'sticky-admin-notice-js.php', $params );
+			fs_require_once_template( 'sticky-Admin-notice-js.php', $params );
 		}
 
 		private static $_added_sticky_javascript = false;
@@ -120,7 +120,7 @@
 		}
 
 		/**
-		 * Handle admin_notices by printing the admin messages stacked in the queue.
+		 * Handle admin_notices by printing the Admin messages stacked in the queue.
 		 *
 		 * @author Vova Feldman (@svovaf)
 		 * @since  1.0.4
@@ -141,7 +141,7 @@
 			}
 
 			foreach ( $this->_admin_messages[ $notice_type ] as $id => $msg ) {
-				fs_require_template( 'admin-notice.php', $msg );
+				fs_require_template( 'Admin-notice.php', $msg );
 
 				if ( $msg['sticky'] ) {
 					self::has_sticky_messages();
@@ -150,7 +150,7 @@
 		}
 
 		/**
-		 * Handle all_admin_notices by printing the admin messages stacked in the queue.
+		 * Handle all_admin_notices by printing the Admin messages stacked in the queue.
 		 *
 		 * @author Vova Feldman (@svovaf)
 		 * @since  1.0.4
@@ -164,12 +164,12 @@
 			}
 
 			foreach ( $this->_admin_messages[ $notice_type ] as $id => $msg ) {
-				fs_require_template( 'all-admin-notice.php', $msg );
+				fs_require_template( 'all-Admin-notice.php', $msg );
 			}
 		}
 
 		/**
-		 * Enqueue common stylesheet to style admin notice.
+		 * Enqueue common stylesheet to style Admin notice.
 		 *
 		 * @author Vova Feldman (@svovaf)
 		 * @since  1.0.7
@@ -179,7 +179,7 @@
 		}
 
 		/**
-		 * Add admin message to admin messages queue, and hook to admin_notices / all_admin_notices if not yet hooked.
+		 * Add Admin message to Admin messages queue, and hook to admin_notices / all_admin_notices if not yet hooked.
 		 *
 		 * @author Vova Feldman (@svovaf)
 		 * @since  1.0.4
@@ -242,7 +242,7 @@
 				// Remove from sticky storage.
 				$this->_sticky_storage->remove( $id );
 
-				// Remove from current admin messages.
+				// Remove from current Admin messages.
 				if ( isset( $this->_admin_messages['all_admin_notices'] ) && isset( $this->_admin_messages['all_admin_notices'][ $id ] ) ) {
 					unset( $this->_admin_messages['all_admin_notices'][ $id ] );
 				}
@@ -267,7 +267,7 @@
 		}
 
 		/**
-		 * Adds sticky admin notification.
+		 * Adds sticky Admin notification.
 		 *
 		 * @author Vova Feldman (@svovaf)
 		 * @since  1.0.7
@@ -296,7 +296,7 @@
 		}
 
 		/**
-		 * Add admin message to all admin messages queue, and hook to all_admin_notices if not yet hooked.
+		 * Add Admin message to all Admin messages queue, and hook to all_admin_notices if not yet hooked.
 		 *
 		 * @author Vova Feldman (@svovaf)
 		 * @since  1.0.4

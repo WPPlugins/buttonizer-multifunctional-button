@@ -25,7 +25,6 @@ class PageCategories
 {
     private  $aSavedData = array() ;
     private  $aAllPages = array() ;
-    private  $iButtonCount ;
     public function __construct()
     {
         $this->loadData();
@@ -35,18 +34,12 @@ class PageCategories
     private function loadData()
     {
         $this->aSavedData = (array) get_option( 'buttonizer_page_categories' );
-        $this->aAllPages = get_pages();
     }
     
     private function loadCategories()
     {
         // Get buttons
-        $aCategories = ( isset( $this->aSavedData['categorieOrder'] ) && is_array( $this->aSavedData['categorieOrder'] ) ? $this->aSavedData['categorieOrder'] : [
-            0 => '-1',
-        ] );
-        if ( $aCategories[0] != '-1' ) {
-            $aCategories[-1] = '-1';
-        }
+        $aCategories = $this->aSavedData;
         echo  '<div id="page-categories">' ;
         // Not removable button row
         echo  '<div class="button-row is_category">
@@ -63,9 +56,10 @@ class PageCategories
 		</div>' ;
         echo  '<script>jQuery("h2 #new-button").click(buttonizer.proInfoWindow);</script><div class="buttonizer-pro-text"><i class="fa fa-lock"></i> You are missing the fun! When upgrading to <a href="admin.php?page=Buttonizer-pricing">Buttonizer Pro</a> you will unlock page categories.</div>' ;
         echo  '</div>' ;
+        echo  '<script>buttonizer.categories.initialize(/* READY */);</script>' ;
     }
     
-    private function loadIndividialCategoryRow( $sCategoryKey, $iCategoryId, $bDisabled )
+    private function loadIndividialCategoryRow( $iCategoryId, $categoryData )
     {
     }
 

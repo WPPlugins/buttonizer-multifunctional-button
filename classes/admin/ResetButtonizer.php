@@ -26,25 +26,28 @@ class ResetButtonizer {
 
     public function __construct() {
 
+        $data     = (array) get_option('buttonizer_page_categories');
+        
+
         if(isset($_GET['realReset']) && $_GET['realReset'] == md5(BUTTONIZER_DIR)) {
             $this->reset();
 
-            echo '<h1>Bibbidi Bobbidi Boo!</h1>';
+            echo '<h1>Bibbidi Bobbidi Boo! <!-- We make mistakes too! --></h1>';
 
-            echo '<h2>The magic happened! Have fun with a clean Buttonizer :)</h2>';
+            echo '<h2>The magic happened! Have fun with a clean Buttonizer!</h2>';
         }else{
-            echo '<p><b>What happens when I click the cool red button at the right side?</b><br />
+            echo '<p><b>What happens when I click the red button at the right side?</b><br />
             What will happen is that the plugin will get a \'reset\'. All changes to Buttonizer will get reversed. From then you can start all-over again.</p>';
 
             echo '<p>&nbsp;</p>';
 
             echo '<p><b>Why would I do that?</b><br />
-            There can be many reasons to use the <b>red button</b>. One could be, you ruined the Buttonizer buttons, the settings, categories and you almost blew up your computer. Then you can use it. Or if you want to try it.</p>';
+            There can be many reasons to reset <b>Buttonizer</b>. One could be, you ruined the Buttonizer buttons, the settings, categories. Or maybe you want to try it out?</p>';
 
             echo '<p>&nbsp;</p>';
 
             echo '<p><b>What about my license?</b><br />
-            The license will not be touched. This button does only reset & remove: <ul>
+           Your license won\'t be touched by this button. It only resets & remove: <ul>
             <li>- the Buttonizer buttons</li>
             <li>- the opening hours</li>
             <li>- general settings</li>

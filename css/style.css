@@ -176,7 +176,7 @@ h2 .button {
 
 .button-row .row-info .mobiledesktop {
     font-size: 15px;
-    color: #4876ff;
+    color: #4084ff;
     float: right;
     text-decoration: none;
     outline: none;
@@ -210,8 +210,8 @@ h2 .button {
 }
 
 .button-row .row-info .is-live-button, .button-row .row-info .must-save-button {
-    border: 1px solid #dc2323;
-    color: #dc2323;
+    border: 1px solid #f08419;
+    color: #f08419;
     border-radius: 4px;
     -moz-border-radius: 4px;
     -webkit-border-radius: 4px;
@@ -316,21 +316,6 @@ h2 .button {
 
 .button-row table.settings-row-type tr td {
     vertical-align: top;
-}
-
-.button-row table.settings-row-type .input_error {
-    background-color: #ffcfcf;
-    color: #ff0000;
-    border: 1px solid #cc6a6a;
-    padding: 10px 20px;
-    margin-top: 8px;
-    border-radius: 2px;
-    -webkit-border-radius: 2px;
-    -moz-border-radius: 2px;
-}
-
-.button-row table.settings-row-type .input_error p {
-    margin: 0;
 }
 
 .button-row .button-color-palet {
@@ -590,7 +575,6 @@ h2 .button {
     margin-top: 20px;
     border: 1px solid #c4c4c4;
     border-spacing: 0;
-    overflow: hidden;
 }
 
 .page-categorie-styling thead {
@@ -872,4 +856,72 @@ h2 .button {
     display: block;
     border: 1px solid rgba(48, 120, 138, 0.29);
     background: #ee8216;
+}
+
+.input_error {
+    background-color: #ffcfcf;
+    color: #ff0000;
+    border: 1px solid #cc6a6a;
+    padding: 10px 20px;
+    margin-top: 8px;
+    border-radius: 2px;
+    -webkit-border-radius: 2px;
+    -moz-border-radius: 2px;
+}
+.input_error p {
+    margin: 0;
+}
+
+.buttonizer-sticky {
+    position: fixed;
+    right: 30px;
+    bottom: 30px;
+    border: 1px solid #333333;
+    background-color: #eeeeee;
+    padding: 20px 40px;
+    font-size: 18px;
+    border-radius: 4px;
+    -moz-border-radius: 4px;
+    -webkit-border-radius: 4px;
+}
+
+.buttonizer-sticky.red {
+
+}
+
+.buttonizer-sticky.success {
+    border: 1px solid #2ece27;
+    background-color: #73f068;
+    color: #107a11;
+}
+
+.button-primary, .button-primary.focus, .button-primary:focus{
+    color: #fff !important;
+    border-color: #357182 !important;
+    box-shadow: 0 1px 0 #498698 !important;
+    text-shadow: 0 -1px 1px #498698, 1px 0 1px #498698, 0 1px 1px #498698, -1px 0 1px #498698 !important;
+    background: #498698 !important;
+    border-bottom-width: 1px !important;
+}
+
+input[type=checkbox]:checked:before {
+    color: #498698 !important;
+}
+
+/* Button cattegory */
+.is_andor td {
+    background-color: #eeeeee;
+    text-align: center;
+    padding: 9px 0 !important;
+    font-size: 11px;
+    color: #626262;
+    font-weight: 700;
+}
+
+/* Your changes are saved */
+.buttonizer-sticky, .success, .sticky-3{
+    background-color: #F08820 !important;
+    color: white !important;
+    border-color: #d6720e !important;
+    border-bottom-width: 2px !important;
 }

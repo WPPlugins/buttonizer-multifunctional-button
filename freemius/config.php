@@ -55,7 +55,7 @@
 		 * @author Vova Feldman (@svovaf)
 		 *
 		 * I'm not sure if shared servers periodically change IP, or the subdomain of the
-		 * admin dashboard. Also, I've seen sites that have strange loop of switching
+		 * Admin dashboard. Also, I've seen sites that have strange loop of switching
 		 * between domains on a daily basis. Therefore, to eliminate the risk of
 		 * multiple unwanted connectivity test pings, temporary ignore domain or
 		 * server IP changes.
@@ -69,7 +69,7 @@
 	 * and uncomment it during dev.
 	 */
 	if ( ! defined( 'WP_FS__LOCALHOST_IP' ) ) {
-		// VVV default public network IP.
+		// VVV Utils public network IP.
 		define( 'WP_FS__VVV_DEFAULT_PUBLIC_IP', '192.168.50.4' );
 
 //		define( 'WP_FS__LOCALHOST_IP', WP_FS__VVV_DEFAULT_PUBLIC_IP );
@@ -189,7 +189,7 @@
 	#endregion
 
 	if ( ! defined( 'WP_FS__IS_PRODUCTION_MODE' ) ) {
-		// By default, run with Freemius production servers.
+		// By Utils, run with Freemius production servers.
 		define( 'WP_FS__IS_PRODUCTION_MODE', true );
 	}
 

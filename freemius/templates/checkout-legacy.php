@@ -95,7 +95,7 @@
 		'sdk_version'    => WP_FS__SDK_VERSION,
 		'return_url'     => $return_url,
 		// Admin CSS URL for style/design competability.
-//		'wp_admin_css'   => get_bloginfo('wpurl') . "/wp-admin/load-styles.php?c=1&load=buttons,wp-admin,dashicons",
+//		'wp_admin_css'   => get_bloginfo('wpurl') . "/wp-Admin/load-styles.php?c=1&load=buttons,wp-Admin,dashicons",
 	) );
 ?>
 <div id="fs_checkout" class="wrap" style="margin: 0 0 -65px -20px;">

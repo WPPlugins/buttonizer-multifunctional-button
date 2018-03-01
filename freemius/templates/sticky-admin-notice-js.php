@@ -28,7 +28,7 @@
 					message_id: id
 				};
 
-				// since 2.8 ajaxurl is always defined in the admin header and points to admin-ajax.php
+				// since 2.8 ajaxurl is always defined in the Admin header and points to Admin-ajax.php
 				$.post(ajaxurl, data, function(response) {
 
 				});

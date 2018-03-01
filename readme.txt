@@ -1,10 +1,10 @@
 ﻿=== Wordpress Smart Floating Action and Conversion Button Plugin - Buttonizer ===
 Contributors: Buttonizer, freemius
 Buy plugin: https://buttonizer.pro
-Tags: floating menu, action button, call button, floating action button, Social Sharing button
+Tags: Conversion, action button, call, marketing, Social Sharing
 Requires at least: 4.2
-Tested up to: 4.9.1
-Stable tag: 1.3
+Tested up to: 4.9.4
+Stable tag: 1.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,7 +22,7 @@ Download the Buttonizer for free and make your first Smart Conversion Button in 
 
 = Major features in Buttonizer include: =
 
-* **Floating Action Buttons** - Make different action buttons, like a call button on your mobile website;
+* **Floating Action Buttons** - Make different action buttons, like a call or What's App chat button on your mobile website;
 * **Floating Menu** - Create a dynamic Floating Menu, style each button and choose which items are shown on mobile, desktop or both;
 * **No coding** - The plugin takes care of everything;
 * **Styling options** - Style your button by choosing your color with an easy color-picker;
@@ -30,13 +30,18 @@ Download the Buttonizer for free and make your first Smart Conversion Button in 
 * **Font-Awesome** - Choose your favorite icon with our icon picker;
 * **Mobile and/or dekstop** - Show your Floating Action Buttons on mobile and/or desktop;
 * **Opening hours** - Choose to show your button only between, or outside opening hours;
-* **Page categories** - Add page categories so you can choose to show buttons on specific pages;
+* **Page categories & Rules** - Add page categories so you can choose to show buttons on specific pages;
 * **Event tracking Google Analytics** - Each Button is automatically tracked in Google Analytics so you can track how your visitors interact with your buttons are;
 * **Social Sharing** - Add Social Sharing Buttons;
 * **Webvisitor behaviour** - Let your buttons show on your webvisitors behaviour (show you button on scroll depth of session duration);
+* **Button animations** - Give your Action Buttons small animations to convince web visitors to click on it;
 * **Add your own** - Image, logo or moving icon to your button.
 
 Download the free version or go premium and get to add an infinite number of buttons and page rules.
+
+= CHOOSE BETWEEN A NUMBER OF BUTTON CLICK ACTIONS =
+Click to call, Whats'app chat, Back to top, Click to E-mail, Open URL & Open Javascript code, 
+
 
 = CALL NOW: MAKE A FLOATING CALL BUTTON ONLY FOR MOBILE WITH BUTTONIZER =
 
@@ -54,9 +59,9 @@ Next to choosing the color of your button, the color when someone click / hover 
 
 Decide for each button if you want to show it on your desktop, mobile or both. Sometimes you want your visitors to do specific actions on your mobile website than your desktop and the other way around. For instance navigating to your address, or direct calling your business or share your content on Whats'app. Buttonizer lets you make an infinite number of combination of floating action buttons which are hidden on one clear simple button on the right corner of your screen.
 
-= PAGE CATEGORIES =
+= PAGE CATEGORIES (PAGE RULES) =
 
-Of Course you can add a button for all your pages. But it is also possible to show a floating action button on specific pages. How? By easily adding a page category to the button. In a page category you can simply include or exclude the selected pages. This way you can add a specific floating call button selected pages and every page has its own conversion purpose.
+Of Course you can add a button for all your pages. But it is also possible to show a floating action button on specific pages. How? By easily adding a page category to the button. In a page category you can simply include or exclude the selected pages. This way you can add a specific floating call button selected pages and every page has its own conversion purpose. Create different rules like show on selected pages And wen pages contain 'Specific text'. 
 
 = SHOW ON/AFTER OPENING HOURS =
 
@@ -117,10 +122,36 @@ In fact the Buttonizer is an addiction to use. You&#39;re website visitors will 
 
 == Changelog ==
 
+= 1.4 =
+Release date: 1 March 2018
+
+We're happy and thankful for all the feedback, and we really try to implement all of the requested features (there are many! Thank you all for that!) We can gladly announce that we already implemented the most requested features in this update. We work very hard to get everything done as soon as possible. Stay tuned and keep Buttonizing!
+
+New features:
+-You can now assign a back to top function to your button.
+-There is mail sharing feature implemented. With this there is validation with a maximum of 3 social sharing options.
+-Page rules and categories are improved and implemented into Buttonizer (you can make different buttons for different pages  )
+-Video tutorials are now added to the dashboard.
+
+Styling:
+-You can now change the size of the Buttonizer!
+-The label hovering can be set to mobile only, desktop only, both or default!
+-The Buttonizer homestyle is applied to the dashboard.
+-We restructured the code again, it’s nice and clean now!
+-The tour is reconstructed.
+-New pictures on the wordpress page
+
+Bug fixes:
+-The error on the contact page is solved
+-Warning added to label input field
+-Small bug fixes
+
+Idea, bug or feature? Please let us know! We're always happy with all the feedback we get!
+
 = 1.3 =
 
 (Bug) Fixes:
-- It's not possible anymore to insert any other caracter than numbers inside the placing procent-box
+- It's not possible anymore to insert any other character than numbers inside the placing procent-box
 - Ordering label problem fixed, no overlaying labels anymore when hovering
 - When 'Show on scroll' enabled the buttons will now animate in and out, instead of just hiding and showing.
 - The label next to the button when mirrored is now at the right side (as it supposed to be)

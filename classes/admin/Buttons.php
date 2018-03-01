@@ -90,7 +90,7 @@ class Buttons
         echo  $this->buttonOutputIcon( $iButtonId ) ;
         ?> button-icon"></i> <span class="row-title"><?php 
         echo  ( $iButtonId == -1 ? 'New button' : $sButtonTitle ) ;
-        ?></span> <i class="fa fa-pencil pencil-edit"></i></span>
+        ?></span> <i class="fa fa-pencil pencil-edit" ></i></span>
 
     				<a href="javascript:buttonizer.removeRow(<?php 
         echo  $iButtonId ;
@@ -151,7 +151,7 @@ class Buttons
     					<tr>
     						<td>
     							<label for="button_text" class="label-top">
-    								<span class="info-class"><i class="fa fa-info-circle"></i> <span>This is the label what the guest on your website will see. Something like 'Contact me!', or 'Like us on Facebook'</span></span>
+    								<span class="info-class"><i class="fa fa-info-circle"></i> <span>This is the label what the guest on your website will see. Something like 'Contact me!', or 'Like us on Facebook' <br/><span style="color: red;">Don't make it too long!!</span></span></span>
     								Button label:
     							</label>
     							<?php 
@@ -259,15 +259,18 @@ class Buttons
                                     </span>
                                 </span>
     						</td>
+                            <!-- drop down here -->
     						<td><?php 
         echo  $this->buttonShowOnHover( $iButtonId ) ;
-        ?><label for="button_<?php 
-        echo  $iButtonId ;
-        ?>_show_label_on_hover"> Yes</label></td>
-    					</tr>
+        ?></td>
+<!--                            <td>-->
+<!--                            -->
+<!--                            </td>-->
+                        </tr>
 
     					<tr>
     						<td>&nbsp;</td>
+                            
     						<td></td>
     					</tr>
 
@@ -354,16 +357,16 @@ class Buttons
     {
         $fieldName = 'button_' . $iButtonId . '_show_on_pages';
         $is_selected = ( isset( $this->aSavedData[$fieldName] ) ? $this->aSavedData[$fieldName] : '' );
-        $pageOrders = ( isset( $this->aPageCategories['categorieOrder'] ) ? $this->aPageCategories['categorieOrder'] : [] );
+        $pageOrders = ( isset( $this->aPageCategories ) ? $this->aPageCategories : [] );
         /*
          * Generate <select>
          */
         $html = '<select name="buttonizer_buttons[' . $fieldName . ']" id="button_category"><option value="-5">Show on every page</option><option value="-4">Hide everywhere</option>';
-        foreach ( $pageOrders as $arrayKey => $pageKey ) {
+        foreach ( $pageOrders as $id => $data ) {
             if ( $pageKey == -1 ) {
                 continue;
             }
-            $html .= '<option value="' . $pageKey . '"' . (( $pageKey == $is_selected ? 'selected="selected"' : '' )) . '>' . $this->aPageCategories['category_' . $pageKey . '_title'] . '</option>';
+            $html .= '<option value="' . $id . '"' . (( $id == $is_selected ? 'selected="selected"' : '' )) . '>' . $data['title'] . '</option>';
         }
         return $html . '</select>';
     }
@@ -396,15 +399,24 @@ class Buttons
     {
         $fieldName = 'button_' . $iButtonId . '_show_label_on_hover';
         $is_selected = ( isset( $this->aSavedData[$fieldName] ) ? $this->aSavedData[$fieldName] : '' );
-        return '<input type="checkbox" name="buttonizer_buttons[' . $fieldName . ']" id="' . $fieldName . '" value="1" class="button_showlabelonhover" ' . (( $is_selected == '1' ? 'checked="checked"' : '' )) . ' />';
+        // 		return '<input type="checkbox" name="buttonizer_buttons['. $fieldName .']" id="'. $fieldName .'" value="1" class="button_showlabelonhover" '. ($is_selected == '1' ? 'checked="checked"' : '') .' />';
+        return '
+        <select name="buttonizer_buttons[' . $fieldName . ']" style="width: 100%; padding: 0 10px; height: 40px;">
+                               <option value="default" ' . (( $is_selected == 'default' ? 'selected' : '' )) . '>Always show label</option>
+                              <option value="showOnHover" ' . (( $is_selected == 'showOnHover' ? 'selected' : '' )) . '>Show on hover</option>
+                               <option value="showOnHoverDesktop" ' . (( $is_selected == 'showOnHoverDesktop' ? 'selected' : '' )) . '>Show on hover (Desktop only)</option>
+                               <option value="showOnHoverMobile" ' . (( $is_selected == 'showOnHoverMobile' ? 'selected' : '' )) . '>Show on hover (Mobile only)</option>
+                            </select>
+ 	';
     }
     
     function buttonGetType( $iButtonId = 0 )
     {
         $aTypes = [
-            'url'   => 'Website URL',
-            'phone' => 'Phone number',
-            'mail'  => 'E-mail',
+            'url'       => 'Website URL',
+            'phone'     => 'Phone number',
+            'mail'      => 'E-mail',
+            'backtotop' => 'Back to top',
         ];
         $aTypes = array_merge( $aTypes, [
             'disabled_whatsapp'   => 'Open whatsapp (phone number) - PRO ONLY',
@@ -422,8 +434,8 @@ class Buttons
     function buttonGetUrl( $iButtonId = 0 )
     {
         $fieldName = 'button_' . $iButtonId . '_url';
-        $fieldValue = ( isset( $this->aSavedData[$fieldName] ) ? $this->aSavedData[$fieldName] : '' );
-        return '<input type="text" name="buttonizer_buttons[' . $fieldName . ']" id="' . $fieldName . '" value="' . $fieldValue . '" class="button_input" placeholder="URL/Phone number" />';
+        $fieldValue = str_replace( '"', '\'', ( isset( $this->aSavedData[$fieldName] ) ? $this->aSavedData[$fieldName] : '' ) );
+        return '<input type="text" name="buttonizer_buttons[' . $fieldName . ']" id="' . $fieldName . '" value="' . $fieldValue . '" class="button_input" placeholder="" />';
     }
     
     /**
