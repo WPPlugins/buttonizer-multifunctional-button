@@ -4,7 +4,7 @@ Buy plugin: https://buttonizer.pro
 Tags: Conversion, action button, call, marketing, Social Sharing
 Requires at least: 4.2
 Tested up to: 4.9.4
-Stable tag: 1.4.1
+Stable tag: 1.4.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -29,13 +29,13 @@ Download the Buttonizer for free and make your first Smart Conversion Button in 
 * **Positioning** - Easily choose the position of your button;
 * **Font-Awesome** - Choose your favorite icon with our icon picker;
 * **Mobile and/or dekstop** - Show your Floating Action Buttons on mobile and/or desktop;
-* **Opening hours** - Choose to show your button only between, or outside opening hours;
-* **Page categories & Rules** - Add page categories so you can choose to show buttons on specific pages;
 * **Event tracking Google Analytics** - Each Button is automatically tracked in Google Analytics so you can track how your visitors interact with your buttons are;
 * **Social Sharing** - Add Social Sharing Buttons;
-* **Webvisitor behaviour** - Let your buttons show on your webvisitors behaviour (show you button on scroll depth of session duration);
+* PRO: **Opening hours** - Choose to show your button only between, or outside opening hours;
+* PRO: **Page categories & Rules** - Add page categories so you can choose to show buttons on specific pages;
+* PRO: **Webvisitor behaviour** - Let your buttons show on your webvisitors behaviour (show you button on scroll depth of session duration);
 * **Button animations** - Give your Action Buttons small animations to convince web visitors to click on it;
-* **Add your own** - Image, logo or moving icon to your button.
+* PRO: **Add your own** - Image, logo or moving icon to your button.
 
 Download the free version or go premium and get to add an infinite number of buttons and page rules.
 
@@ -122,6 +122,26 @@ In fact the Buttonizer is an addiction to use. You&#39;re website visitors will 
 
 == Changelog ==
 
+= 1.4.2 =
+Release date: 8 March 2018
+
+New update, one new function added! It is now possible to change the size of the button on mobile devices as they are smaller then desktop. If you like a big button on desktop, you can still use the small one for mobile devices.
+
+Bug fixes:
+- Some users experienced that when saving, results in the message 'do you want to leave this page' everywhere on Wordpress where, fixed now!
+- CSS fix for the button when buttons are hided (they were still clickable sometimes)
+
+New features:
+- It's now possible to change the button-size for mobile devices
+
+New features for our Buttonizer PRO users:
+- Added new page-rule options:
+   - URL contains
+   - URL Begins with
+   - URL Ends with
+
+Idea, bug or feature? Please let us know! We're always happy with all the feedback we get!
+
 = 1.4 =
 Release date: 1 March 2018
 
@@ -130,8 +150,10 @@ We're happy and thankful for all the feedback, and we really try to implement al
 New features:
 -You can now assign a back to top function to your button.
 -There is mail sharing feature implemented. With this there is validation with a maximum of 3 social sharing options.
--Page rules and categories are improved and implemented into Buttonizer (you can make different buttons for different pages  )
 -Video tutorials are now added to the dashboard.
+
+New features for our Buttonizer PRO users:
+-Page rules and categories are improved and implemented into Buttonizer (you can make different buttons for different pages)
 
 Styling:
 -You can now change the size of the Buttonizer!

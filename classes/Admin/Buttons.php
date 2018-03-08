@@ -413,10 +413,11 @@ class Buttons
     function buttonGetType( $iButtonId = 0 )
     {
         $aTypes = [
-            'url'       => 'Website URL',
-            'phone'     => 'Phone number',
-            'mail'      => 'E-mail',
-            'backtotop' => 'Back to top',
+            'url'        => 'Website URL',
+            'phone'      => 'Phone number',
+            'mail'       => 'E-mail',
+            'backtotop'  => 'Back to top',
+            'gobackpage' => 'Go back one page',
         ];
         $aTypes = array_merge( $aTypes, [
             'disabled_whatsapp'   => 'Open whatsapp (phone number) - PRO ONLY',

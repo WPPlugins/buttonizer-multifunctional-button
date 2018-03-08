@@ -77,6 +77,10 @@
     right: 0;
 }
 
+.buttonizer-button .buttonizer_head .text {
+    width: 100% !important
+}
+
 .buttonizer-button[label-style="mirrored"] a.buttonizer_head {
     left: 0;
     right: auto;
@@ -486,6 +490,10 @@
 }
 
 /* Fade right to left animation */
+.buttonizer-button .buttonizer_inner:not(.opened) .is_extra {
+    visibility: hidden !important;
+}
+
 .buttonizer-button[button-animation="fade-left-to-right"][label-style='default'] .buttonizer_inner:not(.opened) .is_extra {
     margin-right: -40px;
 }

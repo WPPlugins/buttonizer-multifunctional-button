@@ -18,6 +18,10 @@ var buttonizer = {
     },
 
     init: function() {
+        if(document.location.href.indexOf('page=Buttonizer') === -1) {
+            return;
+        }
+
         buttonizer.overwriteFavIcon();
         buttonizer.faInit();
         buttonizer.initButtons();
@@ -732,10 +736,11 @@ var buttonizer = {
             var currentAction = currentButtonType.val();
             var currentValueText = currentButtonInput.val();
 
-            if(currentAction == 'backtotop')
-            {
+            if(currentAction == 'backtotop') {
                 currentButtonInput.attr("disabled", "disabled");
-            }else {
+            }else if(currentAction == 'gobackpage'){
+                currentButtonInput.attr("disabled", "disabled");
+            } else {
                 currentButtonInput.removeAttr("disabled", "disabled");
             }
 
@@ -1408,6 +1413,9 @@ function checkSelection()
 document.addEventListener('DOMContentLoaded', buttonizer.init, false);
 
 window.onbeforeunload = function(){
+    if(document.location.href.indexOf('page=Buttonizer') === -1) {
+        return;
+    }
     if(buttonizer.settings.hasChanges && !buttonizer.settings.clickedButton) {
         return 'You have unsaved data. Are you sure you want to leave?';
     }

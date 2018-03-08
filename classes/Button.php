@@ -72,7 +72,7 @@ class Button
     private function setup()
     {
         // Timezone
-        date_default_timezone_set( ( get_option( 'timezone_string' ) != '' ? get_option( 'timezone_string' ) : "Europe/Amsterdam" ) );
+        //        date_default_timezone_set(get_option('timezone_string') != '' ? get_option('timezone_string') : "Europe/Amsterdam");
         // Get options
         $this->aButtons = (array) get_option( 'buttonizer_buttons' );
         $this->pageCategories = (array) get_option( 'buttonizer_page_categories' );
@@ -181,9 +181,15 @@ class Button
             if ( 'mail' == $sButtonAction ) {
                 $sButtonActionLink = 'mailto:' . $sButtonActionLink;
             } else {
+                
                 if ( 'backtotop' == $sButtonAction ) {
                     $sButtonActionLink = "javascript: window.scroll({top: 0, left: 0, behavior: 'smooth' });";
+                } else {
+                    if ( 'gobackpage' == $sButtonAction ) {
+                        $sButtonActionLink = "javascript: window.history.back(); ";
+                    }
                 }
+            
             }
         
         }
@@ -197,21 +203,19 @@ class Button
         }
         
         $sButtonClasses = 'is_extra bt_' . $this->iAmountOfButtons;
-        // Show label on hover
-        //        if(isset($this->aButtons['button_' . $bNmbr . '_show_label_on_hover']) && $this->aButtons['button_' . $bNmbr . '_show_label_on_hover'] == '1') {
-        //            $sButtonClasses .= ' show_on_hover';
-        //        }
+        // Show label on hover (per button)
+        $showOnHover = ( isset( $this->aButtons['button_' . $bNmbr . '_show_label_on_hover'] ) ? $this->aButtons['button_' . $bNmbr . '_show_label_on_hover'] : '' );
         
-        if ( $this->aButtons['button_' . $bNmbr . '_show_label_on_hover'] == 'showOnHover' ) {
+        if ( $showOnHover == 'showOnHover' ) {
             $sButtonClasses .= ' show_on_hover';
         } else {
             
-            if ( $this->aButtons['button_' . $bNmbr . '_show_label_on_hover'] == 'showOnHoverDesktop' ) {
+            if ( $showOnHover == 'showOnHoverDesktop' ) {
                 if ( $this->bIsMobile == false ) {
                     $sButtonClasses .= ' show_on_hover';
                 }
             } else {
-                if ( $this->aButtons['button_' . $bNmbr . '_show_label_on_hover'] == 'showOnHoverMobile' ) {
+                if ( $showOnHover == 'showOnHoverMobile' ) {
                     if ( $this->bIsMobile == true ) {
                         $sButtonClasses .= ' show_on_hover';
                     }
@@ -516,7 +520,14 @@ class Button
         }
         
         list( $sShadowColorRed, $sShadowColorGreen, $sShadowColorBlue ) = sscanf( $this->aSettings['button_unpushed'], "#%02x%02x%02x" );
-        $iconSize = ( isset( $this->aSettings['icon_size'] ) ? $this->aSettings['icon_size'] : 56 );
+        // Mobile button size vs Desktop button size
+        
+        if ( $this->bIsMobile ) {
+            $iconSize = ( isset( $this->aSettings['mobile_icon_size'] ) ? $this->aSettings['mobile_icon_size'] : 56 );
+        } else {
+            $iconSize = ( isset( $this->aSettings['icon_size'] ) ? $this->aSettings['icon_size'] : 56 );
+        }
+        
         echo  '
         <style>
             .buttonizer-button a:hover, 

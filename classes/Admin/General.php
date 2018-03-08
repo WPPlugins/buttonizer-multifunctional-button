@@ -109,6 +109,7 @@ class General
         $this->aSubPages['design'] .= $this->createFormField( 'Color button pushed', array( &$this, 'field_button_pushed' ) );
         $this->aSubPages['design'] .= $this->createFormField( 'Icon color', array( &$this, 'field_icon_color' ) );
         $this->aSubPages['design'] .= $this->createFormField( 'Button size<br/><br/><small>The default size of the button is 56px.</small>', array( &$this, 'field_icon_size' ) );
+        $this->aSubPages['design'] .= $this->createFormField( 'Button size mobile<br/><br/><small>Recommended is 56px (phones are small).</small>', array( &$this, 'field_icon_mobile_size' ) );
         $this->aSubPages['design'] .= '</tbody></table>';
         $this->aSubPages['design'] .= '<table class="form-table" style="margin-top: 0;"><tbody>';
         $this->aSubPages['design'] .= $this->createFormField( 'Main icon<br /><br /><small>This icon will appear in a button when you have multiple floating action buttons on one page. When you click on the icon the other floating action button will \'pop\' open​.</small>', array( &$this, 'field_icon_icon' ), 'intro-icon' );
@@ -303,8 +304,23 @@ class General
                     slider.oninput = function() {
                       output.innerHTML = this.value;
                     }
-                    </script>
-                ';
+                </script>';
+    }
+    
+    function field_icon_mobile_size()
+    {
+        $icon_size = ( isset( $this->aSavedData['mobile_icon_size'] ) ? $this->aSavedData['mobile_icon_size'] : '56' );
+        return '<input type="range" name="buttonizer_general_settings[mobile_icon_size]" value="' . $icon_size . '" id="mobile_icon_size" min="45" max="80" data-default-value="50" /> <br/>  
+                <p>Size: <span id="mobile_icon_size_output"></span>px</p> 
+                <script>
+                    var slider_mobile = document.getElementById("mobile_icon_size");
+                    var output_mobile = document.getElementById("mobile_icon_size_output");
+                    output_mobile.innerHTML = slider_mobile.value;
+                    
+                    slider_mobile.oninput = function() {
+                      output_mobile.innerHTML = this.value;
+                    }
+                </script>';
     }
     
     function field_icon_icon()
