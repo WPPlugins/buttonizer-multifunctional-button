@@ -4,7 +4,7 @@ Buy plugin: https://buttonizer.pro
 Tags: Conversion, action button, call, marketing, Social Sharing
 Requires at least: 4.2
 Tested up to: 4.9.4
-Stable tag: 1.4.2
+Stable tag: 1.4.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -121,6 +121,9 @@ And the beauty of all: All actions are hidden in one button. The moment a visito
 In fact the Buttonizer is an addiction to use. You&#39;re website visitors will interact as never before.
 
 == Changelog ==
+= 1.4.3 =
+Bug fix:
+- Button label problem fixed
 
 = 1.4.2 =
 Release date: 8 March 2018

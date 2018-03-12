@@ -77,10 +77,6 @@
     right: 0;
 }
 
-.buttonizer-button .buttonizer_head .text {
-    width: 100% !important
-}
-
 .buttonizer-button[label-style="mirrored"] a.buttonizer_head {
     left: 0;
     right: auto;
@@ -196,7 +192,7 @@
 
 .buttonizer-button[label-style="mirrored"] .buttonizer_head .text {
     left: 70px;
-    right: auto;
+    right: auto !important;
 }
 
 .buttonizer-button .share .text {
