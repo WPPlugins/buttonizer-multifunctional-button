@@ -104,14 +104,14 @@ function onButtonizerButtonLinkedin() {
 }
 
 function onButtonizerButtonEmail() {
-window.location.href = "mailto:?subject=" + document.title + "&body= Hey! Check out this link:" + document.location.href;
+window.location.href = "mailto:?subject=" + document.title + "&body= Hey! Check out this link: " + document.location.href;
 }
 
 // Next update, we promise! :)
 
-// function onButtonizerButtonWhatsapp() {
-//     window.location.href = "whatsapp:?text=Hey! I recoomend using Buttonizer!";
-// }
+function onButtonizerButtonWhatsapp() {
+    window.location.href = "whatsapp:?" + document.title + " Hey! Check out this link:" + document.location.href;
+}
 //
 // function onButtonizerButtonPinterest() {
 //     window.open('http://www.pinterest.com/pin/create/button/?url=/node'+ document.location.href +'&description='+ document.title, 'popupTwitter', 'width=610, height=480, resizable=0, toolbar=0, menubar=0, status=0, location=0, scrollbars=0'); return false;

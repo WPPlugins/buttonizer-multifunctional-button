@@ -363,7 +363,7 @@ class Buttons
          */
         $html = '<select name="buttonizer_buttons[' . $fieldName . ']" id="button_category"><option value="-5">Show on every page</option><option value="-4">Hide everywhere</option>';
         foreach ( $pageOrders as $id => $data ) {
-            if ( $pageKey == -1 ) {
+            if ( !isset( $data['title'] ) ) {
                 continue;
             }
             $html .= '<option value="' . $id . '"' . (( $id == $is_selected ? 'selected="selected"' : '' )) . '>' . $data['title'] . '</option>';
@@ -436,6 +436,13 @@ class Buttons
     {
         $fieldName = 'button_' . $iButtonId . '_url';
         $fieldValue = str_replace( '"', '\'', ( isset( $this->aSavedData[$fieldName] ) ? $this->aSavedData[$fieldName] : '' ) );
+        return '<input type="text" name="buttonizer_buttons[' . $fieldName . ']" id="' . $fieldName . '" value="' . $fieldValue . '" class="button_input" placeholder="" />';
+    }
+    
+    function buttonGetSocial( $iButtonId = 0 )
+    {
+        $fieldName = 'button_' . $iButtonId . '_social';
+        $fieldValue = ( isset( $this->aSavedData[$fieldName] ) ? $this->aSavedData[$fieldName] : '' );
         return '<input type="text" name="buttonizer_buttons[' . $fieldName . ']" id="' . $fieldName . '" value="' . $fieldValue . '" class="button_input" placeholder="" />';
     }
     

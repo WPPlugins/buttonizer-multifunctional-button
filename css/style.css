@@ -925,3 +925,29 @@ input[type=checkbox]:checked:before {
     border-color: #d6720e !important;
     border-bottom-width: 2px !important;
 }
+
+/* Free premium stuff */
+.buttonizer-fp-card{
+
+}
+
+
+.buttonizer-fp-card, .buttonizer {
+
+    box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+    transition: 0.3s;
+    width: 50%;
+    border-radius: 5px;
+    height: 560px;
+}
+
+.buttonizer-fp-card:hover{
+    box-shadow: 0 8px 16px 0 rgba(73,134,152,0.8);
+}
+
+.buttonizer-fp-text{
+    color: #498698;
+}
+.buttonizer-fp-footer{
+    text-align: center;
+}

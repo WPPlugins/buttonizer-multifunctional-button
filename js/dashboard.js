@@ -738,8 +738,11 @@ var buttonizer = {
 
             if(currentAction == 'backtotop') {
                 currentButtonInput.attr("disabled", "disabled");
-            }else if(currentAction == 'gobackpage'){
+            }else if(currentAction == 'gobackpage') {
                 currentButtonInput.attr("disabled", "disabled");
+
+            }else if(currentAction == 'socialsharing'){
+                currentButtonInput.attr("hidden", "hidden");
             } else {
                 currentButtonInput.removeAttr("disabled", "disabled");
             }

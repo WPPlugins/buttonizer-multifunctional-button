@@ -4,7 +4,7 @@ Buy plugin: https://buttonizer.pro
 Tags: Conversion, action button, call, marketing, Social Sharing
 Requires at least: 4.2
 Tested up to: 4.9.4
-Stable tag: 1.4.3
+Stable tag: 1.4.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -121,6 +121,15 @@ And the beauty of all: All actions are hidden in one button. The moment a visito
 In fact the Buttonizer is an addiction to use. You&#39;re website visitors will interact as never before.
 
 == Changelog ==
+= 1.4.4 =
+New to Buttonizer:
+- Whatsapp sharing is added for mobile users! Check out the 'Social sharing buttons'!
+- Earn free premium! Update Buttonizer and check out the 'Free premium' page for more information :)
+
+Bug fix:
+- Fixed label-hovering PHP Notice.
+- Small bug fixes
+
 = 1.4.3 =
 Bug fix:
 - Button label problem fixed
