@@ -120,7 +120,7 @@ class Buttons
     						<td></td>
     						<td></td>
     					</tr>
-    					<tr>
+    					<tr style="vertical-align: top;">
     						<td width="50%">
     							<label for="button_text" class="label-top">
     								<span class="info-class"><i class="fa fa-info-circle"></i> <span>This is for internal use only.<br /><br />When using Google Analytics, this will be the title of the event when clicking this button.</span></span>
@@ -181,12 +181,18 @@ class Buttons
 
                                 <table width="100%" class="settings-row-type">
                                     <tr>
+                                        <!-- Button action set -->
                                         <td width="200"><?php 
         echo  $this->buttonGetType( $iButtonId ) ;
         ?></td>
                                         <td>
+                                            <!-- Button input set -->
+
                                             <?php 
         echo  $this->buttonGetUrl( $iButtonId ) ;
+        ?>
+                                            <?php 
+        echo  $this->buttonGetSocial( $iButtonId ) ;
         ?>
 
                                             <div class="input_error" style="display: none;"></div>
@@ -329,11 +335,13 @@ class Buttons
     function buttonGetIcon( $iButtonId = 0 )
     {
         return $this->oIconManager->generator( [
-            'icon'            => ( isset( $this->aSavedData['button_' . $iButtonId . '_icon'] ) ? $this->aSavedData['button_' . $iButtonId . '_icon'] : '' ),
-            'icon_fieldname'  => 'buttonizer_buttons[button_' . $iButtonId . '_icon]',
-            'image'           => ( isset( $this->aSavedData['button_' . $iButtonId . '_image'] ) ? $this->aSavedData['button_' . $iButtonId . '_image'] : '' ),
-            'image_fieldname' => 'buttonizer_buttons[button_' . $iButtonId . '_image]',
-            'choose_type'     => true,
+            'icon'                         => ( isset( $this->aSavedData['button_' . $iButtonId . '_icon'] ) ? $this->aSavedData['button_' . $iButtonId . '_icon'] : '' ),
+            'icon_fieldname'               => 'buttonizer_buttons[button_' . $iButtonId . '_icon]',
+            'image'                        => ( isset( $this->aSavedData['button_' . $iButtonId . '_image'] ) ? $this->aSavedData['button_' . $iButtonId . '_image'] : '' ),
+            'image_fieldname'              => 'buttonizer_buttons[button_' . $iButtonId . '_image]',
+            'choose_type'                  => true,
+            'show_is_background'           => ( isset( $this->aSavedData['button_' . $iButtonId . '_image_background'] ) ? $this->aSavedData['button_' . $iButtonId . '_image_background'] : '' ),
+            'show_is_background_fieldname' => 'buttonizer_buttons[button_' . $iButtonId . '_image_background]',
         ] );
     }
     
@@ -413,11 +421,12 @@ class Buttons
     function buttonGetType( $iButtonId = 0 )
     {
         $aTypes = [
-            'url'        => 'Website URL',
-            'phone'      => 'Phone number',
-            'mail'       => 'E-mail',
-            'backtotop'  => 'Back to top',
-            'gobackpage' => 'Go back one page',
+            'url'           => 'Website URL',
+            'phone'         => 'Phone number',
+            'mail'          => 'E-mail',
+            'backtotop'     => 'Back to top',
+            'gobackpage'    => 'Go back one page',
+            'socialsharing' => 'Social Sharing',
         ];
         $aTypes = array_merge( $aTypes, [
             'disabled_whatsapp'   => 'Open whatsapp (phone number) - PRO ONLY',
@@ -432,6 +441,7 @@ class Buttons
         return $html . '</select>';
     }
     
+    //Getting the button input
     function buttonGetUrl( $iButtonId = 0 )
     {
         $fieldName = 'button_' . $iButtonId . '_url';
@@ -442,8 +452,19 @@ class Buttons
     function buttonGetSocial( $iButtonId = 0 )
     {
         $fieldName = 'button_' . $iButtonId . '_social';
+        $aSocials = [
+            'facebook' => "Share on Facebook",
+            'twitter'  => "Share on Twitter",
+            'whatsapp' => "Share on Whatsapp",
+            'linkedin' => "Share on Linkedin",
+            'mail'     => "Share on email",
+        ];
         $fieldValue = ( isset( $this->aSavedData[$fieldName] ) ? $this->aSavedData[$fieldName] : '' );
-        return '<input type="text" name="buttonizer_buttons[' . $fieldName . ']" id="' . $fieldName . '" value="' . $fieldValue . '" class="button_input" placeholder="" />';
+        $html = '<select name="buttonizer_buttons[' . $fieldName . ']" id="" class="social_input" style="display:none;">';
+        foreach ( $aSocials as $sSocial => $sTitle ) {
+            $html .= '<option value="' . str_replace( 'disabled_', '', $sSocial ) . '"' . (( $sSocial == $fieldValue ? 'selected="selected"' : '' )) . '  ' . (( strpos( $sSocial, 'disabled_' ) !== false > 0 ? 'disabled' : '' )) . '>' . $sTitle . '</option>';
+        }
+        return $html . '</select>';
     }
     
     /**
@@ -511,4 +532,39 @@ class Buttons
         return '<span class="buttonizer-pro-feature buttonizer-click-to-pro">PRO</span>';
     }
 
+}
+// Share page
+function field_share_facebook()
+{
+    $share_facebook = ( isset( $this->aSavedData['share_facebook'] ) ? $this->aSavedData['share_facebook'] : '' );
+    $share_facebook_text = ( isset( $this->aSavedData['share_facebook_text'] ) ? $this->aSavedData['share_facebook_text'] : 'Share this on Facebook' );
+    return '<span class="before-input"><option name="buttonizer_general_settings[share_facebook]" value="1" ' . (( $share_facebook == '1' ? 'checked="checked"' : '' )) . ' class="socialSharingCheckbox" onchange="checkSelection()"/></span> <input type="text" name="buttonizer_general_settings[share_facebook_text]" value="' . $share_facebook_text . '" class="before-input-padding" placeholder="Share this on Facebook" />';
+}
+
+function field_share_linkedin()
+{
+    $share_linkedin = ( isset( $this->aSavedData['share_linkedin'] ) ? $this->aSavedData['share_linkedin'] : '' );
+    $share_linkedin_text = ( isset( $this->aSavedData['share_linkedin_text'] ) ? $this->aSavedData['share_linkedin_text'] : 'Share this on LinkedIn' );
+    return '<span class="before-input"><option name="buttonizer_general_settings[share_linkedin]" value="1" ' . (( $share_linkedin == '1' ? 'checked="checked"' : '' )) . ' class="socialSharingCheckbox" onchange="checkSelection()"/></span> <input type="text" name="buttonizer_general_settings[share_linkedin_text]" value="' . $share_linkedin_text . '" class="before-input-padding" placeholder="Share this on LinkedIn" />';
+}
+
+function field_share_twitter()
+{
+    $share_twitter = ( isset( $this->aSavedData['share_twitter'] ) ? $this->aSavedData['share_twitter'] : '' );
+    $share_twitter_text = ( isset( $this->aSavedData['share_twitter_text'] ) ? $this->aSavedData['share_twitter_text'] : 'Share this on Twitter' );
+    return '<span class="before-input"><option name="buttonizer_general_settings[share_twitter]" value="1" ' . (( $share_twitter == '1' ? 'checked="checked"' : '' )) . ' class="socialSharingCheckbox" onchange="checkSelection()"/></span> <input type="text" name="buttonizer_general_settings[share_twitter_text]" value="' . $share_twitter_text . '" class="before-input-padding" placeholder="Share this on Twitter" />';
+}
+
+function field_share_email()
+{
+    $share_email = ( isset( $this->aSavedData['share_email'] ) ? $this->aSavedData['share_email'] : '' );
+    $share_email_text = ( isset( $this->aSavedData['share_email_text'] ) ? $this->aSavedData['share_email_text'] : 'Share this on Email' );
+    return '<span class="before-input"><option name="buttonizer_general_settings[share_email]" value="1" ' . (( $share_email == '1' ? 'checked="checked"' : '' )) . ' class="socialSharingCheckbox" onchange="checkSelection()"/></span> <input type="text" name="buttonizer_general_settings[share_email_text]" value="' . $share_email_text . '" class="before-input-padding" placeholder="Share this on Email" />';
+}
+
+function field_share_whatsapp()
+{
+    $share_whatsapp = ( isset( $this->aSavedData['share_whatsapp'] ) ? $this->aSavedData['share_whatsapp'] : '' );
+    $share_whatsapp_text = ( isset( $this->aSavedData['share_whatsapp_text'] ) ? $this->aSavedData['share_whatsapp_text'] : 'Share this on Whatsapp' );
+    return '<span class="before-input"><option name="buttonizer_general_settings[share_whatsapp]" value="1" ' . (( $share_whatsapp == '1' ? 'checked="checked"' : '' )) . ' class="socialSharingCheckbox" onchange="checkSelection()"/></span> <input type="text" name="buttonizer_general_settings[share_whatsapp_text]" value="' . $share_whatsapp_text . '" class="before-input-padding" placeholder="Share this on Whatsapp" />';
 }

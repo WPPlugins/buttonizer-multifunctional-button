@@ -31,6 +31,7 @@ var buttonizer = {
         jQuery('#button_unpushed').wpColorPicker();
         jQuery('#button_pushed').wpColorPicker();
         jQuery('#icon_color').wpColorPicker();
+        jQuery('.icon_label_color').wpColorPicker();
 
         jQuery(".savebutton").each(function() {
             jQuery(this).click(buttonizer.saveAnimation);
@@ -94,7 +95,7 @@ var buttonizer = {
 
         buttonizer.loadPageCategorie();
 
-        if(!jQuery(".button-row").hasClass("is_category")) {
+        if(document.getElementById("button-rows") != null) {
             buttonizer.addSortable();
         }
     },
@@ -112,6 +113,7 @@ var buttonizer = {
             '<div class="color-buttonizer-orange buttonizer-pro-checklist"><i class="fa fa-check"></i> Show on scroll</div>' +
             '<div class="color-buttonizer-blue buttonizer-pro-checklist"><i class="fa fa-check"></i> Show on timeout</div>' +
             '<div class="color-buttonizer-orange buttonizer-pro-checklist"><i class="fa fa-check"></i> Custom class names</div>' +
+            '<div class="color-buttonizer-blue buttonizer-pro-checklist"><i class="fa fa-check"></i> Change the label background and color</div>' +
             '<br />' +
             '<p class="color-buttonizer text-right"><b>Do you <span><i class="fa fa-heart"></i></span> these features?</b></p>',
             confirmText: 'Upgrade',
@@ -703,6 +705,7 @@ var buttonizer = {
     buttonTypeHandler: function(rowObj) {
         var currentButtonType = rowObj.find(".button_action");
         var currentButtonInput = rowObj.find(".button_input");
+        var currentSocialInput = rowObj.find(".social_input");
         var newTab = rowObj.find(".setting-new-tab");
 
         var isInitializing = true;
@@ -725,6 +728,7 @@ var buttonizer = {
         });
 
         currentButtonInput.change(checkInput);
+        currentSocialInput.change(checkInput);
 
         //
         // Checkbox validation
@@ -737,15 +741,24 @@ var buttonizer = {
             var currentValueText = currentButtonInput.val();
 
             if(currentAction == 'backtotop') {
+                currentButtonInput.removeAttr("hidden", "hidden");
                 currentButtonInput.attr("disabled", "disabled");
+                currentSocialInput.hide();
             }else if(currentAction == 'gobackpage') {
+                currentButtonInput.attr("hidden", "hidden");
                 currentButtonInput.attr("disabled", "disabled");
+                currentSocialInput.hide();
 
             }else if(currentAction == 'socialsharing'){
                 currentButtonInput.attr("hidden", "hidden");
+                currentSocialInput.show();
+
             } else {
+                currentButtonInput.removeAttr("hidden", "hidden");
                 currentButtonInput.removeAttr("disabled", "disabled");
-            }
+                currentSocialInput.hide();
+
+}
 
             // if(!isInitializing && currentValueText == '') {
             //     isInitializing = false;
@@ -759,6 +772,12 @@ var buttonizer = {
                 newTab.hide();
             }
 
+            if(currentAction === "socialsharing"){
+                rowObj.find(".input_error").hide();
+                rowObj.find(".extra_info").hide();
+                return;
+            }
+
             if(!isInitializing && currentAction == 'url' && currentValueText == '#') {
                 inputError = true;
                 rowObj.find(".input_error").html('<p>You only have #... That doesn\'t open anything...</p>');
@@ -766,7 +785,7 @@ var buttonizer = {
                 inputError = true;
                 rowObj.find(".input_error").html('<p>This looks like an invalid URL. The button may not work as expected.</p><p>&nbsp;</p><p>Do you miss <b>http://</b> or <b>https://</b>? A space somewhere on the wrong place?</p>');
             }
-
+1
             if((currentAction == 'phone' || currentAction == 'whatsapp') && !/^(?=.*\d)[\d ]+$/.test(currentValueText)) {
                 inputError = true;
                 rowObj.find(".input_error").html('Invalid phone number. Please use only the number format. Omit any zeroes, brackets or dashes when adding the phone number in international format.');
@@ -779,6 +798,7 @@ var buttonizer = {
 
             
 /* Premium Code Stripped by Freemius */
+
 
 
             if(!isInitializing && currentValueText == '') {

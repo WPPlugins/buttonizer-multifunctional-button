@@ -167,7 +167,9 @@ class Button
         $linkNewTab = ( isset( $this->aButtons['button_' . $bNmbr . '_url_newtab'] ) ? 'target="_blank"' : '' );
         $hideLabel = ( isset( $this->aButtons['button_' . $bNmbr . '_hide_label'] ) ? $this->aButtons['button_' . $bNmbr . '_hide_label'] : '' );
         $sButtonAction = ( isset( $this->aButtons['button_' . $bNmbr . '_action'] ) ? $this->aButtons['button_' . $bNmbr . '_action'] : '' );
-        $sButtonActionLink = addslashes( ( isset( $this->aButtons['button_' . $bNmbr . '_url'] ) ? $this->aButtons['button_' . $bNmbr . '_url'] : '' ) );
+        $sButtonActionLink = str_replace( '"', "'", ( isset( $this->aButtons['button_' . $bNmbr . '_url'] ) ? $this->aButtons['button_' . $bNmbr . '_url'] : '' ) );
+        $buttonStyle = "";
+        $buttonOnClick = "";
         
         if ( 'phone' == $sButtonAction || $buttonIsPhone ) {
             $sButtonActionLink = 'tel:' . str_replace( [
@@ -185,9 +187,46 @@ class Button
                 if ( 'backtotop' == $sButtonAction ) {
                     $sButtonActionLink = "javascript: window.scroll({top: 0, left: 0, behavior: 'smooth' });";
                 } else {
+                    
                     if ( 'gobackpage' == $sButtonAction ) {
                         $sButtonActionLink = "javascript: window.history.back(); ";
+                    } else {
+                        
+                        if ( 'socialsharing' == $sButtonAction ) {
+                            $socialData = ( isset( $this->aButtons['button_' . $bNmbr . '_social'] ) ? $this->aButtons['button_' . $bNmbr . '_social'] : 'twitter' );
+                            $sButtonActionLink = "javascript:void(0)";
+                            //Share options, action buttons
+                            
+                            if ( 'whatsapp' == $socialData ) {
+                                $buttonOnClick = "onButtonizerClickEvent('Whatsapp share click'); onButtonizerButtonWhatsapp()";
+                            } else {
+                                
+                                if ( 'mail' == $socialData ) {
+                                    $buttonOnClick = "onButtonizerClickEvent('Email share click'); onButtonizerButtonEmail()";
+                                } else {
+                                    
+                                    if ( 'linkedin' == $socialData ) {
+                                        $buttonOnClick = "onButtonizerClickEvent('Linkedin share click'); onButtonizerButtonLinkedin()";
+                                    } else {
+                                        
+                                        if ( 'facebook' == $socialData ) {
+                                            $buttonOnClick = "onButtonizerClickEvent('Facebook share click'); onButtonizerButtonFacebook()";
+                                        } else {
+                                            if ( 'twitter' == $socialData ) {
+                                                $buttonOnClick = "onButtonizerClickEvent('Twitter share click'); onButtonizerButtonTwitter()";
+                                            }
+                                        }
+                                    
+                                    }
+                                
+                                }
+                            
+                            }
+                        
+                        }
+                    
                     }
+                
                 }
             
             }
@@ -199,7 +238,14 @@ class Button
         if ( !isset( $this->aButtons['button_' . $bNmbr . '_image'] ) || empty($this->aButtons['button_' . $bNmbr . '_image']) ) {
             $sButtonIcon = '<i class="fa ' . (( isset( $this->aButtons['button_' . $bNmbr . '_icon'] ) ? $this->aButtons['button_' . $bNmbr . '_icon'] : 'plus' )) . '"></i>';
         } else {
-            $sButtonIcon = '<img src="' . $this->aButtons['button_' . $bNmbr . '_image'] . '" style="width: ' . (( count( $this->aButtons ) > 1 ? '25px' : '32px' )) . '; vertical-align: middle;" />';
+            
+            if ( isset( $this->aButtons['button_' . $bNmbr . '_image_background'] ) && $this->aButtons['button_' . $bNmbr . '_image_background'] == '1' ) {
+                $sButtonIcon = "";
+                $buttonStyle = "background-image: url('" . $this->aButtons['button_' . $bNmbr . '_image'] . "'); background-size: cover; background-position: center;";
+            } else {
+                $sButtonIcon = '<img src="' . $this->aButtons['button_' . $bNmbr . '_image'] . '" style="width: ' . (( count( $this->aButtons ) > 1 ? '25px' : '32px' )) . '; vertical-align: middle;" />';
+            }
+        
         }
         
         $sButtonClasses = 'is_extra bt_' . $this->iAmountOfButtons;
@@ -241,7 +287,7 @@ class Button
                 color: ' . $this->aButtons['button_' . $bNmbr . '_colors_icon'] . ';
             } ';
         }
-        return '<a href="' . $sButtonActionLink . '" class="' . $sButtonClasses . ' is_btzn_btn buttonizer_' . $bNmbr . '" ' . $linkNewTab . ' onclick="onButtonizerClickEvent(\'' . $buttonTitle . '\')">' . (( $buttonText != "" ? '<div class="text"' . (( $hideLabel == '1' ? 'style="display: none;"' : '' )) . '><div>' . $buttonText . '</div></div>' : '' )) . $sButtonIcon . '</a>';
+        return '<a href="' . $sButtonActionLink . '" class="' . $sButtonClasses . ' is_btzn_btn buttonizer_' . $bNmbr . '" ' . $linkNewTab . ' onclick="onButtonizerClickEvent(\'' . $buttonTitle . '\'); ' . $buttonOnClick . '" style="' . $buttonStyle . '">' . (( $buttonText != "" ? '<div class="text"' . (( $hideLabel == '1' ? 'style="display: none;"' : '' )) . '><div>' . $buttonText . '</div></div>' : '' )) . $sButtonIcon . '</a>';
         // Thanks, end
     }
     
@@ -565,6 +611,11 @@ class Button
             .buttonizer-button[label-style="default"] a.is_extra.share  {
                 margin-top: -' . ($iconSize - 56) / 2 . 'px;
                 margin-left: -' . ($iconSize - 56) . 'px !important;
+            }
+            
+            .buttonizer-button a .text{
+                background-color: ' . $this->aSettings['label_color'] . ';
+                color:  ' . $this->aSettings['label_text-color'] . ';
             }
             
             

@@ -110,7 +110,7 @@ window.location.href = "mailto:?subject=" + document.title + "&body= Hey! Check 
 // Next update, we promise! :)
 
 function onButtonizerButtonWhatsapp() {
-    window.location.href = "whatsapp:?" + document.title + " Hey! Check out this link:" + document.location.href;
+    window.open("https://api.whatsapp.com/send?text=" + encodeURI(document.title + " Hey! Check out this link:" + document.location.href));
 }
 //
 // function onButtonizerButtonPinterest() {

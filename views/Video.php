@@ -3,7 +3,7 @@
     <tr>
         <td>
             <h2>Need help? Want a pop-up for Buttonizer? </h2>
-            <p> Here you can find video explainations! <!-- and otherwise ask Japper, he knows --></p>
+            <p> Here you can find video explanations! <!-- and otherwise ask Japper, he knows --></p>
         </td>
     </tr>
 </table>

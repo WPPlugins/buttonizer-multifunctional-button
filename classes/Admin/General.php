@@ -114,6 +114,8 @@ class General
         $this->aSubPages['design'] .= '<table class="form-table" style="margin-top: 0;"><tbody>';
         $this->aSubPages['design'] .= $this->createFormField( 'Main icon<br /><br /><small>This icon will appear in a button when you have multiple floating action buttons on one page. When you click on the icon the other floating action button will \'pop\' open​.</small>', array( &$this, 'field_icon_icon' ), 'intro-icon' );
         $this->aSubPages['design'] .= $this->createFormField( 'Main label<br /><br /><small>This label will apear next to the \'main button\' when you have multiple floating action buttons on one page.</small>', array( &$this, 'field_icon_label' ), 'intro-label' );
+        $this->aSubPages['design'] .= $this->createFormField( 'Label color<br /><br /><small>This is the color for the label that will apear next to the main button</small>', array( &$this, 'field_icon_label_color' ), 'intro-label' );
+        $this->aSubPages['design'] .= $this->createFormField( 'Label text color<br /><br /><small>This is the color of the text for the label</small>', array( &$this, 'field_icon_label_text_color' ), 'intro-label' );
         $this->aSubPages['design'] .= $this->createFormField( 'Main label settings<br /><br /><small>With the label settings you can show the label on hover, or always show the label</small>', array( &$this, 'field_label_show_on_hover' ) );
         $this->aSubPages['design'] .= '</tbody></table>';
     }
@@ -336,6 +338,16 @@ class General
     {
         $icon_label = ( isset( $this->aSavedData['icon_label'] ) ? $this->aSavedData['icon_label'] : '' );
         return '<input type="text" name="buttonizer_general_settings[icon_label]" value="' . $icon_label . '" placeholder="Fill in some text" />';
+    }
+    
+    function field_icon_label_color()
+    {
+        return '<div class="wp-picker-container"><a tabindex="0" class="wp-color-result" title="PRO feature" style="background-color: #4e4c4c;"></a></div> <span class="buttonizer-pro-feature" style="vertical-align: top;">PRO</span></div>';
+    }
+    
+    function field_icon_label_text_color()
+    {
+        return '<div class="wp-picker-container"><a class="wp-color-result" title="PRO feature" style="background-color: #ffffff;"></a></div> <span class="buttonizer-pro-feature" style="vertical-align: top;">PRO</span></div>';
     }
     
     /**

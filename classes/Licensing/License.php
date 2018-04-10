@@ -33,19 +33,20 @@ class License
             // We are paid so we can maintain the plugin
             // If you don't want to pay for the plugin, you can allways use the
             $this->oButtonizer = fs_dynamic_init( array(
-                'id'             => '1219',
-                'slug'           => 'buttonizer-floating-action-button',
-                'type'           => 'plugin',
-                'public_key'     => 'pk_fcd360d9c82b90a5e874e651ad733',
-                'is_premium'     => false,
-                'has_addons'     => false,
-                'has_paid_plans' => true,
-                'menu'           => array(
+                'id'              => '1219',
+                'slug'            => 'buttonizer-floating-action-button',
+                'type'            => 'plugin',
+                'public_key'      => 'pk_fcd360d9c82b90a5e874e651ad733',
+                'is_premium'      => false,
+                'has_addons'      => false,
+                'has_paid_plans'  => true,
+                'has_affiliation' => 'all',
+                'menu'            => array(
                 'first-path' => 'admin.php?page=Buttonizer&welcome-splash=true',
                 'slug'       => 'Buttonizer',
                 'support'    => false,
             ),
-                'is_live'        => true,
+                'is_live'         => true,
             ) );
         }
         

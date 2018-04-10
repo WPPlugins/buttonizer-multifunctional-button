@@ -34,6 +34,9 @@ class IconManager
         if ( !isset( $aData['image'] ) || !isset( $aData['icon'] ) || !isset( $aData['image_fieldname'] ) || !isset( $aData['icon_fieldname'] ) ) {
             return 'Invalid.';
         }
+        if ( !isset( $aData['show_is_background'] ) ) {
+            $aData['show_is_background'] = false;
+        }
         $p = $this->generator_start( $aData );
         return $p;
     }
