@@ -4,7 +4,7 @@ Buy plugin: https://buttonizer.pro
 Tags: Conversion, action button, call, marketing, Social Sharing
 Requires at least: 4.2
 Tested up to: 4.9.4
-Stable tag: 1.4.5
+Stable tag: 1.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -121,6 +121,18 @@ And the beauty of all: All actions are hidden in one button. The moment a visito
 In fact the Buttonizer is an addiction to use. You&#39;re website visitors will interact as never before.
 
 == Changelog ==
+= 1.5 =
+Release date: 19 April 2018
+
+We've added duplicate buttons! Oh, and we have changed the name of 'Page categories' to 'Page rules'.
+
+New features:
+- Duplicate buttons
+
+Bug fixes:
+- Button order
+- Serval PHP notices
+
 = 1.4.5 =
 Release date: 10 April 2018
 

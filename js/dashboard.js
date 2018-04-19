@@ -158,6 +158,16 @@ var buttonizer = {
     iconImageHandler: function(currentContainer) {
         var type = currentContainer.data("type");
 
+        // Init
+        if(currentContainer.find(".image-background-checkbox").is(":checked")) {
+            currentContainer.find('.button-preview').css({
+                'background-image': "url('"+ currentContainer.find(".field_image_data").val() +"')",
+                'background-size': 'cover',
+                'background-position': 'center center'
+            });
+            currentContainer.find('.button-preview img').hide();
+        }
+
         // Chooser
         currentContainer.find(".placeholder-choose a").click(function() {
             if(type == 'image') {
@@ -188,9 +198,41 @@ var buttonizer = {
                 currentContainer.find('.button-preview img').attr( 'src', attachment.url).show();
                 currentContainer.find(".button-preview").show();
 
-                currentContainer.find('input').val(attachment.url);
+                currentContainer.find('.field_image_data').val(attachment.url);
+
+                if(currentContainer.find(".image-background-checkbox").is(":checked")) {
+                    currentContainer.find('.button-preview').css({
+                        'background-image': "url('"+ attachment.url +"')",
+                        'background-size': 'cover',
+                        'background-position': 'center center'
+                    });
+                    currentContainer.find('.button-preview img').hide();
+                }
             })
             .open();
+        });
+
+        // Insert image and icon type
+        currentContainer.find(".image-background-checkbox").click(function(e) {
+            var attachment = currentContainer.find(".field_image_data").val();
+
+            console.log(attachment);
+
+            if(!jQuery(this).is(":checked")) {
+                currentContainer.find('img').attr('src', attachment).show();
+
+                currentContainer.find('.button-preview').css({
+                    'background-image': "",
+                    'background-size': 'cover'
+                });
+            }else{
+                currentContainer.find('img').hide();
+                currentContainer.find('.button-preview').css({
+                    'background-image': "url('"+ attachment +"')",
+                    'background-size': 'cover',
+                    'background-position': 'center center'
+                });
+            }
         });
     },
 
@@ -535,7 +577,7 @@ var buttonizer = {
         jQuery("#btn_row_" + rowId + " .row-info .must-save-button").show();
     },
 
-    addRow: function() {
+    addRow: function(copyButton) {
         if(jQuery("#new-button").hasClass('disabled')) {
             return;
         }
@@ -546,15 +588,21 @@ var buttonizer = {
         var isCategory = jQuery(".button-row[button-id=-1]").hasClass("is_category");
 
         jQuery("#new-button").attr('disabled', 'disabled').addClass('disabled');
-        var defaultRow = jQuery(".button-row[button-id=-1]").html();
+
+        var defaultRow = "";
+        if(!copyButton) {
+            defaultRow = jQuery(".button-row[button-id=-1]").html();
+        }else{
+            defaultRow = jQuery(".button-row[button-id="+ copyButton +"]").html();
+        }
         var numberOfButtons = jQuery(".button-row").length - (isCategory ? 1 : 0);
 
         numberOfButtons = Math.floor(Date.now() / 1000);
         numberOfButtons = numberOfButtons + "-" + Math.floor((Math.random() * 999) + 100);
         numberOfButtons = numberOfButtons.replace('-', '');
 
-        var newData = defaultRow.replace('/-1/g', numberOfButtons);
-        newData = newData.replace('-1', numberOfButtons);
+        var newData = defaultRow.replace('/'+ copyButton +'/g', numberOfButtons);
+        newData = newData.replace(copyButton, numberOfButtons);
 
         jQuery("#button-rows, #page-categories").append((!isCategory ? '<li>' : '') + '<div class="button-row ' + (isCategory ? 'is_category' : '') + '" id="btn_row_'+ numberOfButtons +'" button-id="'+ numberOfButtons +'">' + newData + '</div>' + (!isCategory ? '</li>' : ''));
 
@@ -579,24 +627,19 @@ var buttonizer = {
 
         buttonizer.setTimouts.b = setTimeout(function() {
             buttonizer.initButtons();
-            if(!isCategory) {
-                buttonizer.updateRowInputNames(numberOfButtons);
-                jQuery("#btn_row_"+ numberOfButtons).addClass('opened');
-                jQuery("#btn_row_"+ numberOfButtons + " input.button_title").focus();
-            }else{
-                console.log("Initialize new page category");
-                jQuery("#btn_row_"+ numberOfButtons + " #categoryIsUsed").val(numberOfButtons);
-                jQuery("#btn_row_"+ numberOfButtons + " #categoryIsUsed").attr("name", buttonizer.settings.wpCategorySaveKey + '[categorieOrder][]');
-                jQuery("#btn_row_"+ numberOfButtons + " .delete-button").attr("href", "javascript:buttonizer.removeRow("+ numberOfButtons +")");
-                jQuery("#btn_row_"+ numberOfButtons + " .button_title").attr("name", buttonizer.settings.wpCategorySaveKey + "[category_"+ numberOfButtons +"_title]").val('New page category ' + (jQuery(".button-row").length - 1));
-                jQuery("#btn_row_"+ numberOfButtons + " .row-title").html("New page category " + (jQuery(".button-row").length - 1));
-            }
+            buttonizer.updateRowInputNames(numberOfButtons);
+            jQuery("#btn_row_"+ numberOfButtons).addClass('opened');
+            jQuery("#btn_row_"+ numberOfButtons + " input.button_title").focus();
             buttonizer.faInit();
             buttonizer.loadPageCategorie();
             jQuery("#new-button").removeAttr('disabled').removeClass('disabled');
 
             jQuery("#btn_row_"+ numberOfButtons + " .savebutton").show();
         }, 400);
+    },
+
+    copyRow: function(id) {
+        this.addRow(id);
     },
 
     updateRowInputNames: function(buttonId) {
@@ -636,35 +679,35 @@ var buttonizer = {
             .attr("name", buttonizer.settings.wpButtonSaveKey + "[button_"+ buttonId +"_show_on_phone]")
             .attr("id", "button_"+ buttonId +"_show_on_phone");
 
-        jQuery("label[for='button_"+ -1 +"_show_on_phone']").attr("for", "button_"+ buttonId +"_show_on_phone");
+        jQuery("label[for='button_"+ buttonId +"_show_on_phone']").attr("for", "button_"+ buttonId +"_show_on_phone");
 
         // Show on desktop
         jQuery("#btn_row_"+ buttonId + " .button_showondesktop")
             .attr("name", buttonizer.settings.wpButtonSaveKey + "[button_"+ buttonId +"_show_on_desktop]")
             .attr("id", "button_"+ buttonId +"_show_on_desktop");
 
-        jQuery("label[for='button_"+ -1 +"_show_on_desktop']").attr("for", "button_"+ buttonId +"_show_on_desktop");
+        jQuery("label[for='button_"+ buttonId +"_show_on_desktop']").attr("for", "button_"+ buttonId +"_show_on_desktop");
 
         // Url
         jQuery("#btn_row_"+ buttonId + " .button_isurl")
             .attr("name", buttonizer.settings.wpButtonSaveKey + "[button_"+ buttonId +"_url]")
             .attr("id", "button_"+ buttonId +"_url");
 
-        jQuery("label[for='button_"+ -1 +"_url']").attr("for", "button_"+ buttonId +"_url");
+        jQuery("label[for='button_"+ buttonId +"_url']").attr("for", "button_"+ buttonId +"_url");
 
         // Is phone buttonId
         jQuery("#btn_row_"+ buttonId + " .button_isphonenumber")
             .attr("name", buttonizer.settings.wpButtonSaveKey + "[button_"+ buttonId +"_is_phonenumber]")
             .attr("id", "button_"+ buttonId +"_is_phonenumber");
 
-        jQuery("label[for='button_"+ -1 +"_is_phonenumber']").attr("for", "button_"+ buttonId +"_is_phonenumber");
+        jQuery("label[for='button_"+ buttonId +"_is_phonenumber']").attr("for", "button_"+ buttonId +"_is_phonenumber");
 
         // New tab
         jQuery("#btn_row_"+ buttonId + " .button_isnewtab")
             .attr("name", buttonizer.settings.wpButtonSaveKey + "[button_"+ buttonId +"_url_newtab]")
             .attr("id", "button_"+ buttonId +"_url_newtab");
 
-        jQuery("label[for='button_"+ -1 +"_url_newtab']").attr("for", "button_"+ buttonId +"_url_newtab");
+        jQuery("label[for='button_"+ buttonId +"_url_newtab']").attr("for", "button_"+ buttonId +"_url_newtab");
 
 
         // Show only on opening hours
@@ -672,27 +715,35 @@ var buttonizer = {
             .attr("name", buttonizer.settings.wpButtonSaveKey + "[button_"+ buttonId +"_show_when_opened]")
             .attr("id", "button_"+ buttonId +"_show_when_opened");
 
-        jQuery("label[for='button_"+ -1 +"_show_when_opened']").attr("for", "button_"+ buttonId +"_show_when_opened");
+        jQuery("label[for='button_"+ buttonId +"_show_when_opened']").attr("for", "button_"+ buttonId +"_show_when_opened");
 
         // Show only on opening hours
         jQuery("#btn_row_"+ buttonId + " .button_showlabelonhover")
             .attr("name", buttonizer.settings.wpButtonSaveKey + "[button_"+ buttonId +"_show_label_on_hover]")
             .attr("id", "button_"+ buttonId +"_show_label_on_hover");
 
-        jQuery("label[for='button_"+ -1 +"_show_label_on_hover']").attr("for", "button_"+ buttonId +"_show_label_on_hover");
+        jQuery("label[for='button_"+ buttonId +"_show_label_on_hover']").attr("for", "button_"+ buttonId +"_show_label_on_hover");
 
         // Custom class
         jQuery("#btn_row_"+ buttonId + " .button_custom_class")
             .attr("name", buttonizer.settings.wpButtonSaveKey + "[button_"+ buttonId +"_custom_class]")
             .attr("id", "button_"+ buttonId +"_custom_class");
 
-        jQuery("label[for='button_"+ -1 +"_custom_class']").attr("for", "button_"+ buttonId +"_custom_class");
+        jQuery("label[for='button_"+ buttonId +"_custom_class']").attr("for", "button_"+ buttonId +"_custom_class");
 
+        // Change background
+        jQuery("#btn_row_"+ buttonId + " .image-background-checkbox")
+            .attr("name", buttonizer.settings.wpButtonSaveKey + "[button_"+ buttonId +"_image_background]")
+            .attr("id", buttonizer.settings.wpButtonSaveKey + "[button_"+ buttonId +"_image_background]");
+
+        jQuery("#btn_row_"+ buttonId + " .icon-or-image label").attr("for", buttonizer.settings.wpButtonSaveKey + "[button_"+ buttonId +"_image_background]")
         /*
          * Link fixes
          */
         // Delete button link
         jQuery("#btn_row_"+ buttonId + " .delete-button").attr("href", "javascript:buttonizer.removeRow("+ buttonId +")");
+
+        jQuery("#btn_row_"+ buttonId + " .copy-button").attr("href", "javascript:buttonizer.copyRow("+ buttonId +")");
 
         // Show on mobile button link
         jQuery("#btn_row_"+ buttonId + " .mobiledesktop.mobile-button").attr("href", "javascript:buttonizer.toggleMobile("+ buttonId +")");

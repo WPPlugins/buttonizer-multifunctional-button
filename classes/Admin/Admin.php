@@ -370,16 +370,16 @@ class Admin {
 
      /* Buttonizer Page Categories */
      private function register_buttonizer_page_categories() {
- 		$this->aPluginTabs['buttonizer_page_categories'] = __('Page categories', BUTTONIZER_SLUG);
+ 		$this->aPluginTabs['buttonizer_page_categories'] = __('Page rules', BUTTONIZER_SLUG);
 
  		register_setting( 'buttonizer_page_categories', 'buttonizer_page_categories');
 
  		// FAB Button Settings
  		add_settings_section(
  	        'buttonizer_page_categories', // ID
- 	        'Page categories <a href="javascript:buttonizer.categories.save()" class="button button-primary save-category savebutton_margin"><i class="fa fa-floppy-o"></i> Save</a>
+ 	        'Page rules <a href="javascript:buttonizer.categories.save()" class="button button-primary save-category savebutton_margin"><i class="fa fa-floppy-o"></i> Save</a>
                
-               <a href="javascript:buttonizer.categories.add()" id="new-button" class="button button-primary"><i class="fa fa-plus"></i> New category</a>', // Title
+               <a href="javascript:buttonizer.categories.add()" id="new-button" class="button button-primary"><i class="fa fa-plus"></i> New page rule</a>', // Title
  	        array( $this, 'getPagePageCategories' ), // Callback
  	        'buttonizer_page_categories' // Page
  	    );

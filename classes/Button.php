@@ -100,6 +100,7 @@ class Button
     private function generate()
     {
         $aButtons = ( isset( $this->aButtons['buttonorder'] ) && is_array( $this->aButtons['buttonorder'] ) ? $this->aButtons['buttonorder'] : [] );
+        krsort( $aButtons );
         foreach ( $aButtons as $sKey => $iId ) {
             if ( '-1' == $iId ) {
                 continue;
@@ -109,7 +110,7 @@ class Button
             if ( 'continue' == $sButton ) {
                 continue;
             } else {
-                $this->sOutput = $sButton . $this->sOutput;
+                $this->sOutput .= $sButton;
             }
             
             $this->iAmountOfButtons++;
@@ -567,7 +568,7 @@ class Button
         
         }
         
-        list( $sShadowColorRed, $sShadowColorGreen, $sShadowColorBlue ) = sscanf( $this->aSettings['button_unpushed'], "#%02x%02x%02x" );
+        list( $sShadowColorRed, $sShadowColorGreen, $sShadowColorBlue ) = sscanf( ( isset( $this->aSettings['button_unpushed'] ) ? $this->aSettings['button_unpushed'] : '#1D9BDB' ), "#%02x%02x%02x" );
         // Mobile button size vs Desktop button size
         
         if ( $this->bIsMobile ) {
@@ -579,9 +580,9 @@ class Button
         echo  '
         <style>
             .buttonizer-button a:hover, 
-            .buttonizer-button a:focus{ background:' . $this->aSettings['button_pushed'] . '; }
-            .buttonizer-button a { background:' . $this->aSettings['button_unpushed'] . '; }
-            .buttonizer-button a i { color: ' . $this->aSettings['icon_color'] . '; }
+            .buttonizer-button a:focus{ background:' . (( isset( $this->aSettings['button_pushed'] ) ? $this->aSettings['button_pushed'] : '' )) . '; }
+            .buttonizer-button a { background:' . (( isset( $this->aSettings['button_unpushed'] ) ? $this->aSettings['button_unpushed'] : '' )) . '; }
+            .buttonizer-button a i { color: ' . (( isset( $this->aSettings['icon_color'] ) ? $this->aSettings['icon_color'] : '' )) . '; }
             
             .buttonizer-button a.buttonizer_head, .buttonizer-button a.buttonizer_head i {
                 height: ' . $iconSize . 'px !important;
@@ -614,8 +615,8 @@ class Button
             }
             
             .buttonizer-button a .text{
-                background-color: ' . $this->aSettings['label_color'] . ';
-                color:  ' . $this->aSettings['label_text-color'] . ';
+                background-color: ' . (( isset( $this->aSettings['label_color'] ) ? $this->aSettings['label_color'] : '#4e4c4c' )) . ';
+                color:  ' . (( isset( $this->aSettings['label_text_color'] ) ? $this->aSettings['label_text_color'] : '#FFFFFF' )) . ';
             }
             
             

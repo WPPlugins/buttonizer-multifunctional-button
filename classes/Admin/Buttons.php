@@ -94,14 +94,17 @@ class Buttons
 
     				<a href="javascript:buttonizer.removeRow(<?php 
         echo  $iButtonId ;
-        ?>)" class="delete-button">Delete <i class="fa fa-trash-o"></i></a>
+        ?>)" class="delete-button"><i class="fa fa-trash-o"></i></a>
+                    <a href="javascript:buttonizer.copyRow(<?php 
+        echo  $iButtonId ;
+        ?>)" class="mobiledesktop selected copy-button"><i class="fa fa-copy"></i></a>
 
     				<a href="javascript:buttonizer.toggleMobile(<?php 
         echo  $iButtonId ;
         ?>)" class="mobiledesktop mobile-button <?php 
         echo  ( $onMobile == "" ? 'selected' : '' ) ;
         ?>"><i class="fa fa-mobile"></i></a>
-    				<a href="javascript:buttonizer.toggleDesktop(<?php 
+                    <a href="javascript:buttonizer.toggleDesktop(<?php 
         echo  $iButtonId ;
         ?>)" class="mobiledesktop desktop-button <?php 
         echo  ( $onDesktop == "" ? 'selected' : '' ) ;

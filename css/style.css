@@ -195,13 +195,10 @@ h2 .button {
 .button-row .row-info .delete-button {
     color: #c31414;
     float: right;
-    font-size: 13px;
     text-decoration: none;
-    margin-left: 15px;
 }
 
 .button-row .row-info .delete-button i {
-    font-size: 14px;
     margin-right: 5px;
 }
 
