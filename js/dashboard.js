@@ -612,6 +612,9 @@ var buttonizer = {
         buttonizer.setTimouts.a = setTimeout(function() {
             jQuery(".button-row *").unbind("click");
             jQuery(".button-row").removeClass("opened");
+
+            jQuery("#btn_row_"+ numberOfButtons +" >input[type=checkbox]").val(numberOfButtons);
+
             jQuery(".fontawesome-searcher-clicker").remove();
             jQuery("#btn_row_"+ numberOfButtons +" .button_title").val("New button " + numberOfButtons);
 
