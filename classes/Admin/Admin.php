@@ -152,7 +152,6 @@ class Admin {
 		$this->register_buttonizer_page_categories();
 		$this->register_buttonizer_opening_settings();
 		$this->register_buttonizer_video();
-        $this->register_buttonizer_FreePremium();
 		$this->register_buttonizer_reset_everything();
     }
 
@@ -257,8 +256,6 @@ class Admin {
 
 		echo '<a href="?page=Buttonizer&tab=buttonizer_general_settings#buttonizer-tour" class="nav-tab" style="float: right; border: 0; color:#F08419; background: none; outline: none !important;" id="take-the-tour">Take the tour</a>';
 
-        echo '<a href="?page=Buttonizer&tab=buttonizer_freePremium" class="nav-tab" style="float: right; border: 0; color:; background: none; outline: none !important;" id="take-the-tour">Free premium</a>';
-
         echo '</h1>';
     }
 
@@ -318,21 +315,6 @@ class Admin {
         );
     }
 
-    function register_buttonizer_freePremium()
-    {
-
-
-        register_setting('buttonizer_freePremium', 'buttonizer_freePremium');
-
-        // FAB Button Settings
-        add_settings_section(
-            'buttonizer_freePremium', // ID
-            'Earn your premium ', // Title
-            array($this, 'getPageFreePremium'), // Callback
-            'buttonizer_freePremium' // Page
-        );
-    }
-
      public function getPageGeneralSettings() {
          require BUTTONIZER_DIR . '/classes/Admin/General.php';
 
@@ -363,10 +345,6 @@ class Admin {
      public function getPageVideo(){
          require BUTTONIZER_DIR . '/views/Video.php';
      }
-
-    public function getPageFreePremium(){
-        require BUTTONIZER_DIR . '/views/FreePremium.php';
-    }
 
      /* Buttonizer Page Categories */
      private function register_buttonizer_page_categories() {
