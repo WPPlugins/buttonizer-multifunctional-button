@@ -23,6 +23,7 @@ namespace Buttonizer;
 defined( 'ABSPATH' ) or die( 'No script kiddies please!' );
 class Button
 {
+    private  $timezone ;
     // Saved settings
     private  $aButtons ;
     private  $pageCategories ;
@@ -73,6 +74,7 @@ class Button
     {
         // Timezone
         //        date_default_timezone_set(get_option('timezone_string') != '' ? get_option('timezone_string') : "Europe/Amsterdam");
+        $this->timezone = new \DateTimeZone( ( get_option( 'timezone_string' ) != '' ? get_option( 'timezone_string' ) : "Europe/Amsterdam" ) );
         // Get options
         $this->aButtons = (array) get_option( 'buttonizer_buttons' );
         $this->pageCategories = (array) get_option( 'buttonizer_page_categories' );
@@ -368,8 +370,9 @@ class Button
             $bIsOpened = false;
         } else {
             // Get the time right now
-            $sCurentHour = date( "G" );
-            $sCurrentMinute = date( "i" );
+            $currentTime = new \DateTime( "G", $this->timezone );
+            $sCurentHour = $currentTime->format( "G" );
+            $sCurrentMinute = $currentTime->format( "i" );
             // Get the opening and closing time from today.
             $hourOpening = explode( ':', ( isset( $this->aOpeningData['buttonizer_' . $sDayOfWeek . '_opened_from'] ) ? $this->aOpeningData['buttonizer_' . $sDayOfWeek . '_opened_from'] : '10:00' ) );
             $hourClosing = explode( ':', ( isset( $this->aOpeningData['buttonizer_' . $sDayOfWeek . '_closing_on'] ) ? $this->aOpeningData['buttonizer_' . $sDayOfWeek . '_closing_on'] : '17:00' ) );

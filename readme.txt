@@ -4,7 +4,7 @@ Buy plugin: https://buttonizer.pro
 Tags: Conversion, action button, call, marketing, Social Sharing
 Requires at least: 4.2
 Tested up to: 4.9.4
-Stable tag: 1.5.2
+Stable tag: 1.5.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,13 +28,13 @@ Download the Buttonizer for free and make your first Smart Conversion Button in 
 * **Styling options** - Style your button by choosing your color with an easy color-picker;
 * **Positioning** - Easily choose the position of your button;
 * **Font-Awesome** - Choose your favorite icon with our icon picker;
-* **Mobile and/or dekstop** - Show your Floating Action Buttons on mobile and/or desktop;
+* **Mobile and/or desktop** - Show your Floating Action Buttons on mobile and/or desktop;
 * **Event tracking Google Analytics** - Each Button is automatically tracked in Google Analytics so you can track how your visitors interact with your buttons are;
 * **Social Sharing** - Add Social Sharing Buttons;
+* **Button animations** - Give your Action Buttons small animations to convince web visitors to click on it;
 * PRO: **Opening hours** - Choose to show your button only between, or outside opening hours;
 * PRO: **Page categories & Rules** - Add page categories so you can choose to show buttons on specific pages;
 * PRO: **Webvisitor behaviour** - Let your buttons show on your webvisitors behaviour (show you button on scroll depth of session duration);
-* **Button animations** - Give your Action Buttons small animations to convince web visitors to click on it;
 * PRO: **Add your own** - Image, logo or moving icon to your button.
 
 Download the free version or go premium and get to add an infinite number of buttons and page rules.
@@ -121,6 +121,16 @@ And the beauty of all: All actions are hidden in one button. The moment a visito
 In fact the Buttonizer is an addiction to use. You&#39;re website visitors will interact as never before.
 
 == Changelog ==
+= 1.5.3 =
+Release date: 17 September 2018
+
+Fixing a bug in the admin dashboard that was loading scripts outside the Buttonizer admin pages.
+
+By the way, you may like to know we're working very hard on Buttonizer 2.0, big improvements are coming, stay tuned! :)
+
+Bug fix for Buttonizer PRO users:
+We have fixed the timezone for some users that are using the opening hours, sometimes Buttonizer took the wrong timezone to show the buttons even when you set it up right. It must be correct now. Let us know if you have any more trouble with it! 
+
 = 1.5.1 =
 Release date: 22 April 2018
 
