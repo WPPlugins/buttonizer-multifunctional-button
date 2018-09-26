@@ -73,7 +73,6 @@ class Button
     private function setup()
     {
         // Timezone
-        //        date_default_timezone_set(get_option('timezone_string') != '' ? get_option('timezone_string') : "Europe/Amsterdam");
         $this->timezone = new \DateTimeZone( ( get_option( 'timezone_string' ) != '' ? get_option( 'timezone_string' ) : "Europe/Amsterdam" ) );
         // Get options
         $this->aButtons = (array) get_option( 'buttonizer_buttons' );
@@ -538,6 +537,7 @@ class Button
         }
         
         // Label hovering
+        $labelStyle = '';
         
         if ( !isset( $this->aSettings['buttons_label_show_on_hover'] ) || $this->aSettings['buttons_label_show_on_hover'] == 'default' ) {
             $labelStyle = 'buttonizer_label_default';

@@ -118,7 +118,7 @@ class Admin {
      * Get media and add scripts/styles that Buttonizer uses
      */
     public function getPluginScripts() {
-        if($_GET["page"] !== "Buttonizer") return;
+        if(!isset($_GET["page"]) || $_GET["page"] !== "Buttonizer") return;
 
         wp_enqueue_media();
         wp_enqueue_style(array('wp-color-picker'));
